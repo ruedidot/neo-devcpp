@@ -11,11 +11,10 @@ I am currently preparing the source code to be uploaded to this repository, but 
 # Features
 The main features include:
 
-- TDM-GCC 9.2.0 32/64bit
-- Support GCC-based compilers
+- Support TDM-GCC 9.2.0 32/64bit
 - Integrated debugging (using GDB)
-- Project Manager
-- Customizable syntax highlighting editor
+- Project Manager with two views (Virtual folders, or C/C++ category views)
+- Customizable syntax highlighting editor (default themes Classic, Borland, Visual Studio. Ocean, Twilight)
 - Code Completion
 - Code formatting support (AStyle)
 - Quickly create Windows, console, static libraries and DLLs
@@ -24,7 +23,15 @@ The main features include:
 - Edit and compile Resource files
 - Tools Manager
 - Print support
-- Find and replace facilities
+- Code folding
+- Themes (Blue, Silver, System)
+- Import projects from File System or original Dev-C++ project files
+- Project configuration including bookmarks, watches, and breakpoints
+- Find (including incremental) and replace facilities
+- Editing facilities like duplicate lines, delete lines, comment/uncomment lines
+- To-Do tracking
+- Built-in code snippets
+- 
 
 ### Supported Operating System:
 
