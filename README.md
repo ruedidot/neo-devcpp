@@ -21,9 +21,8 @@ Find below some screenshots from the project in real action.
 ![image](https://github.com/user-attachments/assets/dd6214a1-552c-4304-972e-53306d37301f)
 
 # Bugs
-
 Yes, we do have bugs. Trying to test myself and probably some hidden bugs are still there. Working on them as they appear.
 
-## What's next?
+# What's next?
 Well, that's all for now.
 More updates to come and hope to see you soon again.
