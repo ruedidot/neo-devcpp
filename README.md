@@ -8,6 +8,31 @@ While writing the code I kept the same original GPL-2.0 license, and also the sa
 
 I am currently preparing the source code to be uploaded to this repository, but in the meantime I shared a few project screenshots down below. Then later on (soon, I hope), I will post the instructions on how to compile, build, test and most important have fun. As this is not my main occupation, things may take some time but I will try my best.
 
+# Features
+The main features include:
+
+- TDM-GCC 9.2.0 32/64bit
+- Support GCC-based compilers
+- Integrated debugging (using GDB)
+- Project Manager
+- Customizable syntax highlighting editor
+- Code Completion
+- Code formatting support (AStyle)
+- Quickly create Windows, console, static libraries and DLLs
+- Support of templates for creating your own project types
+- Makefile creation
+- Edit and compile Resource files
+- Tools Manager
+- Print support
+- Find and replace facilities
+
+### Supported Operating System:
+
+- Windows 7
+- Windows 8.1
+- Windows 10
+- Windows 11
+
 # Images/Screenshots
 Find below some screenshots from the project in real action.
 
