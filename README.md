@@ -31,7 +31,6 @@ The main features include:
 - Editing facilities like duplicate lines, delete lines, comment/uncomment lines
 - To-Do tracking
 - Built-in code snippets
-- 
 
 ### Supported Operating System:
 
