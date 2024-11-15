@@ -23,20 +23,17 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4.2.2
 
       # Runs a single command using the runners shell
       - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v1
+        uses: microsoft/setup-msbuild@v2
 
       - name: Setup NuGet
-        uses: NuGet/setup-nuget@v1.0.5
-  
-      - name: setup-msbuild
-        uses: microsoft/setup-msbuild@v1.1
-
+        uses: NuGet/setup-nuget@v2
+ 
       - name: Restore Packages
-        run: nuget restore MySolution.sln
+        run: nuget restore DevCpp.sln
 
       - name: Build solution
         run: msbuild MySolution.sln -t:rebuild -property:Configuration=Release
