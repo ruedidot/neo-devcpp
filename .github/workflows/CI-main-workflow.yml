@@ -35,5 +35,11 @@ jobs:
       - name: Restore Packages
         run: nuget restore DevCpp.sln
 
+      - name: Install NSIS
+        uses: repolevedavaj/install-nsis@v1.0.2
+        with:
+          # The version of NSIS to install
+          nsis-version: 3.09
+
       - name: Build solution
         run: msbuild MySolution.sln -t:rebuild -property:Configuration=Release
