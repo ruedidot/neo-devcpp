@@ -2,20 +2,20 @@
 
 Hey there, welcome.
 
-This is a hobby project not meant to replace any existing tool, service or IDE. It is only meant for me, and now other people, to have fun, to learn, to fail, to try again, to have success and to move forward. The project is a rewrite, using C#, of the original DevC++ IDE written in Delphi years ago and used and loved by many. 
+This is a hobby project not meant to replace any existing tool, service or IDE. It is only meant for me, and now other people, to have fun, to learn, to fail, to try again, to have success and to move forward. The project is a rewrite, using C#, of the original DevC++ IDE written in Delphi years ago and used and loved by many. You may find bugs, lots of bugs, as I dn't had the time to test everything, but feel free to submit them.
 
-While writing the code I kept the same original GPL-2.0 license, and also the same original icons! I tried to tweak the original idea a bit with a few different approaches and features too but not moving away from the original simplicity.
+While writing the code I kept the same original GPL-2.0 license, and also the same original icons! I tried to keep the original version (4.0) as much as possible with a few tweaks and a few different features too but not moving away from the original simplicity.
 
-I am currently preparing the source code to be uploaded to this repository, but in the meantime I shared a few project screenshots down below. Then later on (soon, I hope), I will post the instructions on how to compile, build, test and most important have fun. As this is not my main occupation, things may take some time but I will try my best.
+I will post the instructions on how to compile, build, test and most important, have fun. As this is not my main occupation, things may take some time but I will try my best.
 
 # Features
 The main features include:
 
-- Support TDM-GCC 9.2.0 32/64bit
+- Support TDM-GCC 5.1.0 32
 - Integrated debugging (using GDB)
 - Project Manager with two views (Virtual folders, or C/C++ category views)
 - Customizable syntax highlighting editor (default themes Classic, Borland, Visual Studio. Ocean, Twilight)
-- Code Completion
+- Simplified Code Completion
 - Code formatting support (AStyle)
 - Quickly create Windows, console, static libraries and DLLs
 - Support of templates for creating your own project types
@@ -34,7 +34,7 @@ The main features include:
 
 ### Supported Operating System:
 
-- Windows 7
+- Windows 7 (Windows 7 may require installation of .NET 4.8 and Visual Studio Redistributable package, for the TDM GCC compiler)
 - Windows 8.1
 - Windows 10
 - Windows 11
