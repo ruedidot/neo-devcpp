@@ -2,7 +2,9 @@
 
 Hey there, welcome.
 
-This is a hobby project not meant to replace any existing tool, service or IDE. It is only meant for me, and now other people, to have fun, to learn, to fail, to try again, to have success and to move forward. The project is a rewrite, using C#, of the original DevC++ IDE written in Delphi years ago and used and loved by many. You may find bugs, lots of bugs, as I dn't had the time to test everything, but feel free to submit them.
+This is a hobby project not meant to replace any existing tool, service or IDE. It is only meant for me, and now other people, to have fun, to learn, to fail, to try again, to have success and to move forward. The project is a rewrite, using C#, of the original DevC++ IDE written in Delphi years ago and used and loved by many. 
+
+You may find bugs, lots of bugs, but feel free to submit them. Also, suggestions and improvements ideas are welcome.
 
 While writing the code I kept the same original GPL-2.0 license, and also the same original icons! I tried to keep the original version (4.0) as much as possible with a few tweaks and a few different features too but not moving away from the original simplicity.
 
