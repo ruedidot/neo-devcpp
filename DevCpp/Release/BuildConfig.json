@@ -1,0 +1,19 @@
+{
+  "application-name": "Neo Dev-C++",
+  "version": {
+    "major": "4",
+    "minor": "0"
+  },
+  "compiler": {
+    "compiler-name": "GCC-5.1.0-TDM-1",
+    "platform": "32",
+    "components": [
+      "gcc-5.1.0-tdm-1-core",
+      "binutils-2.24-1-mingw32-bin",
+      "mingwrt-3.20-2-mingw32-dev",
+      "mingwrt-3.20-2-mingw32-dll",
+      "w32api-3.17-2-mingw32-dev"
+    ]
+  },
+  "application-home-url": "https://github.com/ruedidot/neo-devcpp/"
+}

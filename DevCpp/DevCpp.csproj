@@ -1,0 +1,1450 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{E9074E60-2732-4713-B4F9-B2DA57638701}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DevCpp</RootNamespace>
+    <AssemblyName>DevCpp</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>DevCpp.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>F59BDA0C3B789335138014E1B44EA1BBAFBAA065</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>DevCpp_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>false</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>Custom</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup />
+  <PropertyGroup />
+  <PropertyGroup>
+    <Win32Resource>
+    </Win32Resource>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <ApplicationIcon>Resources\devcpp.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug with installer|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug with installer\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug with installer|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug with installer\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;WIN64</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug with installer|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug with installer\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug32|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug32\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug32|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug32\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug32|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug32\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;WIN64</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutocompleteMenu-ScintillaNET, Version=1.6.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoCompleteMenu-ScintillaNET.1.6.2\lib\net461\AutocompleteMenu-ScintillaNET.dll</HintPath>
+    </Reference>
+    <Reference Include="Krypton.Docking, Version=6.2111.312.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Docking.6.2111.312\lib\net48\Krypton.Docking.dll</HintPath>
+    </Reference>
+    <Reference Include="Krypton.Navigator, Version=6.2111.312.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Navigator.6.2111.312\lib\net48\Krypton.Navigator.dll</HintPath>
+    </Reference>
+    <Reference Include="Krypton.Ribbon, Version=6.2111.312.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Ribbon.6.2111.312\lib\net48\Krypton.Ribbon.dll</HintPath>
+    </Reference>
+    <Reference Include="Krypton.Toolkit, Version=6.2111.312.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.6.2111.312\lib\net48\Krypton.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="Krypton.Workspace, Version=6.2111.312.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Workspace.6.2111.312\lib\net48\Krypton.Workspace.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.6.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.WindowsAPICodePack, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.WindowsAPICodePack-Core.1.1.0.0\lib\Microsoft.WindowsAPICodePack.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAPICodePack.Shell, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.WindowsAPICodePack-Shell.1.1.0.0\lib\Microsoft.WindowsAPICodePack.Shell.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAPICodePack.ShellExtensions, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.WindowsAPICodePack-Shell.1.1.0.0\lib\Microsoft.WindowsAPICodePack.ShellExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NuGet.Common, Version=6.12.1.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\NuGet.Common.6.12.1\lib\net472\NuGet.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NuGet.Configuration, Version=6.12.1.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\NuGet.Configuration.6.12.1\lib\net472\NuGet.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="NuGet.Frameworks, Version=6.12.1.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\NuGet.Frameworks.6.12.1\lib\net472\NuGet.Frameworks.dll</HintPath>
+    </Reference>
+    <Reference Include="NuGet.Packaging, Version=6.1.0.106, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\NuGet.Packaging.6.1.0\lib\net472\NuGet.Packaging.dll</HintPath>
+    </Reference>
+    <Reference Include="NuGet.Packaging.Core, Version=6.1.0.106, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\NuGet.Packaging.Core.6.1.0\lib\net472\NuGet.Packaging.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NuGet.Versioning, Version=6.1.0.106, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\NuGet.Versioning.6.1.0\lib\net472\NuGet.Versioning.dll</HintPath>
+    </Reference>
+    <Reference Include="ObjectListView, Version=2.9.1.1072, Culture=neutral, PublicKeyToken=b1c5bf581481bcd4, processorArchitecture=MSIL">
+      <HintPath>..\packages\ObjectListView.Official.2.9.1\lib\net20\ObjectListView.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="ScintillaNetPrinting, Version=1.0.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ScintillaNetPrinting.1.0.1\lib\net40\ScintillaNetPrinting.dll</HintPath>
+    </Reference>
+    <Reference Include="Sentry, Version=4.13.0.0, Culture=neutral, PublicKeyToken=fba2ec45388e2af0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Sentry.4.13.0\lib\net462\Sentry.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.5.0.0\lib\net461\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Metadata, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Reflection.Metadata.5.0.0\lib\net461\System.Reflection.Metadata.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Text.Encodings.Web, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.6.0.0\lib\net461\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=6.0.0.10, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.6.0.10\lib\net461\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UtfUnknown, Version=2.0.0.0, Culture=neutral, PublicKeyToken=90217ce7a23260d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\UTF.Unknown.2.5.0\lib\net40\UtfUnknown.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Packages\StackTraceParser\StackTraceParser.cs" />
+    <Compile Include="Build\BuildProgressEventArgs.cs" />
+    <Compile Include="Build\Entities\BuildMessage.cs" />
+    <Compile Include="Build\Entities\BuildMessageSubTypeEnum.cs" />
+    <Compile Include="Build\Entities\CompilerSetEnum.cs" />
+    <Compile Include="Build\Entities\CppCompilerOptions.cs" />
+    <Compile Include="Build\Entities\File.cs" />
+    <Compile Include="Build\Entities\BuildMessageTypeEnum.cs" />
+    <Compile Include="Build\Entities\OptimizationOptions.cs" />
+    <Compile Include="Commands\ActionManager.cs" />
+    <Compile Include="Commands\ICommand.cs" />
+    <Compile Include="Build\Compiler.cs" />
+    <Compile Include="Build\DefaultCompilers.cs" />
+    <Compile Include="Build\Entities\CodeGenerationOptions.cs" />
+    <Compile Include="Build\Entities\CompilerSetDirectories.cs" />
+    <Compile Include="Build\Entities\CompilerSetOptions.cs" />
+    <Compile Include="Build\Entities\CompilerSet.cs" />
+    <Compile Include="Build\Entities\CompilerSetPrograms.cs" />
+    <Compile Include="Build\Entities\Directory.cs" />
+    <Compile Include="Build\Entities\Converters\BooleanTypeConverter.cs" />
+    <Compile Include="Build\Entities\CCompilerOptions.cs" />
+    <Compile Include="Debugger\Impl\DebuggerExceptionEventArgs.cs" />
+    <Compile Include="Debugger\Impl\DebuggerNotStartedException.cs" />
+    <Compile Include="Project\Entities\ExtendedNotifyCollectionChangedActionEnum.cs" />
+    <Compile Include="Project\Entities\ExtendedNotifyCollectionChangedEventArgs.cs" />
+    <Compile Include="Project\Entities\ExtendedPropertyChangedEventArgs.cs" />
+    <Compile Include="Release\BuildConfig.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BuildConfig.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\ExSaveDialogBox.cs" />
+    <Compile Include="UI\Views\DevCppViewBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\IDevCppViewEvents.cs" />
+    <Compile Include="Workspace\DevCppWorkspaceBase.cs" />
+    <Compile Include="Workspace\DevCppWorkspaceManager.cs" />
+    <Compile Include="Workspace\IDevCppWorkspace.cs" />
+    <Compile Include="Workspace\Workspaces\DevelopmentWorkspace.cs" />
+    <Compile Include="Workspace\Workspaces\DebugWorkspace.cs" />
+    <Compile Include="Workspace\Workspaces\DevCppView.cs" />
+    <EmbeddedResource Include="Resources\DLL\x64\AStyle32.dll.gz" />
+    <None Include="Installer\Base\Examples\MDIApp\MDIApp.ndev" />
+    <None Include="Installer\DevCpp.nsi" />
+    <None Include="Resources\DLL\x64\AStyle32.exp" />
+    <None Include="Resources\DLL\x64\AStyle32.lib" />
+    <EmbeddedResource Include="Resources\DLL\x86\AStyle32.dll.gz" />
+    <None Include="Resources\DLL\x64\LICENSE.md" />
+    <None Include="Resources\DLL\x64\README.md" />
+    <None Include="Resources\DLL\x86\AStyle32.exp" />
+    <None Include="Resources\DLL\x86\AStyle32.lib" />
+    <None Include="Resources\DLL\x86\LICENSE.md" />
+    <None Include="Resources\DLL\x86\README.md" />
+    <None Include="Resources\up.png" />
+    <Compile Include="Debugger\DebugSession.cs" />
+    <Compile Include="Debugger\DebugSessionLibraryLoadedEventArgs.cs" />
+    <Compile Include="Debugger\DebugSessionBackstackEventArgs.cs" />
+    <Compile Include="Debugger\DebugSessionCPURegistersEventArgs.cs" />
+    <Compile Include="Debugger\DebugSessionWatchesEventArgs.cs" />
+    <Compile Include="Debugger\Entities\Breakpoint.cs" />
+    <Compile Include="Debugger\Entities\Library.cs" />
+    <Compile Include="Debugger\Entities\Signal.cs" />
+    <Compile Include="Debugger\Entities\VariableUpdate.cs" />
+    <Compile Include="Debugger\Impl\AbstractWatchModelValue.cs" />
+    <Compile Include="Debugger\Impl\DebuggerLibraryLoadedEventArgs.cs" />
+    <Compile Include="Debugger\Impl\DebuggerStateEnum.cs" />
+    <Compile Include="Debugger\DebugSessionStateChangedEventArgs.cs" />
+    <Compile Include="Debugger\Entities\Frame.cs" />
+    <Compile Include="Debugger\Entities\Register.cs" />
+    <Compile Include="Debugger\Entities\Variable.cs" />
+    <Compile Include="Debugger\Entities\Watch.cs" />
+    <Compile Include="Debugger\Impl\DebuggerStateChangedEventArgs.cs" />
+    <Compile Include="Debugger\Impl\GDBDebugger.cs" />
+    <Compile Include="Debugger\Impl\DebuggerTimeOutException.cs" />
+    <Compile Include="Debugger\Impl\GdbCommand.cs" />
+    <Compile Include="Debugger\Impl\LimitedConcurrencyLevelTaskScheduler.cs" />
+    <Compile Include="Debugger\Impl\LogOutputStreamMessage.cs" />
+    <Compile Include="Debugger\Impl\MIDebugger.cs" />
+    <Compile Include="Debugger\Impl\MIInputMessage.cs" />
+    <Compile Include="Debugger\Impl\MIMessage.cs" />
+    <Compile Include="Debugger\Impl\MIOutputMessage.cs" />
+    <Compile Include="Debugger\Impl\MIMessageHelper.cs" />
+    <Compile Include="Debugger\Impl\WatchModel.cs" />
+    <Compile Include="Debugger\Impl\WatchModelValue.cs" />
+    <Compile Include="Editor\Breakpoint.cs" />
+    <Compile Include="Configuration\BracketStyleEnum.cs" />
+    <Compile Include="Configuration\CodeFormatting.cs" />
+    <Compile Include="Configuration\Indentation.cs" />
+    <Compile Include="Configuration\IndentStyleEnum.cs" />
+    <Compile Include="Configuration\OnStartBehaviorEnum.cs" />
+    <Compile Include="Editor\BookmarkCollection.cs" />
+    <Compile Include="Editor\Formatter\AStyleBracketStyle.cs" />
+    <Compile Include="Editor\Formatter\AStyleFormattingOptions.cs" />
+    <Compile Include="Editor\Formatter\AStyleInterface.cs" />
+    <Compile Include="Editor\Helpers\FindInFilesHelper.cs" />
+    <Compile Include="Project\Entities\AdditionalVersionInfo.cs" />
+    <Compile Include="Editor\ToDoItem.cs" />
+    <Compile Include="Project\Entities\BreakpointCollection.cs" />
+    <Compile Include="Project\Entities\ExtendPropertyChangedEventArgs.cs" />
+    <Compile Include="Project\Entities\MarkerChangedEventArgs.cs" />
+    <Compile Include="Project\Entities\MarkerCollection.cs" />
+    <Compile Include="Project\Entities\MarkerObservableCollection.cs" />
+    <Compile Include="Project\Entities\MarkerPosition.cs" />
+    <Compile Include="Project\Entities\MarkerTypeEnum.cs" />
+    <Compile Include="Project\Entities\UnitActionEnum.cs" />
+    <Compile Include="Project\Entities\UnitMarker.cs" />
+    <Compile Include="Project\Entities\VersionInfo.cs" />
+    <Compile Include="Project\Helpers\UserOptionsResolver.cs" />
+    <Compile Include="Project\User\BookmarksDictionary.cs" />
+    <Compile Include="Project\User\BreakpointsDictionary.cs" />
+    <Compile Include="Project\User\UserOptions.cs" />
+    <Compile Include="Project\User\WatchesCollection.cs" />
+    <Compile Include="UI\Controls\Generic\DataGridViewTextAndButtonCell.cs" />
+    <Compile Include="UI\Controls\Generic\DataGridViewTextAndButtonCell.Designer.cs">
+      <DependentUpon>DataGridViewTextAndButtonCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\DataGridViewTextAndButtonColumn.cs" />
+    <Compile Include="UI\Controls\Generic\DataGridViewTextAndButtonColumn.Designer.cs">
+      <DependentUpon>DataGridViewTextAndButtonColumn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\ObjectTreeListViewTextAndButtonRenderer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\RichTextBoxEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\RichTextBoxEx.Designer.cs">
+      <DependentUpon>RichTextBoxEx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\DataGridViewTextBoxAndImageColumn.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\DataGridViewTextBoxAndImageColumn.Designer.cs">
+      <DependentUpon>DataGridViewTextBoxAndImageColumn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\DataGridViewTextBoxAndImageCell.cs" />
+    <Compile Include="UI\Controls\Generic\DataGridViewTextBoxAndImageCell.Designer.cs">
+      <DependentUpon>DataGridViewTextBoxAndImageCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\DirectoriesPanelControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\DirectoriesPanelControl.Designer.cs">
+      <DependentUpon>DirectoriesPanelControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\FolderBrowserDialogEx.cs" />
+    <Compile Include="UI\Dialogs\AddToDoDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\AddToDoDialog.designer.cs">
+      <DependentUpon>AddToDoDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\WatchVisualizerDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\WatchVisualizerDialog.Designer.cs">
+      <DependentUpon>WatchVisualizerDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\StartDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\StartDialog.Designer.cs">
+      <DependentUpon>StartDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\EncodingDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\EncodingDialog.Designer.cs">
+      <DependentUpon>EncodingDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\ToolbarCustomizeDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\ToolbarCustomizeDialog.Designer.cs">
+      <DependentUpon>ToolbarCustomizeDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\FindReplace\FindInFilesEventArgs.cs" />
+    <Compile Include="UI\Dialogs\FindReplace\FindInFilesProgressForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\FindReplace\FindInFilesProgressForm.Designer.cs">
+      <DependentUpon>FindInFilesProgressForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\QuickWatchDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\QuickWatchDialog.Designer.cs">
+      <DependentUpon>QuickWatchDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\WatchViewerDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\WatchViewerDialog.Designer.cs">
+      <DependentUpon>WatchViewerDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\ToDoListDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\ToDoListDialog.designer.cs">
+      <DependentUpon>ToDoListDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\WindowListDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\WindowListDialog.designer.cs">
+      <DependentUpon>WindowListDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Forms\IncrementalSearchForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\IncrementalSearchForm.designer.cs">
+      <DependentUpon>IncrementalSearchForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\Bottom\BreakpointsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Bottom\BreakpointsView.designer.cs">
+      <DependentUpon>BreakpointsView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\Bottom\FindResultsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Bottom\FindResultsView.designer.cs">
+      <DependentUpon>FindResultsView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\Debug\LibrariesView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Debug\LibrariesView.Designer.cs">
+      <DependentUpon>LibrariesView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\Debug\DebugLogView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Debug\DebugLogView.Designer.cs">
+      <DependentUpon>DebugLogView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\Debug\WatchView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Debug\WatchView.Designer.cs">
+      <DependentUpon>WatchView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\Debug\CallStackView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Debug\CallStackView.Designer.cs">
+      <DependentUpon>CallStackView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\Left\TreeNodeMoveEventArgs.cs" />
+    <Compile Include="Utils\EncodingInfo.cs" />
+    <Compile Include="Utils\EncodingsHelper.cs" />
+    <Compile Include="Utils\EnumHelper.cs" />
+    <Compile Include="Build\Entities\Converters\EnumTypeConverter.cs" />
+    <Compile Include="Build\Entities\LinkerOptions.cs" />
+    <Compile Include="Build\Helper\BuildHelper.cs" />
+    <Compile Include="Configuration\Application.cs" />
+    <Compile Include="Configuration\DefaultCodeCompletionCollection.cs" />
+    <Compile Include="Configuration\ConfigurationSingleton.cs" />
+    <Compile Include="Configuration\DefaultFileAssociation.cs" />
+    <Compile Include="Configuration\DevCpp.cs" />
+    <Compile Include="Configuration\PageView.cs" />
+    <Compile Include="Models\Entities\FindInFilesMatch.cs" />
+    <Compile Include="Configuration\Editor.cs" />
+    <Compile Include="Configuration\CaretFormatEnum.cs" />
+    <Compile Include="Configuration\ToolbarEnum.cs" />
+    <Compile Include="Configuration\Environment.cs" />
+    <Compile Include="Configuration\MRUCollection.cs" />
+    <Compile Include="Configuration\RightMargin.cs" />
+    <Compile Include="Configuration\Toolbar.cs" />
+    <Compile Include="Editor\AutoCompleteHelper.cs" />
+    <Compile Include="Editor\EditorMarginClickEventArgs.cs" />
+    <Compile Include="Models\Entities\Tip.cs" />
+    <Compile Include="Models\Entities\TipCollection.cs" />
+    <Compile Include="Project\Helpers\DevProjectResolver.cs" />
+    <Compile Include="Properties\IconLibrary.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IconLibrary.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Themes\DefaultUIThemes.cs" />
+    <Compile Include="Resources\Themes\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Tips\Tips.Designer.cs" />
+    <Compile Include="UI\Controls\Generic\ListViewEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\ListViewEx.Designer.cs">
+      <DependentUpon>ListViewEx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\MessageBoxEx.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\MessageBoxEx.Designer.cs">
+      <DependentUpon>MessageBoxEx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\ToolStripRadioButtonMenuItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\ToolStripRadioButtonMenuItem.Designer.cs">
+      <DependentUpon>ToolStripRadioButtonMenuItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\ExceptionDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\ExceptionDialog.Designer.cs">
+      <DependentUpon>ExceptionDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\InsertDialogResourceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\InsertDialogResourceDialog.Designer.cs">
+      <DependentUpon>InsertDialogResourceDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\InsertResourceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\InsertResourceDialog.Designer.cs">
+      <DependentUpon>InsertResourceDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\Import\ImportFromFileSystemDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\Import\ImportFromFileSystemDialog.Designer.cs">
+      <DependentUpon>ImportFromFileSystemDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\Import\ImportLegacyDevCppDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\Import\ImportLegacyDevCppDialog.Designer.cs">
+      <DependentUpon>ImportLegacyDevCppDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\GenerateMakefileDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\GenerateMakefileDialog.Designer.cs">
+      <DependentUpon>GenerateMakefileDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\NewMenuResourceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\NewMenuResourceDialog.Designer.cs">
+      <DependentUpon>NewMenuResourceDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\PropertiesDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\PropertiesDialog.designer.cs">
+      <DependentUpon>PropertiesDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\TipOfDayDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\TipOfDayDialog.designer.cs">
+      <DependentUpon>TipOfDayDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Forms\DebugForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\DebugForm.designer.cs">
+      <DependentUpon>DebugForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utils\Extensions.cs" />
+    <Compile Include="Utils\CollectionExtension.cs" />
+    <Compile Include="Utils\ProcessRunnerException.cs" />
+    <Compile Include="UI\Views\IDevCppView.cs" />
+    <Compile Include="UI\Views\Bottom\UnitArgs.cs" />
+    <Compile Include="Editor\Bookmark.cs" />
+    <Compile Include="Editor\EditorTextChangedEventArgs.cs" />
+    <Compile Include="Editor\EditorUtils.cs" />
+    <Compile Include="Editor\FontManager.cs" />
+    <Compile Include="Editor\TextEditor.cs" />
+    <Compile Include="Editor\Themes\EditorThemeHelper.cs" />
+    <Compile Include="Environment\Environment.cs" />
+    <Compile Include="Models\DefaultCodeSnippets.cs" />
+    <Compile Include="Models\DefaultEditorThemes.cs" />
+    <Compile Include="Models\Entities\CodeSnippet.cs" />
+    <Compile Include="Models\Entities\SyntaxTypeEnum.cs" />
+    <Compile Include="Models\Entities\Gutter.cs" />
+    <Compile Include="Models\Entities\SyntaxType.cs" />
+    <Compile Include="Models\Entities\SyntaxTypeCollection.cs" />
+    <Compile Include="Models\Entities\EditorTheme.cs" />
+    <Compile Include="Project\Entities\UnitTypeEnum.cs" />
+    <Compile Include="Project\Entities\Folder.cs" />
+    <Compile Include="Project\Entities\FolderCollection.cs" />
+    <Compile Include="Project\Entities\DevProject.cs" />
+    <Compile Include="Project\Entities\ProgramParameters.cs" />
+    <Compile Include="Project\Entities\ProjectDirectories.cs" />
+    <Compile Include="Project\Entities\ProjectTypeEnum.cs" />
+    <Compile Include="Project\Entities\Unit.cs" />
+    <Compile Include="Project\Entities\UnitCollection.cs" />
+    <Compile Include="Project\Helpers\ProjectHelper.cs" />
+    <Compile Include="DevCppForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DevCppForm.Designer.cs">
+      <DependentUpon>DevCppForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Project\Templates\TemplateManager.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Registry\RegistryHelper.cs" />
+    <Compile Include="Resources\Templates\Build\Makefile.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Makefile.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Templates\Build\Resource.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tools\Entities\ExternalTool.cs" />
+    <Compile Include="Tools\Entities\Macros\AbstractMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\WordXYMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\SourceNameMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\DefaultDirectoryMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\DefaultMacros.cs" />
+    <Compile Include="Tools\Entities\Macros\DevCppVersionMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\ExecutablePathMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\ExecutableNameMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\ProjectFileMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\ProjectNameMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\ProjectPathMacro.cs" />
+    <Compile Include="Tools\Entities\Macros\SourceSpaceListMacro.cs" />
+    <Compile Include="Tools\ExternalToolHelper.cs" />
+    <Compile Include="UI\Controls\ColorPickerControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\ColorPickerControl.Designer.cs">
+      <DependentUpon>ColorPickerControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\BevelPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\BevelPanel.Designer.cs">
+      <DependentUpon>BevelPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\ButtonEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\ButtonEx.Designer.cs">
+      <DependentUpon>ButtonEx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\ListBoxEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\Generic\ListBoxEx.Designer.cs">
+      <DependentUpon>ListBoxEx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\AboutDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\AboutDialog.Designer.cs">
+      <DependentUpon>AboutDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\CompilerOptionsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\CompilerOptionsDialog.Designer.cs">
+      <DependentUpon>CompilerOptionsDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\PrintDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\PrintDialog.Designer.cs">
+      <DependentUpon>PrintDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\CrashReportDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\CrashReportDialog.Designer.cs">
+      <DependentUpon>CrashReportDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\ParametersDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\ParametersDialog.Designer.cs">
+      <DependentUpon>ParametersDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\FindReplace\ReplaceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\FindReplace\ReplaceDialog.Designer.cs">
+      <DependentUpon>ReplaceDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\FindReplace\FindDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\FindReplace\FindDialog.Designer.cs">
+      <DependentUpon>FindDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\NewTemplateDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\NewTemplateDialog.Designer.cs">
+      <DependentUpon>NewTemplateDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\RemoveFromProjectDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\RemoveFromProjectDialog.Designer.cs">
+      <DependentUpon>RemoveFromProjectDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\EditorOptionsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\EditorOptionsDialog.Designer.cs">
+      <DependentUpon>EditorOptionsDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\EnvironmentOptionsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\EnvironmentOptionsDialog.Designer.cs">
+      <DependentUpon>EnvironmentOptionsDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\Generics\InputDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\Generics\InputDialog.Designer.cs">
+      <DependentUpon>InputDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\IconSelectionDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\IconSelectionDialog.Designer.cs">
+      <DependentUpon>IconSelectionDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\ProjectOptionsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\ProjectOptionsDialog.Designer.cs">
+      <DependentUpon>ProjectOptionsDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\ToolEditionDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\ToolEditionDialog.Designer.cs">
+      <DependentUpon>ToolEditionDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\ToolsConfigurationDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\ToolsConfigurationDialog.Designer.cs">
+      <DependentUpon>ToolsConfigurationDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\GoToLineDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\GoToLineDialog.designer.cs">
+      <DependentUpon>GoToLineDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\NewProjectDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\NewProjectDialog.Designer.cs">
+      <DependentUpon>NewProjectDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Dialogs\Wizard\FirstTimeConfigurationDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\Wizard\FirstTimeConfigurationDialog.Designer.cs">
+      <DependentUpon>FirstTimeConfigurationDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Forms\WebUpdateForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\WebUpdateForm.Designer.cs">
+      <DependentUpon>WebUpdateForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Splash\SplashForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Splash\SplashForm.Designer.cs">
+      <DependentUpon>SplashForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utils\Constants.cs" />
+    <Compile Include="Utils\FileFilterEnum.cs" />
+    <Compile Include="Utils\FileAssociation.cs" />
+    <Compile Include="Utils\FilterBuilder.cs" />
+    <Compile Include="Utils\INI\INIFile.cs" />
+    <Compile Include="Utils\INI\INIKeyValue.cs" />
+    <Compile Include="Utils\INI\INIReader.cs" />
+    <Compile Include="Utils\INI\INISection.cs" />
+    <Compile Include="Utils\ProcessExecutor.cs" />
+    <Compile Include="Utils\ProcessHelper.cs" />
+    <Compile Include="Utils\StringExtensions.cs" />
+    <Compile Include="Utils\ToolbarCollectionHelper.cs" />
+    <Compile Include="Utils\ToolbarHelper.cs" />
+    <Compile Include="Utils\Util.cs" />
+    <Compile Include="Win32\NativeWin32.cs" />
+    <Compile Include="UI\Views\Bottom\MessageListView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Bottom\MessageListView.Designer.cs">
+      <DependentUpon>MessageListView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\Bottom\CompilerOutputView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Bottom\CompilerOutputView.Designer.cs">
+      <DependentUpon>CompilerOutputView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\Left\ProjectView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Left\ProjectView.Designer.cs">
+      <DependentUpon>ProjectView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Views\ViewControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\ViewControlCollection.cs" />
+    <Compile Include="UI\Views\ViewContainerControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Content Include="Installer\Base\Examples\FileEditor\FileEditor.ico" />
+    <Content Include="Installer\Base\Examples\FileEditor\Menu.rc" />
+    <Content Include="Installer\Base\Examples\Hello\Hello.cpp" />
+    <Content Include="Installer\Base\Examples\Jackpot\main.cpp" />
+    <Content Include="Installer\Base\Examples\MDIApp\mdi_res.rc" />
+    <Content Include="Installer\Base\Examples\MDIApp\mdi_unit.c" />
+    <Content Include="Installer\Base\Examples\MDIApp\mdi_unit.h" />
+    <Content Include="Installer\Base\Examples\OpenGL\Main.cpp" />
+    <Content Include="Installer\Base\Examples\OpenGL\OpenGL.ico" />
+    <Content Include="Installer\Base\Examples\Windows Hello\WHello.cpp" />
+    <None Include="app.config" />
+    <None Include="Installer\Base\Examples\FileEditor\FileEditor.ndev" />
+    <None Include="Installer\Base\Examples\FileEditor\Main.c" />
+    <None Include="Installer\Base\Examples\FileEditor\Main.h" />
+    <None Include="Properties\DataSources\DevCpp.Project.Entities.AdditionalVersionInfo.datasource" />
+    <None Include="Properties\DataSources\DevCpp.Project.Entities.VersionInfo.datasource" />
+    <None Include="Resources\setup.bmp" />
+    <None Include="Resources\activebreakpoint.png" />
+    <None Include="Resources\backtrace.png" />
+    <None Include="Installer\Dev-C++4.0.5441.24797-TDM-GCC-5.1.0.Setup.exe" />
+    <Content Include="Resources\breakpoint.png" />
+    <None Include="Resources\callstack.png" />
+    <None Include="Resources\down.png" />
+    <None Include="Resources\invalidbreakpoint.png" />
+    <None Include="Resources\setbreakpoint.png" />
+    <None Include="Resources\DLL\x64\AStyle32.dll" />
+    <None Include="Resources\DLL\x86\AStyle32.dll" />
+    <Content Include="Resources\Templates\Project\Source\Basic\Static Library\StaticLib.ico" />
+    <Content Include="Resources\Templates\Project\Source\Introduction\Hello World\Communication.ico" />
+    <Content Include="Resources\Templates\Project\Source\Introduction\Hello World\Main.cpp" />
+    <None Include="Installer\Base\Examples\Hello\Hello.ndev" />
+    <None Include="Installer\Base\Examples\Jackpot\Jackpot.ndev" />
+    <None Include="Installer\Base\Examples\OpenGL\OpenGL.ndev" />
+    <None Include="Installer\Base\Examples\Windows Hello\Windows Hello.ndev" />
+    <None Include="Resources\tipofday.png" />
+    <Content Include="Release\BuildConfig.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>BuildConfig.cs</LastGenOutput>
+    </Content>
+    <None Include="Resources\egg.png" />
+    <Content Include="Resources\Themes\DBU.PNG" />
+    <Content Include="Resources\Themes\DPL.PNG" />
+    <Content Include="Resources\Themes\DPU.PNG" />
+    <Content Include="Resources\Themes\DSL.PNG" />
+    <Content Include="Resources\Themes\DSU.PNG" />
+    <EmbeddedResource Include="DevCppForm.resx">
+      <DependentUpon>DevCppForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\IconLibrary.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>IconLibrary.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Themes\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Tips\Tips.resx" />
+    <EmbeddedResource Include="UI\Controls\ColorPickerControl.resx">
+      <DependentUpon>ColorPickerControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Controls\DirectoriesPanelControl.resx">
+      <DependentUpon>DirectoriesPanelControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Controls\Generic\ListViewEx.resx">
+      <DependentUpon>ListViewEx.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Controls\Generic\MessageBoxEx.resx">
+      <DependentUpon>MessageBoxEx.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\AboutDialog.resx">
+      <DependentUpon>AboutDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\AddToDoDialog.resx">
+      <DependentUpon>AddToDoDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\WatchVisualizerDialog.resx">
+      <DependentUpon>WatchVisualizerDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\StartDialog.resx">
+      <DependentUpon>StartDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\EncodingDialog.resx">
+      <DependentUpon>EncodingDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\ToolbarCustomizeDialog.resx">
+      <DependentUpon>ToolbarCustomizeDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\ExceptionDialog.resx">
+      <DependentUpon>ExceptionDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\FindReplace\FindInFilesProgressForm.resx">
+      <DependentUpon>FindInFilesProgressForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\InsertDialogResourceDialog.resx">
+      <DependentUpon>InsertDialogResourceDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\InsertResourceDialog.resx">
+      <DependentUpon>InsertResourceDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\Import\ImportFromFileSystemDialog.resx">
+      <DependentUpon>ImportFromFileSystemDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\Import\ImportLegacyDevCppDialog.resx">
+      <DependentUpon>ImportLegacyDevCppDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\CompilerOptionsDialog.resx">
+      <DependentUpon>CompilerOptionsDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\NewMenuResourceDialog.resx">
+      <DependentUpon>NewMenuResourceDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\PropertiesDialog.resx">
+      <DependentUpon>PropertiesDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\PrintDialog.resx">
+      <DependentUpon>PrintDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\GenerateMakefileDialog.resx">
+      <DependentUpon>GenerateMakefileDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\CrashReportDialog.resx">
+      <DependentUpon>CrashReportDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\ParametersDialog.resx">
+      <DependentUpon>ParametersDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\FindReplace\ReplaceDialog.resx">
+      <DependentUpon>ReplaceDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\FindReplace\FindDialog.resx">
+      <DependentUpon>FindDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\NewTemplateDialog.resx">
+      <DependentUpon>NewTemplateDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\QuickWatchDialog.resx">
+      <DependentUpon>QuickWatchDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\RemoveFromProjectDialog.resx">
+      <DependentUpon>RemoveFromProjectDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\EditorOptionsDialog.resx">
+      <DependentUpon>EditorOptionsDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\EnvironmentOptionsDialog.resx">
+      <DependentUpon>EnvironmentOptionsDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\Generics\InputDialog.resx">
+      <DependentUpon>InputDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\IconSelectionDialog.resx">
+      <DependentUpon>IconSelectionDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\ProjectOptionsDialog.resx">
+      <DependentUpon>ProjectOptionsDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\WatchViewerDialog.resx">
+      <DependentUpon>WatchViewerDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\TipOfDayDialog.resx">
+      <DependentUpon>TipOfDayDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\ToDoListDialog.resx">
+      <DependentUpon>ToDoListDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\ToolEditionDialog.resx">
+      <DependentUpon>ToolEditionDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\ToolsConfigurationDialog.resx">
+      <DependentUpon>ToolsConfigurationDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\GoToLineDialog.resx">
+      <DependentUpon>GoToLineDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\NewProjectDialog.resx">
+      <DependentUpon>NewProjectDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\WindowListDialog.resx">
+      <DependentUpon>WindowListDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\Wizard\FirstTimeConfigurationDialog.resx">
+      <DependentUpon>FirstTimeConfigurationDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\DebugForm.resx">
+      <DependentUpon>DebugForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\IncrementalSearchForm.resx">
+      <DependentUpon>IncrementalSearchForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\WebUpdateForm.resx">
+      <DependentUpon>WebUpdateForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Splash\SplashForm.resx">
+      <DependentUpon>SplashForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Bottom\BreakpointsView.resx">
+      <DependentUpon>BreakpointsView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Bottom\FindResultsView.resx">
+      <DependentUpon>FindResultsView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Bottom\MessageListView.resx">
+      <DependentUpon>MessageListView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Bottom\CompilerOutputView.resx">
+      <DependentUpon>CompilerOutputView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Debug\LibrariesView.resx">
+      <DependentUpon>LibrariesView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Debug\DebugLogView.resx">
+      <DependentUpon>DebugLogView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Debug\WatchView.resx">
+      <DependentUpon>WatchView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Debug\CallStackView.resx">
+      <DependentUpon>CallStackView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Left\ProjectView.resx">
+      <DependentUpon>ProjectView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\ViewControl.resx">
+      <DependentUpon>ViewControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\ViewContainerControl.resx">
+      <DependentUpon>ViewContainerControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.manifest" />
+    <None Include="packages.config" />
+    <None Include="Resources\Templates\Project\Source\Basic\Console Application\ConsoleApp.template" />
+    <None Include="Resources\Templates\Project\Source\Basic\Static Library\StaticLibrary.template" />
+    <None Include="Resources\Templates\Project\Source\Introduction\Hello World\HelloWorld.template" />
+    <None Include="Resources\Themes\DBL.PNG" />
+    <Content Include="Resources\Templates\Project\Source\Basic\Console Application\main.c" />
+    <None Include="Resources\Templates\Project\Source\Basic\DLL\dll.h" />
+    <None Include="Resources\Templates\Project\Source\Basic\DLL\DLL.template" />
+    <None Include="Resources\Templates\Project\Source\Basic\DLL\dllmain.cpp" />
+    <None Include="Resources\Templates\Project\Source\Basic\Empty C Project\EmptyC.template" />
+    <None Include="Resources\Templates\Project\Source\Basic\Empty C++ Project\EmptyC++.template" />
+    <None Include="Resources\Templates\Project\Source\Basic\Windows Application\main.c" />
+    <None Include="Resources\Templates\Project\Source\Basic\Windows Application\Windows.template" />
+    <None Include="Resources\Templates\Project\Source\Multimedia\OpenGL\main.c" />
+    <None Include="Resources\Templates\Project\Source\Multimedia\OpenGL\OpenGL.template" />
+    <None Include="Properties\app.manifest" />
+    <None Include="Properties\DataSources\DevCpp.Compiler.Entities.DirectoryEntry.datasource" />
+    <None Include="Properties\DataSources\DevCpp.Configuration.Editor.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Release\BuildConfig.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\openproject.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\closefile.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\newsourcefile.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\print.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\next.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\export.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\previous.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\compile.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\save.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\saveall.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\addsource.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\removesource.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\projectoptions.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dos.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Templates\Build\Makefile.tt">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>Makefile.cs</LastGenOutput>
+    </None>
+    <None Include="Resources\Templates\Build\Resource.tt">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>Resource.cs</LastGenOutput>
+    </None>
+    <None Include="Resources\undo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\redo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\resources.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\debug.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\add.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\explorer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\macro.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\help.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Installer\Base\Templates\" />
+    <Folder Include="UI\Dialogs\Tools\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\splash.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\userdefined.png" />
+    <None Include="Resources\menu.png" />
+    <None Include="Resources\setup.png" />
+    <None Include="Resources\Windows.ico" />
+    <None Include="Resources\Window.ico" />
+    <None Include="Resources\Ufo.ico" />
+    <None Include="Resources\StaticLib.ico" />
+    <None Include="Resources\Software.ico" />
+    <None Include="Resources\Smile.ico" />
+    <None Include="Resources\Rescue.ico" />
+    <None Include="Resources\Pizza.ico" />
+    <None Include="Resources\Paint.ico" />
+    <None Include="Resources\Multimedia.ico" />
+    <None Include="Resources\Movie.ico" />
+    <None Include="Resources\webupdate.png" />
+    <None Include="Resources\webupdate.ico" />
+    <None Include="Resources\Book.ico" />
+    <None Include="Resources\Communication.ico" />
+    <None Include="Resources\Console.ico" />
+    <None Include="Resources\ConsoleToo.ico" />
+    <None Include="Resources\Crazy.ico" />
+    <None Include="Resources\Danger.ico" />
+    <None Include="Resources\DLL.ico" />
+    <None Include="Resources\Documentation.ico" />
+    <None Include="Resources\Edit.ico" />
+    <None Include="Resources\Editor.ico" />
+    <None Include="Resources\Empty.ico" />
+    <None Include="Resources\File Management.ico" />
+    <None Include="Resources\Folder.ico" />
+    <None Include="Resources\Food.ico" />
+    <None Include="Resources\Games.ico" />
+    <None Include="Resources\Goofy.ico" />
+    <None Include="Resources\mainicon.ico" />
+    <None Include="Resources\errorline.png" />
+    <None Include="Resources\dialog.png" />
+    <None Include="Resources\internal.png" />
+    <Content Include="Resources\Templates\Project\Source\Basic\Console Application\Console.ico" />
+    <None Include="Resources\Templates\Project\Source\Basic\Empty C Project\Empty.ico" />
+    <None Include="Resources\Templates\Project\Source\Basic\Empty C++ Project\Empty.ico" />
+    <None Include="Resources\Templates\Project\Source\Basic\Windows Application\Windows.ico" />
+    <None Include="Resources\Templates\Project\Source\Multimedia\OpenGL\Pizza.ico" />
+    <Content Include="Resources\Templates\Project\Source\Basic\DLL\DLL.ico" />
+    <Content Include="Resources\Manifest.txt" />
+    <None Include="Resources\quit.png" />
+    <None Include="Resources\opengl.png" />
+    <None Include="Resources\packmanager.png" />
+    <None Include="Resources\paste.png" />
+    <None Include="Resources\newtemplate.png" />
+    <None Include="Resources\saveas.png" />
+    <None Include="Resources\Makefile.txt" />
+    <None Include="Resources\profileanalysis.png" />
+    <None Include="Resources\rebuild.png" />
+    <None Include="Resources\run.png" />
+    <None Include="Resources\compileroptions.png" />
+    <None Include="Resources\compilerun.png" />
+    <Content Include="Installer\COPYING.txt" />
+    <None Include="Resources\empty.png" />
+    <None Include="Resources\about.png" />
+    <None Include="Resources\insert.png" />
+    <None Include="Resources\addbookmark.png" />
+    <None Include="Resources\gotobookmark.png" />
+    <None Include="Resources\check.png" />
+    <None Include="Resources\cancel.png" />
+    <None Include="Resources\copy.png" />
+    <None Include="Resources\cut.png" />
+    <None Include="Resources\close.png" />
+    <None Include="Resources\chip.png" />
+    <None Include="Resources\contexthelp.png" />
+    <None Include="Resources\consoleapp.png" />
+    <None Include="Resources\editoroptions.png" />
+    <None Include="Resources\bookmark1.png" />
+    <None Include="Resources\bookmark2.png" />
+    <None Include="Resources\bookmark3.png" />
+    <None Include="Resources\bookmark4.png" />
+    <None Include="Resources\bookmark5.png" />
+    <None Include="Resources\bookmark6.png" />
+    <None Include="Resources\bookmark7.png" />
+    <None Include="Resources\bookmark8.png" />
+    <None Include="Resources\bookmark9.png" />
+    <None Include="Resources\leftarrow.png" />
+    <None Include="Resources\devcpp.ico" />
+    <None Include="Resources\package.png" />
+    <None Include="Resources\toolbar.png" />
+    <None Include="Resources\goto.png" />
+    <None Include="Resources\search.png" />
+    <None Include="Resources\delete.png" />
+    <None Include="Resources\update.png" />
+    <None Include="Resources\environment.png" />
+    <None Include="Resources\newproject.png" />
+    <None Include="Resources\tools.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5.1">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5.1 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScintillaNET\ScintillaNET.csproj">
+      <Project>{22ae2386-60f1-476e-9303-61cdb0aac4cf}</Project>
+      <Name>ScintillaNET</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TemplateLibrary\TemplateLibrary.csproj">
+      <Project>{71908b63-cc14-412c-b7bd-1171e095338a}</Project>
+      <Name>TemplateLibrary</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>"$(SolutionDir)\Utils\TemplateBuilder.exe" --input-dir "$(ProjectDir)\Resources\Templates\Project\Source" --output-dir "$(TargetDir)\Templates"
+xcopy /v /f /y "$(TargetDir)\Templates\*.template" "$(ProjectDir)\Installer\Base\Templates\"
+"$(SolutionDir)\Utils\InsertIcons.exe" "$(TargetPath)" "$(ProjectDir)\Resources\Associations"</PostBuildEvent>
+  </PropertyGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Sentry.4.13.0\build\Sentry.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Sentry.4.13.0\build\Sentry.targets'))" />
+  </Target>
+  <Import Project="..\packages\Sentry.4.13.0\build\Sentry.targets" Condition="Exists('..\packages\Sentry.4.13.0\build\Sentry.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,11 @@
+﻿{
+	"Version": "1",
+	"Order": "1",
+	"Name": "Static Library",
+	"Description": "A static library (.lib)",
+	"Type": "Lib",
+	"Icon": "StaticLib.ico",
+	"IsCpp": true,
+	"Files": [
+	]
+}

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DevProject xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+  <CCompilerParameters></CCompilerParameters>
+  <CppCompilerParameters>-D__LARGE__</CppCompilerParameters>
+  <ExecuteParameters />
+  <FileName>Windows Hello.ndev</FileName>
+  <Folders />
+  <IsCpp>true</IsCpp>
+  <LinkerParameters></LinkerParameters>
+  <Output>Windows Hello.exe</Output>
+  <ProjectDirectories>
+    <Includes />
+    <Libraries />
+    <Resources />
+  </ProjectDirectories>
+  <ProjectName>Windows Hello</ProjectName>
+  <ProjectType>GUI</ProjectType>
+  <Units>
+    <Unit>
+      <DoCompile>true</DoCompile>
+      <DoLink>true</DoLink>
+      <Filename>WHello.cpp</Filename>
+      <IsCpp>true</IsCpp>
+      <IsResource>false</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+  </Units>
+  <Version>1.0</Version>
+</DevProject>

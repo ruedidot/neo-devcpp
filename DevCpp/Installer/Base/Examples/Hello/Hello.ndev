@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DevProject xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+  <CCompilerParameters></CCompilerParameters>
+  <CppCompilerParameters></CppCompilerParameters>
+  <ExecuteParameters />
+  <FileName>Hello.ndev</FileName>
+  <Folders />
+  <IsCpp>true</IsCpp>
+  <LinkerParameters></LinkerParameters>
+  <Output>Hello.exe</Output>
+  <ProjectDirectories>
+    <Includes />
+    <Libraries />
+    <Resources />
+  </ProjectDirectories>
+  <ProjectName>Hello</ProjectName>
+  <ProjectType>Console</ProjectType>
+  <Units>
+    <Unit>
+      <DoCompile>true</DoCompile>
+      <DoLink>true</DoLink>
+      <Filename>Hello.cpp</Filename>
+      <IsCpp>false</IsCpp>
+      <IsResource>false</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+  </Units>
+  <Version>1.0</Version>
+</DevProject>

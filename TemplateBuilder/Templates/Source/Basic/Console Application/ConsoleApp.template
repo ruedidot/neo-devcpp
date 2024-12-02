@@ -1,0 +1,11 @@
+﻿{
+	"Version":  "1",
+	"Name": "C Console Application",
+	"Description": "A standard console application (DOS)",
+	"Type": "Console",
+	"Icon": "Console.ico",
+	"IsCpp": true,
+	"Files": [
+			"main.c"
+	]
+}

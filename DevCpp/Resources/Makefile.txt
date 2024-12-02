@@ -1,0 +1,33 @@
+﻿#
+# Project: $PROJECT$
+# $COMMENT$
+#
+
+CC       = $CC$
+CPP      = $CPP$
+WINDRES  = $WINDRES$
+RES		 = $RES$
+OBJ      = $OBJS$ $(RES)
+LINKOBJ  = $OBJS$ $(RES)
+LIBS     = $LIBRARIES$
+INCS     = $CINCLUDES$
+CXXINCS  = $CPPINCLUDES$
+BIN      = $BINARY$
+LDFLAGS  = $LDFLAGS$
+CXXFLAGS = $(CXXINCS) $CXXFLAGS$
+CFLAGS   = $(INCS) $CFLAGS$
+RM       = rm -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS) $(LDFLAGS)
+
+$OBJ:SOURCE$
+
+$RES:RC$
