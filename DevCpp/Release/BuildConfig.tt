@@ -1,0 +1,198 @@
+﻿<#@ template debug="true" hostspecific="true" language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ assembly name="Newtonsoft.Json" #>
+<#@ assembly name="System.Xml" #>
+<#@ assembly name="System.Xml.Linq" #>
+<#@ assembly name="EnvDTE" #>
+<#@ assembly name="NuGet.Packaging" #>
+<#@ assembly name="NuGet.Packaging.Core" #> 
+<#@ assembly name="NuGet.Packaging.Core.Types" #> 
+<#@ assembly name="NuGet.Versioning" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Runtime" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #> 
+<#@ import namespace="System.Xml" #> 
+<#@ import namespace="System.Xml.Linq" #>
+<#@ import namespace="System.Collections.Generic" #> 
+<#@ import namespace="Newtonsoft.Json" #> 
+<#@ import namespace="Newtonsoft.Json.Linq" #>
+<#@ import namespace="NuGet.Packaging" #>
+<#@ import namespace="NuGet.Versioning" #>
+<#@ output extension=".cs" #>
+
+<#
+	//read specific information
+	string buildConfigFilename = Path.GetDirectoryName(Host.TemplateFile) + @"\BuildConfig.json";
+	var rawJson = File.ReadAllText(buildConfigFilename);
+
+	string applicationName = (string)JObject.Parse(rawJson)["application-name"];
+	string majorVersion = (string)JObject.Parse(rawJson)["version"]["major"];
+	string minorVersion = (string)JObject.Parse(rawJson)["version"]["minor"];
+
+	string compilerName = (string)JObject.Parse(rawJson)["compiler"]["compiler-name"];
+	string compilerPlatform = (string)JObject.Parse(rawJson)["compiler"]["platform"];
+
+	IList<JToken> componentsArray = JObject.Parse(rawJson)["compiler"]["components"].Children().ToList();
+	List<string> components = new List<string>();
+	foreach (JToken token in componentsArray) {
+		components.Add(token.ToObject<string>());
+	}
+
+	string applicationHomeUrl = (string)JObject.Parse(rawJson)["application-home-url"];
+
+	// read packages.config (third-party libraries)
+	var serviceProvider = this.Host as IServiceProvider;
+    var dte = serviceProvider.GetService(typeof(EnvDTE.DTE)) as EnvDTE.DTE;
+    string solutionPath = Host.ResolveAssemblyReference("$(ProjectDir)");
+	string packageConfigFilename = Path.Combine(solutionPath, "packages.config");
+
+	List<PackageReference> packageReferences = new List<PackageReference>();
+
+	using (var fs = new FileStream(packageConfigFilename, FileMode.Open)) {
+		PackagesConfigReader reader = new PackagesConfigReader(fs);
+        packageReferences.AddRange(reader.GetPackages());
+    }
+#>
+using System.Reflection;
+using System.Collections.Generic;
+
+[assembly: AssemblyVersion("<#= majorVersion #>.<#= minorVersion #>.<#= buildNumber #>.<#= revisionNumber #>")]
+[assembly: AssemblyFileVersion("<#= majorVersion #>.<#= minorVersion #>.<#= buildNumber #>.<#= revisionNumber #>")]
+
+namespace DevCpp.Release {
+	public class BuildConfig {
+
+		public static class Version {
+			public static int Major {
+				get {
+					return <#= majorVersion #>;
+				} 
+			}
+
+			public static int Minor {
+				get {
+					return <#= minorVersion #>;
+				}
+			}
+
+			public static int BuildNumber {
+				get {
+					return <#= buildNumber #>;
+				}		
+			}
+		
+			public static int RevisionNumber {
+				get {
+					return <#= revisionNumber #>;
+				}
+			}
+
+			public static string VersionAsString() {
+				return "<#= majorVersion #>.<#= minorVersion #>.<#= buildNumber #>.<#= revisionNumber #>";
+			}
+		}
+
+		public static class Compiler {
+			public static string Name {
+				get {
+					return "<#= compilerName #>";
+				}
+			}
+
+			public static string Platform {
+				get {
+					return "<#= compilerPlatform #>";
+				}
+			}
+
+			public static string[] Components {
+				get {
+					List<string> components = new List<string>();
+<#
+PushIndent("    ");
+PushIndent("    ");
+PushIndent("    ");
+PushIndent("    ");
+PushIndent("    ");
+foreach (string component in components) {
+	WriteLine(string.Format("components.Add(\"{0}\");", component));
+}
+PopIndent();
+PopIndent();
+PopIndent();
+PopIndent();
+PopIndent();
+#>
+					return components.ToArray();;
+				}
+			}
+		}
+
+		public class Library { 
+			public string Name {
+				get; set;
+			}
+
+			public string Version {
+				get; set;
+			}
+		}
+
+		public static Library[] Libraries {
+			get {
+				List<Library> libraries = new List<Library>();
+<#
+PushIndent("    ");
+PushIndent("    ");
+PushIndent("    ");
+PushIndent("    ");
+foreach (PackageReference packageReference in packageReferences) {
+	string id = packageReference.PackageIdentity.Id;
+	string version = packageReference.PackageIdentity.Version.ToString();
+	string library = string.Format("libraries.Add(new Library() {{ Name = \"{0}\", Version = \"{1}\" }});", id, version);
+	WriteLine(library);
+}
+PopIndent();
+PopIndent();
+PopIndent();
+PopIndent();
+#>
+				return libraries.ToArray();
+			}
+		}
+
+		public static string BuildMode {
+			get {
+#if DEBUG
+				return "DEBUG";
+#else
+				return "RELEASE";
+#endif
+			}
+		}
+
+		public static string OSArchitecture {
+			get {
+				return System.Runtime.InteropServices.RuntimeInformation.OSArchitecture.ToString();
+			}
+		}
+
+		public static string ApplicationName {
+			get {
+				return "<#= applicationName #>";
+			}
+		}
+
+		public static string ApplicationHomeUrl {
+			get {
+				return "<#= applicationHomeUrl #>";
+			}
+		}
+	}
+}
+
+<#+
+    int buildNumber = (int)(DateTime.UtcNow - new DateTime(2010,1,1)).TotalDays;
+	int revisionNumber = (int)DateTime.Now.Subtract(DateTime.Today).TotalSeconds / 2;
+#>

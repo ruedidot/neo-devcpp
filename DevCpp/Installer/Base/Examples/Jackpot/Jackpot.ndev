@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DevProject xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+  <CCompilerParameters i:nil="true" />
+  <CppCompilerParameters i:nil="true" />
+  <ExecuteParameters />
+  <FileName>Jackpot.ndev</FileName>
+  <Folders />
+  <IsCpp>true</IsCpp>
+  <LinkerParameters i:nil="true" />
+  <Output>Jackpot.exe</Output>
+  <ProjectDirectories>
+    <Includes />
+    <Libraries />
+    <Resources />
+  </ProjectDirectories>
+  <ProjectName>Jackpot</ProjectName>
+  <ProjectType>Console</ProjectType>
+  <Units>
+    <Unit>
+      <DoCompile>true</DoCompile>
+      <DoLink>true</DoLink>
+      <Filename>main.cpp</Filename>
+      <IsCpp>true</IsCpp>
+      <IsResource>false</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+  </Units>
+  <Version>1.0</Version>
+</DevProject>

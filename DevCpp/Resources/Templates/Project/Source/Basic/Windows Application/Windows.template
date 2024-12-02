@@ -1,0 +1,12 @@
+﻿{
+	"Version": "1",
+	"Order": "1",
+	"Name": "Windows Application",
+	"Description": "A standard Windows application",
+	"Type": "GUI",
+	"Icon": "Windows.ico",
+	"IsCpp": true,
+	"Files": [
+		"main.c"
+	]
+}

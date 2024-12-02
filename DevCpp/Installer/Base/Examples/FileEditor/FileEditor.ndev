@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DevProject xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+  <CCompilerParameters></CCompilerParameters>
+  <CppCompilerParameters></CppCompilerParameters>
+  <ExecuteParameters />
+  <FileName>FileEditor.ndev</FileName>
+  <Folders />
+  <Icon>FileEditor.ico</Icon>
+  <IsCpp>false</IsCpp>
+  <LinkerParameters></LinkerParameters>
+  <Output>FileEditor.exe</Output>
+  <ProjectDirectories>
+    <Includes />
+    <Libraries />
+    <Resources />
+  </ProjectDirectories>
+  <ProjectName>FileEditor</ProjectName>
+  <ProjectType>GUI</ProjectType>
+  <Units>
+    <Unit>
+      <DoCompile>true</DoCompile>
+      <DoLink>true</DoLink>
+      <Filename>Main.c</Filename>
+      <IsCpp>false</IsCpp>
+      <IsResource>false</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+    <Unit>
+      <DoCompile>false</DoCompile>
+      <DoLink>false</DoLink>
+      <Filename>Main.h</Filename>
+      <IsCpp>false</IsCpp>
+      <IsResource>false</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+    <Unit>
+      <DoCompile>true</DoCompile>
+      <DoLink>true</DoLink>
+      <Filename>Menu.rc</Filename>
+      <Folder>
+        <Name>#include &lt;windows.h&gt;</Name>
+      </Folder>
+      <IsCpp>false</IsCpp>
+      <IsResource>true</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+  </Units>
+  <Version>1.0</Version>
+</DevProject>

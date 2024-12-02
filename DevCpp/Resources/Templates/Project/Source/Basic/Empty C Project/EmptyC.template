@@ -1,0 +1,10 @@
+﻿{
+	"Version":  "1",
+	"Name": "Empty C project",
+	"Description": "An empty C project",
+	"Type": "Console",
+	"Icon": "Empty.ico",
+	"IsCpp": false,
+	"Files": [
+	]
+}

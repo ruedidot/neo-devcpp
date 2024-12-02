@@ -1,0 +1,11 @@
+﻿{
+	"Version":  "1",
+	"Name": "Hello World",
+	"Description": "A basic Hello World program",
+	"Type": "Console",
+	"Icon": "Communication.ico",
+	"IsCpp": true,
+	"Files": [
+		"Main.cpp"
+	]
+}

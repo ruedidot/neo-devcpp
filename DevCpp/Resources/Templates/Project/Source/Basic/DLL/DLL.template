@@ -1,0 +1,13 @@
+﻿{
+	"Version": "1",
+	"Name": "DLL",
+	"Description": "A Dynamic Link Library",
+	"Type": "DLL",
+	"Icon": "DLL.ico",
+	"IsCpp": true,
+	"CppCompilerParameters": "-DBUILDING_DLL",
+	"Files": [
+		"dllmain.cpp",
+		"dll.h"
+	]
+}

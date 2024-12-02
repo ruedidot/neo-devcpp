@@ -1,0 +1,12 @@
+﻿{
+	"Version":  "1",
+	"Name": "OpenGL",
+	"Description": "A basic OpenGL program",
+	"Type": "GUI",
+	"Icon": "Pizza.ico",
+	"IsCpp": true,
+	"LinkerParameters":  "-lopengl32",
+	"Files": [
+		"main.c"
+	]
+}

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DevProject xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+  <CCompilerParameters></CCompilerParameters>
+  <CppCompilerParameters></CppCompilerParameters>
+  <ExecuteParameters />
+  <FileName>OpenGL.ndev</FileName>
+  <Folders />
+  <Icon>OpenGL.ico</Icon>
+  <IsCpp>true</IsCpp>
+  <LinkerParameters>-lopengl32 -lglu32</LinkerParameters>
+  <Output>OpenGL.exe</Output>
+  <ProjectDirectories>
+    <Includes />
+    <Libraries />
+    <Resources />
+  </ProjectDirectories>
+  <ProjectName>OpenGL</ProjectName>
+  <ProjectType>GUI</ProjectType>
+  <Units>
+    <Unit>
+      <DoCompile>true</DoCompile>
+      <DoLink>true</DoLink>
+      <Filename>Main.cpp</Filename>
+      <IsCpp>true</IsCpp>
+      <IsResource>false</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+  </Units>
+  <Version>1.0</Version>
+</DevProject>

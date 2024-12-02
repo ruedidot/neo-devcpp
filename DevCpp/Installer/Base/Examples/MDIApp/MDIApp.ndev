@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DevProject xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+  <CCompilerParameters></CCompilerParameters>
+  <CppCompilerParameters></CppCompilerParameters>
+  <ExecuteParameters />
+  <FileName>MDIApp.ndev</FileName>
+  <Folders />
+  <IncludeVersionInfo>false</IncludeVersionInfo>
+  <IsCpp>true</IsCpp>
+  <LinkerParameters>-lcomctl32</LinkerParameters>
+  <Output>MDIApp.exe</Output>
+  <ProjectDirectories>
+    <Includes />
+    <Libraries />
+    <Resources />
+  </ProjectDirectories>
+  <ProjectName>MDIApp</ProjectName>
+  <ProjectType>GUI</ProjectType>
+  <Units>
+    <Unit>
+      <DoCompile>true</DoCompile>
+      <DoLink>true</DoLink>
+      <Filename>mdi_unit.c</Filename>
+      <IsCpp>false</IsCpp>
+      <IsResource>false</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+    <Unit>
+      <DoCompile>true</DoCompile>
+      <DoLink>true</DoLink>
+      <Filename>mdi_unit.h</Filename>
+      <IsCpp>false</IsCpp>
+      <IsResource>false</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+    <Unit>
+      <DoCompile>true</DoCompile>
+      <DoLink>true</DoLink>
+      <Filename>mdi_res.rc</Filename>
+      <IsCpp>false</IsCpp>
+      <IsResource>true</IsResource>
+      <RelativePath></RelativePath>
+    </Unit>
+  </Units>
+  <Version>1.0</Version>
+</DevProject>
