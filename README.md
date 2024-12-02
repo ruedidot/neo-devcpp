@@ -16,7 +16,7 @@ The main features include:
 - Support TDM-GCC 5.1.0 32
 - Integrated debugging (using GDB)
 - Project Manager with two views (Virtual folders, or C/C++ category views)
-- Customizable syntax highlighting editor (default themes Classic, Borland, Visual Studio. Ocean, Twilight)
+- Customizable syntax highlighting editor (default themes Classic, Borland, Visual Studio, Ocean, Twilight)
 - Simplified Code Completion
 - Code formatting support (AStyle)
 - Quickly create Windows, console, static libraries and DLLs
