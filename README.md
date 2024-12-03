@@ -62,8 +62,7 @@ Yes, we do have bugs. Trying to test myself and probably some hidden bugs are st
 
 # Bundled Compiler
 
-TDM GCC 5.1.0 32bit is the bundled compiler. You can find it below. 
-Although it has been tested with TDM GCC versions 9.2.0 and 10.3.0.
+TDM GCC 5.1.0 32bit is the bundled compiler (I know, it's quite old, although the application has been tested with TDM GCC versions 9.2.0 and 10.3.0, both 32 and 64bit). You can find it below. 
 
 [https://sourceforge.net/projects/tdm-gcc/files/](https://sourceforge.net/projects/tdm-gcc/files/)
 
