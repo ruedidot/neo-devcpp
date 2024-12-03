@@ -15,7 +15,7 @@ I will post the instructions on how to compile, build, test and most important, 
 # Features
 The main features include:
 
-- Support TDM-GCC 5.1.0 32 (should work with newer versions too, like 9.2 and 10)
+- Support TDM-GCC 5.1.0 32 (should work with newer versions too, like 9.2 and 10.3)
 - Integrated debugging (using GDB, version greater than 8)
 - Project Manager with two views (Virtual folders, or C/C++ category views)
 - Customizable syntax highlighting editor (default themes Classic, Borland, Visual Studio, Ocean, Twilight)
@@ -30,7 +30,7 @@ The main features include:
 - Code folding
 - Themes (Blue, Silver, System)
 - Import projects from File System or original Dev-C++ project files
-- Project configuration including bookmarks, watches, and breakpoints
+- User project configuration including bookmarks, watches, and breakpoints
 - Find (including incremental) and replace facilities
 - Editing facilities like duplicate lines, delete lines, comment/uncomment lines
 - To-Do tracking
@@ -60,9 +60,17 @@ Find below some screenshots from the project in real action.
 # Bugs
 Yes, we do have bugs. Trying to test myself and probably some hidden bugs are still there. Working on them as they appear.
 
+# Bundled Compiler
+
+TDM GCC 5.1.0 32bit is the bundled compiler. You can find it below. 
+Although it has been tested with TDM GCC versions 9.2.0 and 10.3.0.
+
+[https://sourceforge.net/projects/tdm-gcc/files/](https://sourceforge.net/projects/tdm-gcc/files/)
+
 # Original Dev-C++ Project
 
 Find out more about the original developers of Bloodshed Dev-C++:
+
 [https://www.bloodshed.net/devcpp.html](https://www.bloodshed.net/devcpp.html)
 
 # What's next?
