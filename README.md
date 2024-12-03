@@ -1,6 +1,6 @@
 [![CI](https://github.com/ruedidot/neo-devcpp/actions/workflows/CI-main-workflow.yml/badge.svg)](https://github.com/ruedidot/neo-devcpp/actions/workflows/CI-main-workflow.yml)
 
-# Neo-DevCpp
+# Neo Dev-C++
 
 Hey there, welcome.
 
@@ -59,6 +59,11 @@ Find below some screenshots from the project in real action.
 
 # Bugs
 Yes, we do have bugs. Trying to test myself and probably some hidden bugs are still there. Working on them as they appear.
+
+# Original Dev-C++ Project
+
+Find out more about the original developers of Bloodshed Dev-C++:
+[https://www.bloodshed.net/devcpp.html](https://www.bloodshed.net/devcpp.html)
 
 # What's next?
 Well, that's all for now.
