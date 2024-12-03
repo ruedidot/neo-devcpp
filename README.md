@@ -1,3 +1,5 @@
+[![CI](https://github.com/ruedidot/neo-devcpp/actions/workflows/CI-main-workflow.yml/badge.svg)](https://github.com/ruedidot/neo-devcpp/actions/workflows/CI-main-workflow.yml)
+
 # Neo-DevCpp
 
 Hey there, welcome.
