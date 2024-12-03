@@ -36,6 +36,7 @@ The main features include:
 - To-Do tracking
 - Built-in code snippets
 - Support for different file encodings
+- Docking
 - On Start feature: empty workspace, start window or last opened project
 
 ### Supported Operating Systems:
