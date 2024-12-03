@@ -35,8 +35,9 @@ The main features include:
 - Editing facilities like duplicate lines, delete lines, comment/uncomment lines
 - To-Do tracking
 - Built-in code snippets
+- Support for different file encodings
 
-### Supported Operating System:
+### Supported Operating Systems:
 
 - Windows 7
 - Windows 8.1
@@ -57,8 +58,12 @@ Find below some screenshots from the project in real action.
 ## Debugging in action with Watches and Stacktrace
 ![image](https://github.com/user-attachments/assets/dd6214a1-552c-4304-972e-53306d37301f)
 
+# Easter Egg
+
+Can you find the easter egg? Same location as the original one, but tweaked a little bit.
+
 # Bugs
-Yes, we do have bugs. Trying to test myself and probably some hidden bugs are still there. Working on them as they appear.
+Yes, we do have bugs. Trying to test myself and probably some hidden bugs are still there. Working on them as they appear. If you find them, please submit ;-)
 
 # Bundled Compiler
 
