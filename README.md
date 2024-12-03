@@ -43,7 +43,7 @@ The main features include:
 - Windows 10
 - Windows 11
 
- * Windows 7 may require installation of .NET 4.8 and Visual Studio Redistributable package, required by the GDB debugger
+Windows 7 may require installation of .NET 4.8 and Visual Studio Redistributable package, required by the GDB debugger
 
 # Images/Screenshots
 Find below some screenshots from the project in real action.
