@@ -15,8 +15,8 @@ I will post the instructions on how to compile, build, test and most important, 
 # Features
 The main features include:
 
-- Support TDM-GCC 5.1.0 32
-- Integrated debugging (using GDB)
+- Support TDM-GCC 5.1.0 32 (should work with newer versions too, like 9.2 and 10)
+- Integrated debugging (using GDB, version greater than 8)
 - Project Manager with two views (Virtual folders, or C/C++ category views)
 - Customizable syntax highlighting editor (default themes Classic, Borland, Visual Studio, Ocean, Twilight)
 - Simplified Code Completion
@@ -38,10 +38,12 @@ The main features include:
 
 ### Supported Operating System:
 
-- Windows 7 (Windows 7 may require installation of .NET 4.8 and Visual Studio Redistributable package, for the TDM GCC compiler)
+- Windows 7
 - Windows 8.1
 - Windows 10
 - Windows 11
+
+ * Windows 7 may require installation of .NET 4.8 and Visual Studio Redistributable package, required by the GDB debugger
 
 # Images/Screenshots
 Find below some screenshots from the project in real action.
@@ -49,7 +51,7 @@ Find below some screenshots from the project in real action.
 ## Project View and Editor with breakpoints
 ![image](https://github.com/user-attachments/assets/f47e0210-0d3c-4f1c-a6fe-ad370c994603)
 
-## Editor Options and Formatting tab
+## Editor Options and Formatting
 ![image](https://github.com/user-attachments/assets/2b7ab120-ba93-4ee5-b851-5f7882b8a60e)
 
 ## Debugging in action with Watches and Stacktrace
