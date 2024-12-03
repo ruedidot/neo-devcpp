@@ -60,6 +60,21 @@ Find below some screenshots from the project in real action.
 ## Debugging in action with Watches and Stacktrace
 ![image](https://github.com/user-attachments/assets/dd6214a1-552c-4304-972e-53306d37301f)
 
+# Third Party Libraries
+
+- Krypton
+- AStyle
+- Scintilla
+- Sentry
+- ScintillaNET
+- AutoCompleteMenu-ScintillaNET
+- CommandLineParser
+- ObjectListView
+- ScintillaNetPrinting
+- StackTraceParser
+- UTF.Unknown
+- Newtonsoft.Json
+
 # Easter Egg
 
 Can you find the easter egg? Same location as the original one, but tweaked a little bit.
