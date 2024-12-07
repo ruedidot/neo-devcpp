@@ -1,4 +1,5 @@
 [![CI](https://github.com/ruedidot/neo-devcpp/actions/workflows/CI-main-workflow.yml/badge.svg)](https://github.com/ruedidot/neo-devcpp/actions/workflows/CI-main-workflow.yml)
+[![CodeQL](https://github.com/ruedidot/neo-devcpp/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/ruedidot/neo-devcpp/actions/workflows/github-code-scanning/codeql)
 
 # Neo Dev-C++
 
