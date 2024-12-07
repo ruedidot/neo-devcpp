@@ -972,7 +972,6 @@
     <None Include="Resources\setup.bmp" />
     <None Include="Resources\activebreakpoint.png" />
     <None Include="Resources\backtrace.png" />
-    <None Include="Installer\Dev-C++4.0.5441.24797-TDM-GCC-5.1.0.Setup.exe" />
     <Content Include="Resources\breakpoint.png" />
     <None Include="Resources\callstack.png" />
     <None Include="Resources\down.png" />

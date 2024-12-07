@@ -199,10 +199,8 @@
   <ItemGroup>
     <Content Include="x64\License.txt" />
     <Content Include="x64\SciLexer.dll" />
-    <Content Include="x64\SciLexer.pdb" />
     <Content Include="x86\License.txt" />
     <Content Include="x86\SciLexer.dll" />
-    <Content Include="x86\SciLexer.pdb" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="x64\SciLexer.exp" />

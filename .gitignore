@@ -403,3 +403,10 @@ FodyWeavers.xsd
 # Additional files built by Visual Studio
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio
+/Utils/TemplateLibrary.dll
+/Utils/TemplateBuilder.exe
+/Utils/NuGet.Frameworks.dll
+/Utils/NuGet.Configuration.dll
+/Utils/NuGet.Common.dll
+/Utils/Newtonsoft.Json.dll
+/Utils/CommandLine.dll
