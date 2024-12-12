@@ -8,6 +8,7 @@ using DevCpp.Editor;
 using DevCpp.Editor.Formatter;
 using DevCpp.Models;
 using DevCpp.Models.Entities;
+using DevCpp.Parser;
 using DevCpp.Project.Entities;
 using DevCpp.Project.Helpers;
 using DevCpp.Project.Templates;
@@ -99,6 +100,7 @@ namespace DevCpp
 
         private Rectangle mBounds;
         private ProjectView mProjectView;
+        private ClassView mClassView;
         private CompilerOutputView mCompilerOutputView;
         private MessageListView mMessageListView;
         private FindResultsView mFindResultsView;
@@ -112,6 +114,8 @@ namespace DevCpp
         private Compiler mCompiler;
 
         private DebugSession mDebugSession;
+        private ParserManager mParserManager;
+        private Stopwatch mStopWatch;
 
         private DevCppWorkspaceManager mDevCppWorkspaceManager;
 
@@ -474,6 +478,10 @@ namespace DevCpp
             mProjectView.NodeDoubleClick += new DevCpp.UI.Views.Left.ProjectView.NodeDoubleClickHandler(ProjectViewNodeDoubleClickEvent);
             mProjectView.NodeMove += new DevCpp.UI.Views.Left.ProjectView.NodeMoveHandler(ProjectViewNodeMoveEvent);
 
+            mClassView = new ClassView("Class View");
+            mClassView.Dock = DockStyle.Fill;
+            mClassView.ViewItemClick += ClassViewNodeClickedHandler;
+
             mCompilerOutputView = new CompilerOutputView("Build Output");
             mMessageListView = new MessageListView("Error List");
             mFindResultsView = new FindResultsView("Find Results");
@@ -487,6 +495,7 @@ namespace DevCpp
             DebugWorkspace debugWorkspace = new DebugWorkspace("Debug", KryptonDockingManager);
             debugWorkspace.Register(new DevCppView[] {
                 new DevCppView(mProjectView, DevCppView.DevCppViewPositionEnum.Left, true, true),
+                new DevCppView(mClassView, DevCppView.DevCppViewPositionEnum.Left, false, true),
                 new DevCppView(mCompilerOutputView, DevCppView.DevCppViewPositionEnum.Bottom, true, true),
                 new DevCppView(mMessageListView, DevCppView.DevCppViewPositionEnum.Bottom, false, true),
                 new DevCppView(mFindResultsView, DevCppView.DevCppViewPositionEnum.Bottom, false, true),
@@ -500,6 +509,7 @@ namespace DevCpp
             DevelopmentWorkspace baseWorkspace = new DevelopmentWorkspace("Development", KryptonDockingManager);
             baseWorkspace.Register(new DevCppView[] {
                 new DevCppView(mProjectView, DevCppView.DevCppViewPositionEnum.Left, true, true),
+                new DevCppView(mClassView, DevCppView.DevCppViewPositionEnum.Left, true, true),
                 new DevCppView(mCompilerOutputView, DevCppView.DevCppViewPositionEnum.Bottom, true, true),
                 new DevCppView(mMessageListView, DevCppView.DevCppViewPositionEnum.Bottom, true, true),
                 new DevCppView(mFindResultsView, DevCppView.DevCppViewPositionEnum.Bottom, false, true),
@@ -702,6 +712,13 @@ namespace DevCpp
             InsertDialogResourceDialog dialogFont = new InsertDialogResourceDialog();
             if (dialogFont.ShowDialog() == DialogResult.OK) {
                 GetActiveEditor()?.InsertText("\n\r" + dialogFont.FormattedResource + "\n\r");
+            }
+        }
+
+        private void ClassViewNodeClickedHandler(object sender, UnitArgs e) {
+            Unit unit = mProject.UnitCollection.FindByFilename(Path.Combine(mProject.BaseDir, e.Filename));
+            if (unit != null) {
+                DoOpenUnit(unit, e.Line, 1);
             }
         }
 
@@ -1024,6 +1041,8 @@ namespace DevCpp
             FileLengthToolStripStatusLabel.Text = string.Empty;
 
             DevCpp.Configuration.DevCpp config = ConfigurationSingleton.Instance.DevCpp;
+
+            ParserManager.Instance.ParseProgressHandler += new ParserManager.ParseProgress(ParseProgressHandler);
         }
 
         public void SetStatusbarMessage(string message) {
@@ -1615,6 +1634,9 @@ namespace DevCpp
                 mProjectView.Project = mProject;
                 mBreakpointsView.Project = mProject;
 
+                ParserManager parserManager = ParserManager.Instance;
+                parserManager.Enqueue(mProject.UnitCollection.ToList<Unit>());
+
                 // set project to recent collection
                 mMRUProjects.AddFirst(Path.Combine(mProject.BaseDir, mProject.FileName));
 
@@ -1636,6 +1658,51 @@ namespace DevCpp
                 MessageBoxEx.Show("The selected project file is invalid or corrupted and could not be opened.",
                     BuildConfig.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void ParseProgressHandler(object sender, ParseProgressEventArgs e) {
+            switch (e.Stage) {
+                case ParseProgressEventArgs.ParseStageEnum.Started:
+                    mStopWatch = new Stopwatch();
+                    mStopWatch.Start();
+
+                    // update IDE state
+                    mIDEState = IDEStateEnum.Processing;
+
+                    // make them visible
+                    Invoke(new MethodInvoker(delegate () {
+                        BuildStageToolStripStatusLabel.Visible = true;
+                        BuildProgressToolStripProgressBar.Visible = true;
+                        TextOperationToolStripStatusLabel.Text = "Loading project...";
+                    }));
+                    break;
+
+                case ParseProgressEventArgs.ParseStageEnum.Parsing:
+                    Invoke(new MethodInvoker(delegate () {
+                        BuildStageToolStripStatusLabel.Text = e.Stage.ToString() + " " + e.Filename;
+                        BuildProgressToolStripProgressBar.Value = (int)e.Progress;
+                    }));
+                    break;
+
+                case ParseProgressEventArgs.ParseStageEnum.Finished:
+                    mStopWatch.Stop();
+                    TimeSpan ts = mStopWatch.Elapsed;
+
+                    Invoke(new MethodInvoker(delegate () {
+                        // make them invisible again
+                        BuildStageToolStripStatusLabel.Visible = false;
+                        BuildProgressToolStripProgressBar.Visible = false;
+                        lock (mProject) {
+                            TextOperationToolStripStatusLabel.Text = string.Format("Project loaded ({0} files parsed in {1:0}.{2:0000} seconds)", mProject.UnitCollection.Count,
+                                ts.Seconds, ts.Milliseconds / 10);
+                        }
+                    }));
+
+                    // update IDE state
+                    mIDEState = IDEStateEnum.Idle;
+                    break;
+            }
+            return;
         }
 
         #region I/O support methods

@@ -351,6 +351,28 @@
     <Compile Include="Build\Entities\CCompilerOptions.cs" />
     <Compile Include="Debugger\Impl\DebuggerExceptionEventArgs.cs" />
     <Compile Include="Debugger\Impl\DebuggerNotStartedException.cs" />
+    <Compile Include="Parser\CacheManager.cs" />
+    <Compile Include="Parser\CppParser.cs" />
+    <Compile Include="Parser\CppParserCache.cs" />
+    <Compile Include="Parser\CppParserHelper.cs" />
+    <Compile Include="Parser\CppParserSingleton.cs" />
+    <Compile Include="Parser\CppPreprocessor.cs" />
+    <Compile Include="Parser\CppTokenizer.cs" />
+    <Compile Include="Parser\Includes.cs" />
+    <Compile Include="Parser\ParseMap.cs" />
+    <Compile Include="Parser\ParseProgressEventArgs.cs" />
+    <Compile Include="Parser\ParserManager.cs" />
+    <Compile Include="Parser\Parsers\AST.cs" />
+    <Compile Include="Parser\Parsers\Impl\ToDoParser.cs" />
+    <Compile Include="Parser\Parsers\IParser.cs" />
+    <Compile Include="Parser\Parsers\ParserFactory.cs" />
+    <Compile Include="Parser\Parsers\ParserMapCollection.cs" />
+    <Compile Include="Parser\Parsers\ParserTypeEnum.cs" />
+    <Compile Include="Parser\Parsers\ToDoMap.cs" />
+    <Compile Include="Parser\Statement.cs" />
+    <Compile Include="Parser\StatementClassScopeTypeEnum.cs" />
+    <Compile Include="Parser\StatementTypeEnum.cs" />
+    <Compile Include="Parser\StatementScopeTypeEnum.cs" />
     <Compile Include="Project\Entities\ExtendedNotifyCollectionChangedActionEnum.cs" />
     <Compile Include="Project\Entities\ExtendedNotifyCollectionChangedEventArgs.cs" />
     <Compile Include="Project\Entities\ExtendedPropertyChangedEventArgs.cs" />
@@ -364,6 +386,13 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="UI\Views\IDevCppViewEvents.cs" />
+    <Compile Include="UI\Views\Left\ClassView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\Views\Left\ClassView.Designer.cs">
+      <DependentUpon>ClassView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utils\CharHelper.cs" />
     <Compile Include="Workspace\DevCppWorkspaceBase.cs" />
     <Compile Include="Workspace\DevCppWorkspaceManager.cs" />
     <Compile Include="Workspace\IDevCppWorkspace.cs" />
@@ -1180,6 +1209,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Views\Debug\CallStackView.resx">
       <DependentUpon>CallStackView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Views\Left\ClassView.resx">
+      <DependentUpon>ClassView.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Views\Left\ProjectView.resx">
       <DependentUpon>ProjectView.cs</DependentUpon>
