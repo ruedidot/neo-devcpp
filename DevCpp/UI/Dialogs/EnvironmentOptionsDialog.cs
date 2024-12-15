@@ -2,7 +2,9 @@
 using DevCpp.Registry;
 using DevCpp.Resources.Themes;
 using DevCpp.Utils;
+using Sentry.Protocol;
 using System;
+using System.Collections.ObjectModel;
 using System.Security.Principal;
 using System.Windows.Forms;
 
@@ -68,6 +70,13 @@ namespace DevCpp.UI.Dialogs {
                     UnselectAllButton.Enabled = false;
                 }
 
+                // there is no databinding for listview...
+                foreach (ExternalProgram ep in mApplication.ExternalPrograms) {
+                    ListViewItem item = new ListViewItem(ep.Extension);
+                    item.SubItems.Add(ep.Program);
+                    ExternalProgramsListViewEx.Items.Add(item);
+                }
+
                 FileTypesComboBox.ItemCheck += FileTypesComboBoxItemCheckEvent;
                 DevThemeComboBox.SelectedIndexChanged += UIThemeComboBoxSelectedIndexChangedEvent;
             }
@@ -95,6 +104,16 @@ namespace DevCpp.UI.Dialogs {
         }
 
         private void OKButtonClickEvent(object sender, EventArgs e) {
+            // again, there is no databinding on list view...:-(
+            ListView.ListViewItemCollection items = ExternalProgramsListViewEx.Items;
+            Collection<ExternalProgram> programs = new Collection<ExternalProgram>();
+            foreach (ListViewItem item in items) {
+                programs.Add(new ExternalProgram() {
+                    Extension = item.Text,
+                    Program = item.SubItems[1].Text
+                });
+            }
+            mApplication.ExternalPrograms = programs;
             DialogResult = System.Windows.Forms.DialogResult.OK;
         }
 
@@ -114,6 +133,26 @@ namespace DevCpp.UI.Dialogs {
                 FileAssociation f = (FileAssociation)FileTypesComboBox.Items[i];
                 FileTypesComboBox.SetItemChecked(i, false);
             }
+        }
+
+        private void AddButtonClickEvent(object sender, EventArgs e) {
+            ExternalProgramDialog dialog = new ExternalProgramDialog();
+            DialogResult result = dialog.ShowDialog();
+            if (result == System.Windows.Forms.DialogResult.OK) {
+                ExternalProgram program = dialog.ExternalProgram;
+                ListViewItem item = new ListViewItem(program.Extension);
+                item.SubItems.Add(program.Program);
+                ExternalProgramsListViewEx.Items.Add(item);
+            }
+        }
+
+        private void RemoveButtonClickEvent(object sender, EventArgs e) {
+            ListView.SelectedIndexCollection indices = ExternalProgramsListViewEx.SelectedIndices;
+            if (indices == null || indices.Count == 0) {
+                return;
+            }
+            int index = indices[0];
+            ExternalProgramsListViewEx.Items.RemoveAt(index);
         }
     }
 }

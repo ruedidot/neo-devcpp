@@ -31,11 +31,9 @@ namespace DevCpp.UI.Controls.Generic {
             var itemRenderer = new VisualStyleRenderer(state);
             var sortRenderer = new VisualStyleRenderer(sortOrder);
             var r = e.Bounds;
-            r.X += 3;
-            r.Y += 3;
-            //r.Height = r.Height + 10;
+            r.X += 1;
             itemRenderer.DrawBackground(e.Graphics, r);
-            r.Inflate(-2, 10);
+            r.Inflate(-2, 0);
             var flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter |
                 TextFormatFlags.SingleLine;
             itemRenderer.DrawText(e.Graphics, r, e.Header.Text, false, flags);
