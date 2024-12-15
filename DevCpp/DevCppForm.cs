@@ -279,7 +279,6 @@ namespace DevCpp
 
             // project browser context menu
             mMenuActionManager.Bind(OpenToolStripContextMenuItem, OpenMenuOnExecute, null);
-            mMenuActionManager.Bind(OpenWithToolStripContextMenuItem, OpenWithMenuOnExecute, null);
             mMenuActionManager.Bind(NewFileToolStripContextMenuItem, NewSourceFileMenuOnExecute, NewSourceFileMenuOnUpdate);
             mMenuActionManager.Bind(AddExistingFileToolStripContextMenuItem, AddToProjectMenuOnExecute, AddToProjectMenuOnUpdate);
             mMenuActionManager.Bind(NewVirtualFolderToolStripContextMenuItem, NewVirtualFolderContextMenuOnExecute, null);
@@ -287,6 +286,9 @@ namespace DevCpp
             mMenuActionManager.Bind(RemoveFileToolStripContextMenuItem, RemoveFileContextMenuOnExecute, RemoveFileContextMenuOnUpdate);
             mMenuActionManager.Bind(RenameToolStripContextMenuItem, RenameContextMenuOnExecute, null);
             mMenuActionManager.Bind(FilePropertiesToolStripContextMenuItem, FilePropertiesContextMenuOnExecute, FilePropertiesContextMenuOnUpdate);
+
+            // project browser context menu | open with
+            mMenuActionManager.Bind(ChooseToolStripMenuItem, ChooseExternalProgramOpenWithMenuOnExecute, null);
 
             // editor context menu
             mMenuActionManager.Bind(CloseToolStripContextMenuItem, CloseFileContextMenuOnExecute, CloseFileContextMenuOnUpdate);
@@ -1250,7 +1252,7 @@ namespace DevCpp
             }
         }
 
-        private void OpenWithMenuOnExecute(object sender, EventArgs e) {
+        private void ChooseExternalProgramOpenWithMenuOnExecute(object sender, EventArgs e) {
             object selectedItem = mProjectView.SelectedItem;
             if (selectedItem != null && selectedItem is Unit) {
                 Unit unit = (Unit)selectedItem;
@@ -3399,6 +3401,70 @@ namespace DevCpp
 
         private void IncrementalSearchMenuOnUpdate(object sender, EventArgs e) {
             IncrementalSearchToolStripMenuItem.Enabled = GetActiveEditor() != null;
+        }
+
+        private void OpenWithMenuDropDownOpeningEvent(object sender, EventArgs e) {
+            object selected = mProjectView.SelectedItem;
+            Unit unit = (Unit)selected;
+            OpenWithToolStripContextMenuItem.DropDownItems[0].Visible = true;
+
+            for (int j = OpenWithToolStripContextMenuItem.DropDownItems.Count - 3; j > 0; j--) {
+                ToolStripItem item = OpenWithToolStripContextMenuItem.DropDownItems[j];
+                if (item.GetType() == typeof(ToolStripSeparator)) {
+                    break;
+                }
+                OpenWithToolStripContextMenuItem.DropDownItems.RemoveAt(j);
+            }
+
+            Collection<ExternalProgram> programs = ConfigurationSingleton.Instance.DevCpp.Application.ExternalPrograms;
+            if (programs == null || programs.Count == 0) {
+                return;
+            }
+            bool found = false;
+
+            foreach (ExternalProgram program in programs) {
+                string extension = Path.GetExtension(program.Extension);
+                if (extension == null) {
+                    continue;
+                }
+                if (extension.Equals(Path.GetExtension(unit.Filename))) {
+                    Icon icon = null;
+                    try {
+                        icon = IconHelper.GetIconForFile(program.Program, IconHelper.ShellIconSize.Small);
+                    }
+                    catch (Exception) {
+                        // just skip
+                    }
+
+                    FileVersionInfo fileInfo = FileVersionInfo.GetVersionInfo(program.Program);
+
+                    ToolStripMenuItem menuItem = new ToolStripMenuItem() {
+                        Text = fileInfo.ProductName ?? Path.GetFileNameWithoutExtension(program.Program),
+                        Image = (icon?.ToBitmap()),
+                        Tag = program
+                    };
+                    menuItem.Click += delegate (object s2, EventArgs e2) {
+                        ExternalProgram p = (ExternalProgram)((ToolStripMenuItem)s2).Tag;
+                        Process process = new Process();
+                        ProcessStartInfo si = new ProcessStartInfo();
+                        si.Arguments = unit.FullPath.Quote();
+                        si.FileName = p.Program;
+                        process.StartInfo = si;
+                        try {
+                            process.Start();
+                        }
+                        catch (Exception) {
+                            MessageBox.Show("Could not start external program. Please, verify program name and path in configuration.", Constants.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
+                    };
+                    OpenWithToolStripContextMenuItem.DropDownItems.Insert(1, menuItem);
+                    found = true;
+                }
+            }
+            if (found) {
+                OpenWithToolStripContextMenuItem.DropDownItems[0].Visible = false;
+            }
         }
 
         private void PrintSetupMenuOnExecute(object sender, EventArgs e) {
