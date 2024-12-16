@@ -361,6 +361,13 @@ namespace DevCpp.Parser {
             return statement;
         }
 
+        private int GetCurrentClass() {
+            if (mCurrentClass.Count > 0) {
+                return mCurrentClass[mCurrentClass.Count - 1];
+            }
+            return -1;
+        }
+
         private List<Statement> GetCurrentClassLevel() {
             if (mCurrentClassLevel.Count == 0) {
                 return null;
@@ -491,7 +498,87 @@ namespace DevCpp.Parser {
             return mTokenizer.Tokens[mIndex].Text.Equals("union");
         }
 
-        private bool IsMethod(out string name, out string type, out string args) {
+        private bool IsMethod() {
+            string S = "", S1 = "", S2 = "", S3 = "";
+            bool isValid;
+            bool isDeclaration;
+            int i;
+            bool typeOk = false;
+            bool othersOk = false;
+            int currentClass = GetCurrentClass();
+
+            isValid = true;
+            i = mIndex;
+
+            while (mIndex < mTokenizer.Tokens.Count && !(mTokenizer.Tokens[mIndex].Text[0].Equals(';') ||
+                mTokenizer.Tokens[mIndex].Text[0].Equals(':') || mTokenizer.Tokens[mIndex].Text[0].Equals('{') ||
+                mTokenizer.Tokens[mIndex].Text[0].Equals('}') || mTokenizer.Tokens[mIndex].Text[0].Equals('\0'))) {
+                if (!mTokenizer.Tokens[mIndex].Text[0].Equals('#')) {
+                    S = S + mTokenizer.Tokens[mIndex].Text + " ";
+                }
+
+                if (!typeOk && (mTokenizer.Tokens[mIndex + 1].Text[0] != '(') && ((mIndex < mTokenizer.Tokens.Count - 2) && mTokenizer.Tokens[mIndex + 2].Text[0] != '(')) // type
+                {
+                    S1 = S1 + mTokenizer.Tokens[mIndex].Text + " ";
+                }
+                else if (!typeOk && (mTokenizer.Tokens[mIndex + 1].Text[0] != '(') && ((mIndex < mTokenizer.Tokens.Count - 2) && mTokenizer.Tokens[mIndex + 2].Text[0] == '(')) // type
+                {
+                    S1 = S1 + mTokenizer.Tokens[mIndex].Text + " ";
+                }
+                else if (!othersOk && (mTokenizer.Tokens[mIndex + 1].Text[0] == '(') && ((mIndex < mTokenizer.Tokens.Count - 2) && mTokenizer.Tokens[mIndex + 2].Text[0] != '(')) // command
+                {
+                    S2 = mTokenizer.Tokens[mIndex].Text;
+                    S3 = mTokenizer.Tokens[mIndex + 1].Text;
+                    typeOk = true;
+                }
+                mIndex++;
+            }
+
+            isDeclaration = false;
+            if (mTokenizer.Tokens[mIndex].Text[0].Equals(';') || mTokenizer.Tokens[mIndex].Text[0].Equals('}')) {
+                isDeclaration = true;
+                if (!mIsHeader && currentClass == -1) {
+                    isValid = false;
+                }
+            }
+            else {
+                if (mTokenizer.Tokens[mIndex].Text[0] == ':') {
+                    while (mIndex < mTokenizer.Tokens.Count && !(mTokenizer.Tokens[mIndex].Text[0].Equals(';') || mTokenizer.Tokens[mIndex].Text[0].Equals('{') ||
+                        mTokenizer.Tokens[mIndex].Text[0].Equals('}') || mTokenizer.Tokens[mIndex].Text[0].Equals('\0'))) {
+                        mIndex++;
+                    }
+                    if (mTokenizer.Tokens[mIndex].Text[0] == ';' || mTokenizer.Tokens[mIndex].Text[0] == '}') {
+                        isDeclaration = true;
+                        if (!mIsHeader && currentClass == -1) {
+                            isValid = false;
+                        }
+                    }
+                }
+            }
+
+            if (!typeOk) {
+                S1 = "";
+            }
+            if (isValid) {
+                mLastId = AddStatement(-1, currentClass, mCurrentFile, S, S1.Trim(), S2.Trim(), S3.Trim(), mTokenizer.Tokens[mIndex - 1].Line, StatementKindEnum.Function, GetScope(), mClassScope, true, false, isDeclaration);
+            }
+
+            // don't parse the function's block now... It will be parsed when user presses ctrl+space inside it ;)
+            if (mTokenizer.Tokens[mIndex].Text[0].Equals('{')) {
+                mIndex = SkipBraces(mIndex) + 1; // add 1 so that '}' is not visible to parser
+            }
+
+            if (i == mIndex) // if not moved ahead, something is wrong but don't get stuck ;)
+            {
+                if (mIndex < mTokenizer.Tokens.Count) {
+                    if (!mTokenizer.Tokens[mIndex].Text[0].Equals('{') && !mTokenizer.Tokens[mIndex].Text[0].Equals('}') && !mTokenizer.Tokens[mIndex].Text[0].Equals('\0')) {
+                        mIndex++;
+                    }
+                }
+            }
+
+
+
             int i = mIndex;
 
             name = string.Empty;
@@ -1313,15 +1400,25 @@ namespace DevCpp.Parser {
             string name, type, args;
 
             if (mTokenizer.Tokens[mIndex].Text[0].Equals('{')) {
-                SetClassLevel();
+                mLevel += 2;
                 mIndex++;
+                if (mInClass > 0) {
+                    mInClass++;
+                }
             }
             else if (mTokenizer.Tokens[mIndex].Text[0].Equals('}')) {
-                RemoveClassLevel();
+                mLevel -= 2;
                 mIndex++;
+                if (mInClass > 0) {
+                    mInClass--;
+                }
+                RemoveCurrentClass();
             }
             else if (IsPreprocessor()) {
                 HandlePreprocessor();
+            }
+            else (IsMember()) {
+                HandleMember();
             }
             else if (IsKeyword()) {
                 HandleKeyword();
@@ -1337,19 +1434,21 @@ namespace DevCpp.Parser {
                     mIndex++; //skip typedef
                     HandleStructs(true);
                 }
-                else if (IsTypedefEnum()) {
-                    mIndex++; //skip typedef
-                    HandleEnum();
-                }
                 else {
                     HandleOtherTypedefs();
                 }
             }
+            else if (IsTemplate()) {
+                HandleTemplate();
+            }
+            else if (IsUnion()) {
+                HandleUnion();
+            }
             else if (IsStruct()) {
                 HandleStructs(false);
             }
-            else if (IsMethod(out name, out type, out args)) {
-                HandleMethod(name, type, args);
+            else if (IsMethod()) {
+                HandleMethod();
             }
             else if (IsVariable()) {
                 HandleVar();
