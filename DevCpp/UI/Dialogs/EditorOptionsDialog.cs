@@ -20,6 +20,7 @@ namespace DevCpp.UI.Dialogs {
         private BindingSource mBindingThemes = new BindingSource();
         private BindingSource mBindingSyntaxTypes = new BindingSource();
         private BindingList<EditorTheme> mThemesCollection;
+        private Collection<CodeSnippet> mSnippetsCollection;
         private DevCpp.Configuration.Editor mConfig;
         private EditorTheme mTheme;
         private Font mFont;
@@ -75,7 +76,7 @@ namespace DevCpp.UI.Dialogs {
             mThemesCollection = new BindingList<EditorTheme>();
 
             // load user defined themes, if any
-            foreach (EditorTheme theme in mConfig.ThemeCollection) {
+            foreach (EditorTheme theme in mConfig.Themes) {
                 // checks for duplicated themes (by Name)
                 if (mThemesCollection.Any(t => t.Name == theme.Name)) {
                     continue;
@@ -130,6 +131,26 @@ namespace DevCpp.UI.Dialogs {
             UnderlineCheckBox.DataBindings.Add("Checked", mBindingSyntaxTypes, "IsUnderline");
             ForegroundColorPicker.DataBindings.Add("Color", mBindingSyntaxTypes, "Foreground");
             BackgroundColorPicker.DataBindings.Add("Color", mBindingSyntaxTypes, "Background");
+
+            if (mConfig.CodeSnippets == null) {
+                mSnippetsCollection = DefaultCodeSnippets.GetDefaultCodeSnippets();
+            }
+            else {
+                CodeSnippet[] array = new CodeSnippet[mConfig.CodeSnippets.Count];
+                mConfig.CodeSnippets.CopyTo(array, 0);
+                mSnippetsCollection = new Collection<CodeSnippet>(array.ToList());
+
+            }
+            foreach (CodeSnippet snippet in mSnippetsCollection) {
+                ListViewItem row = new ListViewItem(snippet.MenuEntry);
+                row.SubItems.Add(snippet.Section.ToString());
+                row.SubItems.Add(snippet.Description);
+                row.Tag = snippet;
+                SnippetsListView.Items.Add(row);
+            }
+            if (SnippetsListView.Items.Count > 0) {
+                SnippetsListView.Items[0].Selected = true;
+            }
 
             AutoIndentCheckBox.DataBindings.Add("Checked", mConfig, "AutoIndent");
             BackspaceUnindentsCheckBox.DataBindings.Add("Checked", mConfig, "BackspaceUnindents");
@@ -201,11 +222,11 @@ namespace DevCpp.UI.Dialogs {
 
         private void OKButtonClickEvent(object sender, EventArgs e) {
             // themes setup
-            mConfig.ThemeCollection.Clear();
+            mConfig.Themes.Clear();
 
             foreach (EditorTheme theme in mThemesCollection) {
                 if (theme.IsCustomized) {
-                    mConfig.ThemeCollection.Add(theme);
+                    mConfig.Themes.Add(theme);
                 }
             }
             DialogResult = DialogResult.OK;
@@ -213,6 +234,25 @@ namespace DevCpp.UI.Dialogs {
 
         private void CancelButtonClickEvent(object sender, EventArgs e) {
             DialogResult = System.Windows.Forms.DialogResult.Cancel;
+        }
+
+        private void InsertButtonClickEvent(object sender, EventArgs e) {
+            CodeSnippetDialog dialog = new CodeSnippetDialog();
+            dialog.EditorFont = mFont;
+            dialog.Theme = mTheme;
+
+            if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK) {
+                CodeSnippet snippet = dialog.CodeSnippet;
+                ListViewItem row = new ListViewItem(snippet.MenuEntry);
+                row.SubItems.Add(snippet.Section.ToString());
+                row.SubItems.Add(snippet.Description);
+                row.Tag = snippet;
+                SnippetsListView.Items.Add(row);
+                mSnippetsCollection.Add(snippet);
+
+                SnippetsListView.Items[row.Index].Selected = true;
+                SnippetsListView.Focus();
+            }
         }
 
         private void DefaultCodeCheckedChangedEvent(object sender, EventArgs e) {
@@ -227,6 +267,69 @@ namespace DevCpp.UI.Dialogs {
 
                 DefaultCodeScintilla.StyleClearAll();
                 DefaultCodeScintilla.Enabled = false;
+            }
+        }
+
+        private void EditButtonClickEvent(object sender, EventArgs e) {
+            if (SnippetsListView.SelectedItems.Count > 0) {
+                ListView.SelectedIndexCollection selection =
+                    SnippetsListView.SelectedIndices;
+                if (selection.Count > 0) {
+                    ListViewItem edited = SnippetsListView.Items[selection[0]];
+                    CodeSnippet snippet = new CodeSnippet();
+                    snippet.MenuEntry = edited.Text;
+                    snippet.Section = Int32.Parse(edited.SubItems[1].Text);
+                    snippet.Description = edited.SubItems[2].Text;
+                    snippet.Code = CodeSnippetScintilla.Text;
+
+                    CodeSnippetDialog dialog = new CodeSnippetDialog();
+                    dialog.EditorFont = mFont;
+                    dialog.Theme = mTheme;
+                    dialog.CodeSnippet = snippet;
+
+                    if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK) {
+                        CodeSnippet s = dialog.CodeSnippet;
+                        ListViewItem item = new ListViewItem(s.MenuEntry);
+                        item.SubItems.Add(s.Section.ToString());
+                        item.SubItems.Add(s.Description);
+                        item.Tag = s;
+
+                        mSnippetsCollection.RemoveAt(selection[0]);
+                        SnippetsListView.Items.RemoveAt(selection[0]);
+                        ListViewItem i = SnippetsListView.Items.Add(item);
+                        mSnippetsCollection.Add(s);
+                        SnippetsListView.Items[i.Index].Selected = true;
+                        SnippetsListView.Focus();
+                    }
+                }
+            }
+        }
+
+        private void RemoveButtonClickEvent(object sender, EventArgs e) {
+            ListView.SelectedIndexCollection selection =
+                SnippetsListView.SelectedIndices;
+            if (selection.Count > 0) {
+                mSnippetsCollection.RemoveAt(selection[0]);
+                SnippetsListView.Items.RemoveAt(selection[0]);
+                SnippetsListView.Focus();
+            }
+        }
+
+        private void SnippetsListViewSelectedIndexChangedEvent(object sender, EventArgs e) {
+            if (SnippetsListView.SelectedIndices.Count > 0) {
+                EditButton.Enabled = true;
+                RemoveButton.Enabled = true;
+                ListViewItem row = SnippetsListView.SelectedItems[0];
+                CodeSnippetScintilla.ReadOnly = false;
+                CodeSnippetScintilla.Text = ((CodeSnippet)row.Tag).Code;
+                CodeSnippetScintilla.ReadOnly = true;
+            }
+            else {
+                EditButton.Enabled = false;
+                RemoveButton.Enabled = false;
+                CodeSnippetScintilla.ReadOnly = false;
+                CodeSnippetScintilla.Text = String.Empty;
+                CodeSnippetScintilla.ReadOnly = true;
             }
         }
 
@@ -357,6 +460,7 @@ namespace DevCpp.UI.Dialogs {
                 return;
             }
             EditorThemeHelper.ApplyTheme(CodeSampleScintilla, theme);
+            EditorThemeHelper.ApplyTheme(CodeSnippetScintilla, theme);
         }
 
         private void ApplyFont() {

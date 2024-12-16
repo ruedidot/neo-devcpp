@@ -53,7 +53,7 @@ namespace DevCpp.Editor {
 			if (config.SyntaxHighlighting) {
 				// find the theme, if any in the config object (user defined)
 				EditorTheme theme = null;
-				foreach (EditorTheme t in config.ThemeCollection) {
+				foreach (EditorTheme t in config.Themes) {
 					if (t.Name.Equals(config.Theme, StringComparison.InvariantCultureIgnoreCase)) {
 						theme = t;
 						break;

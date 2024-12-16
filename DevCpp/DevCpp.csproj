@@ -361,6 +361,12 @@
       <DependentUpon>BuildConfig.tt</DependentUpon>
     </Compile>
     <Compile Include="UI\Controls\Generic\ExSaveDialogBox.cs" />
+    <Compile Include="UI\Dialogs\CodeSnippetDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\CodeSnippetDialog.Designer.cs">
+      <DependentUpon>CodeSnippetDialog.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Dialogs\ExternalProgramDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1041,6 +1047,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Dialogs\AddToDoDialog.resx">
       <DependentUpon>AddToDoDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\CodeSnippetDialog.resx">
+      <DependentUpon>CodeSnippetDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Dialogs\ExternalProgramDialog.resx">
       <DependentUpon>ExternalProgramDialog.cs</DependentUpon>

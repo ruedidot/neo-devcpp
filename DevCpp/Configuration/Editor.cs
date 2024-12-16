@@ -40,8 +40,9 @@ namespace DevCpp.Configuration {
 		private CodeFormatting mCodeFormatting;
 
 		private Collection<EditorTheme> mThemes = new Collection<EditorTheme>();
+        private Collection<CodeSnippet> mCodeSnippets = new Collection<CodeSnippet>();
 
-		[field: NonSerialized()]
+        [field: NonSerialized()]
 		public event PropertyChangedEventHandler PropertyChanged;
 
 		public Editor() {
@@ -292,7 +293,7 @@ namespace DevCpp.Configuration {
 		}
 
 		[DataMember(Name = "Themes")]
-		public Collection<EditorTheme> ThemeCollection {
+		public Collection<EditorTheme> Themes {
 			get {
 				return mThemes;
 			}
@@ -301,7 +302,17 @@ namespace DevCpp.Configuration {
 			}
 		}
 
-		[DataMember()]
+        [DataMember(Name = "CodeSnippets", EmitDefaultValue = true)]
+        public Collection<CodeSnippet> CodeSnippets {
+            get {
+                return mCodeSnippets;
+            }
+            set {
+                mCodeSnippets = value;
+            }
+        }
+
+        [DataMember()]
 		public CodeFormatting CodeFormatting {
 			get {
 				return mCodeFormatting;
