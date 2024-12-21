@@ -443,28 +443,6 @@ namespace DevCpp
             mMRUFiles.SetLimit(Constants.MaxReopenFiles);
             mMRUProjects.SetLimit(Constants.MaxReopenFiles);
 
-            // populate menus with default code snippets
-            IEnumerable<CodeSnippet> snippets = DefaultCodeSnippets.GetDefaultCodeSnippets().OrderBy(s => s.Section);
-
-            Func<ToolStripItem[]> GenerateCodeSnippetsMenu = () => {
-
-                List<ToolStripItem> entries = new List<ToolStripItem>();
-                int section = snippets.First().Section;
-
-                foreach (CodeSnippet snippet in snippets) {
-                    ToolStripMenuItem mi = new ToolStripMenuItem(snippet.MenuEntry);
-                    mi.Click += delegate (object sender2, EventArgs e2) {
-                        InsertCodeSnippet(snippet.Code);
-                    };
-                    if (section != snippet.Section) {
-                        entries.Add(new ToolStripSeparator());
-                        section = snippet.Section;
-                    }
-                    entries.Add(mi);
-                }
-                return entries.ToArray<ToolStripItem>();
-            };
-
             KryptonDockingWorkspace w = KryptonDockingManager.ManageWorkspace(KryptonDockableWorkspace);
             KryptonDockingManager.ManageControl(KryptonPanel, w);
             KryptonDockingManager.ManageFloating(this);
@@ -517,10 +495,6 @@ namespace DevCpp
             mDevCppWorkspaceManager.Init(baseWorkspace);
 
             KryptonDockableWorkspace.WorkspaceCellAdding += DockableWorkspaceCellAddingEvent;
-
-            InsertCodeSnippetContextMenu.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
-            InsertCodeSnippetMenu.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
-            InsertCodeSnippetDropDownButton.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
 
             mMessageListView.ViewItemDoubleClick += MessageListViewItemDoubleClickedEvent;
             mFindResultsView.ViewItemDoubleClick += MessageListViewItemDoubleClickedEvent;
@@ -2338,7 +2312,15 @@ namespace DevCpp
         private void InsertCodeSnippet(string snippet) {
             TextEditor editor = GetActiveEditor();
             if (editor != null) {
-                editor.InsertText(snippet);
+                // do we have a placeholder for position? "*|*"
+                int index = snippet.IndexOf("*|*");
+                if (index != -1) {
+                    snippet = snippet.Replace("*|*", "");
+                    editor.InsertText(snippet, index);
+                }
+                else {
+                    editor.InsertText(snippet);
+                }
             }
         }
 
@@ -4634,6 +4616,102 @@ namespace DevCpp
 			};
 			EncodingToolStripStatusLabel.DropDownItems.Insert(0, selectedItem);
             EncodingToolStripStatusLabel.DropDownItems.Insert(1, new ToolStripSeparator());
+        }
+
+        private void InsertCodeSnippetContextMenuDropDownOpeningEvent(object sender, EventArgs e) {
+
+            ToolStripDropDownItem m = (ToolStripDropDownItem)sender;
+
+            int index = m.DropDownItems.IndexOf(InsertPlaceholderMenu);
+            if (index == -1) {
+                index = m.DropDownItems.IndexOf(InsertPlaceholderDropDownMenu);
+            }
+            if (index == -1) {
+                index = m.DropDownItems.IndexOf(InsertPlaceholderContextMenu);
+            }
+            if (index == -1) {
+                return;
+            }
+            int j = 0;
+            for (j = m.DropDownItems.Count - 1; j >= index; j--) {
+                m.DropDownItems.RemoveAt(j);
+            }
+
+            // populate menus with default code snippets
+            IEnumerable<CodeSnippet> snippets = ConfigurationSingleton.Instance.DevCpp.Editor.CodeSnippets?.OrderBy(s => s.Section);
+
+            if (snippets == null || snippets.Count() == 0) {
+                ToolStripItem noSnippets = new ToolStripMenuItem("No code snippets defined.");
+                noSnippets.Enabled = false;
+                m.DropDownItems.Add(noSnippets);
+                //InsertCodeSnippetContextMenu.DropDownItems.Add(noSnippets);
+                //InsertCodeSnippetMenu.DropDownItems.Add(noSnippets);
+                //InsertCodeSnippetDropDownButton.DropDownItems.Add(noSnippets);
+                return;
+            }
+
+            int k = index + 1;
+            Func<ToolStripItem[]> GenerateCodeSnippetsMenu = () => {
+
+                List<ToolStripItem> entries = new List<ToolStripItem>();
+                int section = snippets.First().Section;
+
+                foreach (CodeSnippet snippet in snippets) {
+                    ToolStripMenuItem mi = new ToolStripMenuItem(snippet.MenuEntry);
+                    mi.Click += delegate (object sender2, EventArgs e2) {
+                        InsertCodeSnippet(snippet.Code);
+                    };
+                    if (section != snippet.Section) {
+                        entries.Add(new ToolStripSeparator());
+                        section = snippet.Section;
+                    }
+                    entries.Add(mi);
+                }
+                return entries.ToArray<ToolStripItem>();
+            };
+
+            m.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
+            //InsertCodeSnippetMenu.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
+            //InsertCodeSnippetDropDownButton.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
+
+            /*
+ToolStripDropDownItem m = (ToolStripDropDownItem)sender;
+
+int index = m.DropDownItems.IndexOf(InsertPlaceholderMenu);
+if (index == -1) {
+    index = m.DropDownItems.IndexOf(InsertPlaceholderDropDownMenu);
+}
+if (index == -1) {
+    index = m.DropDownItems.IndexOf(InsertPlaceholderContextMenu);
+}
+if (index == -1) {
+    return;
+}
+int j = 0;
+for (j = m.DropDownItems.Count - 1; j > index; j--) {
+    m.DropDownItems.RemoveAt(j);
+}
+Collection<CodeSnippet> snippets = ConfigurationSingleton.Instance.DevCpp.Editor.CodeSnippetCollection;
+
+int k = index + 1;
+foreach (CodeSnippet snippet in snippets) {
+    ToolStripMenuItem mi = new ToolStripMenuItem(snippet.MenuEntry);
+    mi.Click += delegate (object sender2, EventArgs e2) {
+        InsertCodeSnippet(snippet.Code);
+    };
+
+    m.DropDownItems.Insert(k++, mi);
+}
+
+if (snippets.Count == 0) {
+    //InsertMenuSeparator.Visible = false;
+    m.DropDownItems[index - 1].Visible = false;
+}
+else {
+    //InsertMenuSeparator.Visible = true;
+    m.DropDownItems[index - 1].Visible = true;
+}
+*/
         }
     }
 }

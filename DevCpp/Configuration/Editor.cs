@@ -345,6 +345,9 @@ namespace DevCpp.Configuration {
 				mCodeFormatting = new CodeFormatting();
 				mCodeFormatting.BracketStyle = BracketStyleEnum.A1;
 			}
+			if (mCodeSnippets == null) {
+                mCodeSnippets = new Collection<CodeSnippet>();
+            }
 		}
 
         [OnDeserialized()]

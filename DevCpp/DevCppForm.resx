@@ -226,7 +226,7 @@
     <value>True</value>
   </data>
   <data name="CommonContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>194, 264</value>
+    <value>194, 242</value>
   </data>
   <data name="&gt;&gt;CommonContextMenu.Name" xml:space="preserve">
     <value>CommonContextMenu</value>
@@ -242,7 +242,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAADO
-        CQAAAk1TRnQBSQFMAgEBBAEAAbwBJQG8ASUBEAEAARABAAT/AREBAAj/AUIBTQE2BwABNgMAASgDAAFA
+        CQAAAk1TRnQBSQFMAgEBBAEAAcwBJQHMASUBEAEAARABAAT/AREBAAj/AUIBTQE2BwABNgMAASgDAAFA
         AwABIAMAAQEBAAEQBgABEP8A/wD/AP8A/wD/AP8A/wAaAAH3AV4B9wFeAfcBXgH3AV4B9wFeAfcBXgH3
         AV4B9wFeAfcBXgH3AV4B9wFeAfcBXgH3AV4B9wFeAfcBXgH3AV6AAAHGARgBPwEzAT8BTwE/AU8BPwFP
         AT8BTwYAAcYBGAHzAX8B8wF/AfMBfwHsAX8B7AF/EAABjAF9AUoBaQFKAWkBSgFpAUoBaQFKAWkBSgFp
@@ -586,6 +586,12 @@
   <data name="toolStripMenuItem17.Size" type="System.Drawing.Size, System.Drawing">
     <value>195, 6</value>
   </data>
+  <data name="InsertPlaceholderMenu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>196, 22</value>
+  </data>
+  <data name="InsertPlaceholderMenu.Text" xml:space="preserve">
+    <value>InsertPlaceholderMenu</value>
+  </data>
   <data name="InsertCodeSnippetMenu.Size" type="System.Drawing.Size, System.Drawing">
     <value>198, 22</value>
   </data>
@@ -917,43 +923,43 @@
     <value>&amp;Search</value>
   </data>
   <data name="ProjectExplorerToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="ProjectExplorerToolStripMenuItem.Text" xml:space="preserve">
     <value>Project Explorer</value>
   </data>
   <data name="BuildOutputToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="BuildOutputToolStripMenuItem.Text" xml:space="preserve">
     <value>Build Output</value>
   </data>
   <data name="ErrorListToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="ErrorListToolStripMenuItem.Text" xml:space="preserve">
     <value>Error List</value>
   </data>
   <data name="FindResultsToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="FindResultsToolStripMenuItem.Text" xml:space="preserve">
     <value>Find Results</value>
   </data>
   <data name="BreakpointsToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="BreakpointsToolStripMenuItem.Text" xml:space="preserve">
     <value>Breakpoints</value>
   </data>
   <data name="ToDoListToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="ToDoListToolStripMenuItem.Text" xml:space="preserve">
     <value>To-Do List...</value>
   </data>
   <data name="toolStripMenuItem11.Size" type="System.Drawing.Size, System.Drawing">
-    <value>154, 6</value>
+    <value>177, 6</value>
   </data>
   <data name="MainToolStripMenu.Size" type="System.Drawing.Size, System.Drawing">
     <value>166, 22</value>
@@ -1019,13 +1025,13 @@
     <value>Customize...</value>
   </data>
   <data name="ToolbarsMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="ToolbarsMenu.Text" xml:space="preserve">
     <value>Toolbars</value>
   </data>
   <data name="ShowStatusBarMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="ShowStatusBarMenuItem.Text" xml:space="preserve">
     <value>Statusbar</value>
@@ -1925,6 +1931,12 @@
   <data name="NewDropDownButton.ToolTipText" xml:space="preserve">
     <value>New project, source or resource file</value>
   </data>
+  <data name="InsertPlaceholderDropDownMenu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>253, 22</value>
+  </data>
+  <data name="InsertPlaceholderDropDownMenu.Text" xml:space="preserve">
+    <value>InsertPlaceholderDropDownMenu</value>
+  </data>
   <data name="InsertCodeSnippetDropDownButton.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Magenta</value>
   </data>
@@ -2489,6 +2501,12 @@
   <data name="toolStripMenuItem36.Size" type="System.Drawing.Size, System.Drawing">
     <value>179, 6</value>
   </data>
+  <data name="InsertPlaceholderContextMenu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 22</value>
+  </data>
+  <data name="InsertPlaceholderContextMenu.Text" xml:space="preserve">
+    <value>InsertPlaceholderContextMenu</value>
+  </data>
   <data name="InsertCodeSnippetContextMenu.Size" type="System.Drawing.Size, System.Drawing">
     <value>182, 22</value>
   </data>
@@ -2499,7 +2517,7 @@
     <value>Ctrl+1</value>
   </data>
   <data name="Bookmark1ContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>177, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="Bookmark1ContextMenu.Text" xml:space="preserve">
     <value>Bookmark 1</value>
@@ -2508,7 +2526,7 @@
     <value>Ctrl+2</value>
   </data>
   <data name="Bookmark2ContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>177, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="Bookmark2ContextMenu.Text" xml:space="preserve">
     <value>Bookmark 2</value>
@@ -2517,7 +2535,7 @@
     <value>Ctrl+3</value>
   </data>
   <data name="Bokmark3ContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>177, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="Bokmark3ContextMenu.Text" xml:space="preserve">
     <value>Bookmark 3</value>
@@ -2526,7 +2544,7 @@
     <value>Ctrl+4</value>
   </data>
   <data name="Bookmark4ContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>177, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="Bookmark4ContextMenu.Text" xml:space="preserve">
     <value>Bookmark 4</value>
@@ -2535,7 +2553,7 @@
     <value>Ctrl+5</value>
   </data>
   <data name="Bookmark5ContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>177, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="Bookmark5ContextMenu.Text" xml:space="preserve">
     <value>Bookmark 5</value>
@@ -2544,7 +2562,7 @@
     <value>Ctrl+6</value>
   </data>
   <data name="Bookmark6ContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>177, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="Bookmark6ContextMenu.Text" xml:space="preserve">
     <value>Bookmark 6</value>
@@ -2553,7 +2571,7 @@
     <value>Ctrl+7</value>
   </data>
   <data name="Bookmark7ContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>177, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="Bookmark7ContextMenu.Text" xml:space="preserve">
     <value>Bookmark 7</value>
@@ -2562,7 +2580,7 @@
     <value>Ctrl+8</value>
   </data>
   <data name="Bookmark8ContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>177, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="Bookmark8ContextMenu.Text" xml:space="preserve">
     <value>Bookmark 8</value>
@@ -2571,7 +2589,7 @@
     <value>Ctrl+9</value>
   </data>
   <data name="Bookmark9ContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>177, 22</value>
+    <value>180, 22</value>
   </data>
   <data name="Bookmark9ContextMenu.Text" xml:space="preserve">
     <value>Bookmark 9</value>
@@ -3178,6 +3196,24 @@
     <value>OpenWithToolStripContextMenuItem</value>
   </data>
   <data name="&gt;&gt;OpenWithToolStripContextMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;NoExternalProgramToolStripMenuItem.Name" xml:space="preserve">
+    <value>NoExternalProgramToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;NoExternalProgramToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;toolStripMenuItem35.Name" xml:space="preserve">
+    <value>toolStripMenuItem35</value>
+  </data>
+  <data name="&gt;&gt;toolStripMenuItem35.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ChooseToolStripMenuItem.Name" xml:space="preserve">
+    <value>ChooseToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;ChooseToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;NewFileToolStripContextMenuItem.Name" xml:space="preserve">
@@ -4992,22 +5028,22 @@
   <data name="&gt;&gt;KryptonDockingManager.Type" xml:space="preserve">
     <value>Krypton.Docking.KryptonDockingManager, Krypton.Docking, Version=6.2111.312.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;NoExternalProgramToolStripMenuItem.Name" xml:space="preserve">
-    <value>NoExternalProgramToolStripMenuItem</value>
+  <data name="&gt;&gt;InsertPlaceholderContextMenu.Name" xml:space="preserve">
+    <value>InsertPlaceholderContextMenu</value>
   </data>
-  <data name="&gt;&gt;NoExternalProgramToolStripMenuItem.Type" xml:space="preserve">
+  <data name="&gt;&gt;InsertPlaceholderContextMenu.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;toolStripMenuItem35.Name" xml:space="preserve">
-    <value>toolStripMenuItem35</value>
+  <data name="&gt;&gt;InsertPlaceholderDropDownMenu.Name" xml:space="preserve">
+    <value>InsertPlaceholderDropDownMenu</value>
   </data>
-  <data name="&gt;&gt;toolStripMenuItem35.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;InsertPlaceholderDropDownMenu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;ChooseToolStripMenuItem.Name" xml:space="preserve">
-    <value>ChooseToolStripMenuItem</value>
+  <data name="&gt;&gt;InsertPlaceholderMenu.Name" xml:space="preserve">
+    <value>InsertPlaceholderMenu</value>
   </data>
-  <data name="&gt;&gt;ChooseToolStripMenuItem.Type" xml:space="preserve">
+  <data name="&gt;&gt;InsertPlaceholderMenu.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">

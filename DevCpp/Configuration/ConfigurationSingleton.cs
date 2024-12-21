@@ -1,4 +1,5 @@
-﻿using DevCpp.Registry;
+﻿using DevCpp.Models;
+using DevCpp.Registry;
 using DevCpp.Utils;
 using System;
 using System.Collections.ObjectModel;
@@ -80,7 +81,7 @@ namespace DevCpp.Configuration {
 
                 mConfig = (DevCpp)serializer.ReadObject(reader);
             }
-            catch (System.Xml.XmlException xmle) {
+            catch (System.Xml.XmlException) {
                 // TODO: display message dialog box to inform user about config file corruption
                 mConfig = new DevCpp();
                 mConfig.IsNew = true;
@@ -89,7 +90,9 @@ namespace DevCpp.Configuration {
                 mConfig = new DevCpp();
                 mConfig.IsNew = true;
             }
-            catch (InvalidOperationException ioe) {
+            catch (InvalidOperationException) {
+                mConfig = new DevCpp();
+                mConfig.IsNew = true;
             }
             finally {
                 stream.Close();
@@ -102,6 +105,11 @@ namespace DevCpp.Configuration {
                 file.IsRegistered = registered;
             }
             mConfig.Application.FileAssociationCollection = files;
+
+            // setup default code snippets if new config
+            if (mConfig.IsNew) {
+                mConfig.Editor.CodeSnippets = DefaultCodeSnippets.GetDefaultCodeSnippets();
+            }
         }
 
         public bool Exists() {

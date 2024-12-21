@@ -229,6 +229,11 @@ namespace DevCpp.UI.Dialogs {
                     mConfig.Themes.Add(theme);
                 }
             }
+            mConfig.CodeSnippets.Clear();
+            foreach (CodeSnippet snippet in mSnippetsCollection) {
+                mConfig.CodeSnippets.Add(snippet);
+            }
+
             DialogResult = DialogResult.OK;
         }
 
@@ -259,7 +264,7 @@ namespace DevCpp.UI.Dialogs {
             DefaultCodeScintilla.Enabled = DefaultCodeCheckBox.Checked;
             if (DefaultCodeCheckBox.Checked == true) {
                 DefaultCodeScintilla.Enabled = true;
-                EditorThemeHelper.ResetTheme(DefaultCodeScintilla);
+                EditorThemeHelper.ApplyTheme(DefaultCodeScintilla, mTheme);
             }
             else {
                 DefaultCodeScintilla.Styles[Style.Default].BackColor = SystemColors.Control;
@@ -460,7 +465,9 @@ namespace DevCpp.UI.Dialogs {
                 return;
             }
             EditorThemeHelper.ApplyTheme(CodeSampleScintilla, theme);
+            EditorThemeHelper.ApplyTheme(DefaultCodeScintilla, theme);
             EditorThemeHelper.ApplyTheme(CodeSnippetScintilla, theme);
+            EditorThemeHelper.ApplyTheme(CodeFormattingSampleScintilla, theme);
         }
 
         private void ApplyFont() {
@@ -483,6 +490,7 @@ namespace DevCpp.UI.Dialogs {
 
             EditorThemeHelper.ApplyFont(CodeSampleScintilla, mFont);
             EditorThemeHelper.ApplyFont(DefaultCodeScintilla, mFont);
+            EditorThemeHelper.ApplyFont(CodeSnippetScintilla, mFont);
             EditorThemeHelper.ApplyFont(CodeFormattingSampleScintilla, mFont);
         }
 
@@ -593,8 +601,6 @@ namespace DevCpp.UI.Dialogs {
             HighlightCurrentLineCheckBoxCheckedChangedEvent(this, null);
             UseSyntaxHighlightingCheckBoxCheckedChangedEvent(this, null);
             IndentClassesCheckBoxCheckedChangedEvent(this, null);
-            //IndentClassesCheckBox.DataBindings["Checked"].WriteValue(); // force update
-
         }
 
         private void CodeCompletionCheckBoxCheckedChangedEvent(object sender, EventArgs e) {

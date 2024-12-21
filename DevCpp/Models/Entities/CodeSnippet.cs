@@ -1,4 +1,10 @@
-﻿namespace DevCpp.Models.Entities {
+﻿using System.Runtime.Serialization;
+using System;
+
+namespace DevCpp.Models.Entities {
+
+    [DataContract(Namespace = "")]
+    [Serializable()]
     public class CodeSnippet {
         private string mMenu;
         private string mDescription;
@@ -8,6 +14,7 @@
         public CodeSnippet() {
         }
 
+        [DataMember()]
         public string MenuEntry {
             get {
                 return mMenu;
@@ -17,6 +24,7 @@
             }
         }
 
+        [DataMember()]
         public string Description {
             get {
                 return mDescription;
@@ -26,6 +34,7 @@
             }
         }
 
+        [DataMember()]
         public int Section {
             get {
                 return mSection;
@@ -35,6 +44,7 @@
             }
         }
 
+        [DataMember()]
         public string Code {
             get {
                 return mCode;

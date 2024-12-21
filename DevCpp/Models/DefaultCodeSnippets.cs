@@ -56,7 +56,7 @@ namespace DevCpp.Models {
 				MenuEntry = "#ifdef",
 				Description = "",
 				Section = 2,
-				Code = "#ifdef\n" +
+				Code = "#ifdef *|*\n" +
 						"\n" +
 						"#endif"
 			});
@@ -65,7 +65,7 @@ namespace DevCpp.Models {
 				MenuEntry = "#ifndef",
 				Description = "",
 				Section = 2,
-				Code = "#ifndef\n" +
+				Code = "#ifndef *|*\n" +
 						"\n" +
 						"#endif"
 			});
@@ -92,7 +92,7 @@ namespace DevCpp.Models {
 			});
 
 			mSnippets.Add(new CodeSnippet() {
-				MenuEntry = "do..while ()",
+				MenuEntry = "do...while ()",
 				Description = "do-while loop",
 				Section = 3,
 				Code = "do {\r\n} while(*|*);"

@@ -36,6 +36,9 @@ namespace DevCpp
             this.CommonContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.OpenToolStripContextMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.OpenWithToolStripContextMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.NoExternalProgramToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem35 = new System.Windows.Forms.ToolStripSeparator();
+            this.ChooseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.NewFileToolStripContextMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.AddExistingFileToolStripContextMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.Separator1ContextMenu = new System.Windows.Forms.ToolStripSeparator();
@@ -362,9 +365,9 @@ namespace DevCpp
             this.KryptonDockingManager = new Krypton.Docking.KryptonDockingManager();
             this.kryptonPage4 = new Krypton.Navigator.KryptonPage();
             this.kryptonPage5 = new Krypton.Navigator.KryptonPage();
-            this.NoExternalProgramToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem35 = new System.Windows.Forms.ToolStripSeparator();
-            this.ChooseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.InsertPlaceholderContextMenu = new System.Windows.Forms.ToolStripMenuItem();
+            this.InsertPlaceholderDropDownMenu = new System.Windows.Forms.ToolStripMenuItem();
+            this.InsertPlaceholderMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.CommonContextMenu.SuspendLayout();
             this.Menu.SuspendLayout();
             this.StatusStrip.SuspendLayout();
@@ -426,6 +429,21 @@ namespace DevCpp
             this.OpenWithToolStripContextMenuItem.Name = "OpenWithToolStripContextMenuItem";
             resources.ApplyResources(this.OpenWithToolStripContextMenuItem, "OpenWithToolStripContextMenuItem");
             this.OpenWithToolStripContextMenuItem.DropDownOpening += new System.EventHandler(this.OpenWithMenuDropDownOpeningEvent);
+            // 
+            // NoExternalProgramToolStripMenuItem
+            // 
+            resources.ApplyResources(this.NoExternalProgramToolStripMenuItem, "NoExternalProgramToolStripMenuItem");
+            this.NoExternalProgramToolStripMenuItem.Name = "NoExternalProgramToolStripMenuItem";
+            // 
+            // toolStripMenuItem35
+            // 
+            this.toolStripMenuItem35.Name = "toolStripMenuItem35";
+            resources.ApplyResources(this.toolStripMenuItem35, "toolStripMenuItem35");
+            // 
+            // ChooseToolStripMenuItem
+            // 
+            this.ChooseToolStripMenuItem.Name = "ChooseToolStripMenuItem";
+            resources.ApplyResources(this.ChooseToolStripMenuItem, "ChooseToolStripMenuItem");
             // 
             // NewFileToolStripContextMenuItem
             // 
@@ -804,6 +822,8 @@ namespace DevCpp
             // 
             // InsertCodeSnippetMenu
             // 
+            this.InsertCodeSnippetMenu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.InsertPlaceholderMenu});
             this.InsertCodeSnippetMenu.Name = "InsertCodeSnippetMenu";
             resources.ApplyResources(this.InsertCodeSnippetMenu, "InsertCodeSnippetMenu");
             // 
@@ -2047,6 +2067,8 @@ namespace DevCpp
             // 
             // InsertCodeSnippetDropDownButton
             // 
+            this.InsertCodeSnippetDropDownButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.InsertPlaceholderDropDownMenu});
             this.InsertCodeSnippetDropDownButton.Image = global::DevCpp.Properties.Resources.insert;
             resources.ApplyResources(this.InsertCodeSnippetDropDownButton, "InsertCodeSnippetDropDownButton");
             this.InsertCodeSnippetDropDownButton.Name = "InsertCodeSnippetDropDownButton";
@@ -2470,8 +2492,11 @@ namespace DevCpp
             // 
             // InsertCodeSnippetContextMenu
             // 
+            this.InsertCodeSnippetContextMenu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.InsertPlaceholderContextMenu});
             this.InsertCodeSnippetContextMenu.Name = "InsertCodeSnippetContextMenu";
             resources.ApplyResources(this.InsertCodeSnippetContextMenu, "InsertCodeSnippetContextMenu");
+            this.InsertCodeSnippetContextMenu.DropDownOpening += new System.EventHandler(this.InsertCodeSnippetContextMenuDropDownOpeningEvent);
             // 
             // ToogleBookmarksContextMenu
             // 
@@ -2779,20 +2804,20 @@ namespace DevCpp
             this.kryptonPage5.Name = "kryptonPage5";
             this.kryptonPage5.UniqueName = "f85f0b40d8464e8ea24017c288e34da7";
             // 
-            // NoExternalProgramToolStripMenuItem
+            // InsertPlaceholderContextMenu
             // 
-            resources.ApplyResources(this.NoExternalProgramToolStripMenuItem, "NoExternalProgramToolStripMenuItem");
-            this.NoExternalProgramToolStripMenuItem.Name = "NoExternalProgramToolStripMenuItem";
+            this.InsertPlaceholderContextMenu.Name = "InsertPlaceholderContextMenu";
+            resources.ApplyResources(this.InsertPlaceholderContextMenu, "InsertPlaceholderContextMenu");
             // 
-            // toolStripMenuItem35
+            // InsertPlaceholderDropDownMenu
             // 
-            this.toolStripMenuItem35.Name = "toolStripMenuItem35";
-            resources.ApplyResources(this.toolStripMenuItem35, "toolStripMenuItem35");
+            this.InsertPlaceholderDropDownMenu.Name = "InsertPlaceholderDropDownMenu";
+            resources.ApplyResources(this.InsertPlaceholderDropDownMenu, "InsertPlaceholderDropDownMenu");
             // 
-            // ChooseToolStripMenuItem
+            // InsertPlaceholderMenu
             // 
-            this.ChooseToolStripMenuItem.Name = "ChooseToolStripMenuItem";
-            resources.ApplyResources(this.ChooseToolStripMenuItem, "ChooseToolStripMenuItem");
+            this.InsertPlaceholderMenu.Name = "InsertPlaceholderMenu";
+            resources.ApplyResources(this.InsertPlaceholderMenu, "InsertPlaceholderMenu");
             // 
             // DevCppForm
             // 
@@ -3194,6 +3219,9 @@ namespace DevCpp
         private ToolStripMenuItem NoExternalProgramToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem35;
         private ToolStripMenuItem ChooseToolStripMenuItem;
+        private ToolStripMenuItem InsertPlaceholderContextMenu;
+        private ToolStripMenuItem InsertPlaceholderDropDownMenu;
+        private ToolStripMenuItem InsertPlaceholderMenu;
     }
 }
 
