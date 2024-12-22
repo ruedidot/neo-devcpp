@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 
 namespace DevCpp.Models {
 	public static class DefaultEditorThemes {
-		private static Collection<EditorTheme> mThemes = new Collection<EditorTheme>();
+		private static readonly Collection<EditorTheme> mThemes = new Collection<EditorTheme>();
 
 		static DefaultEditorThemes() {
 		}
@@ -17,6 +17,7 @@ namespace DevCpp.Models {
 			mThemes.Add(TwilightTheme());
 			mThemes.Add(MatrixTheme());
 			mThemes.Add(ObsidianTheme());
+			mThemes.Add(ObvilionTheme());
 			return mThemes;
 		}
 
@@ -750,7 +751,7 @@ namespace DevCpp.Models {
             theme.SyntaxTypeCollection.Add(
                 new SyntaxType(SyntaxTypeEnum.Character) {
                     Foreground = "#FF8409",
-                    Background = "#000000",
+                    Background = "#293134",
                     IsBold = false,
                     IsItalic = false,
                     IsUnderline = false
@@ -758,7 +759,7 @@ namespace DevCpp.Models {
             theme.SyntaxTypeCollection.Add(
                 new SyntaxType(SyntaxTypeEnum.Comment) {
                     Foreground = "#66747B",
-                    Background = "#000000",
+                    Background = "#293134",
                     IsBold = false,
                     IsItalic = true,
                     IsUnderline = false
@@ -766,7 +767,7 @@ namespace DevCpp.Models {
             theme.SyntaxTypeCollection.Add(
                 new SyntaxType(SyntaxTypeEnum.Identifier) {
                     Foreground = "#E0E2E4",
-                    Background = "#000000",
+                    Background = "#293134",
                     IsBold = false,
                     IsItalic = false,
                     IsUnderline = false
@@ -774,7 +775,7 @@ namespace DevCpp.Models {
             theme.SyntaxTypeCollection.Add(
                 new SyntaxType(SyntaxTypeEnum.Number) {
                     Foreground = "#FFCD22",
-                    Background = "#000000",
+                    Background = "#293134",
                     IsBold = false,
                     IsItalic = false,
                     IsUnderline = false
@@ -782,7 +783,7 @@ namespace DevCpp.Models {
             theme.SyntaxTypeCollection.Add(
                 new SyntaxType(SyntaxTypeEnum.Preprocessor) {
                     Foreground = "#A082BD",
-                    Background = "#000000",
+                    Background = "#293134",
                     IsBold = false,
                     IsItalic = false,
                     IsUnderline = false
@@ -790,7 +791,7 @@ namespace DevCpp.Models {
             theme.SyntaxTypeCollection.Add(
                 new SyntaxType(SyntaxTypeEnum.ReservedWord) {
                     Foreground = "#678CB1",
-                    Background = "#000000",
+                    Background = "#293134",
                     IsBold = false,
                     IsItalic = false,
                     IsUnderline = false
@@ -798,7 +799,7 @@ namespace DevCpp.Models {
             theme.SyntaxTypeCollection.Add(
                 new SyntaxType(SyntaxTypeEnum.Space) {
                     Foreground = "#FFFFFF",
-                    Background = "#000000",
+                    Background = "#293134",
                     IsBold = false,
                     IsItalic = false,
                     IsUnderline = false
@@ -806,7 +807,7 @@ namespace DevCpp.Models {
             theme.SyntaxTypeCollection.Add(
                 new SyntaxType(SyntaxTypeEnum.String) {
                     Foreground = "#EC7600",
-                    Background = "#000000",
+                    Background = "#293134",
                     IsBold = false,
                     IsItalic = false,
                     IsUnderline = false
@@ -814,7 +815,7 @@ namespace DevCpp.Models {
             theme.SyntaxTypeCollection.Add(
                 new SyntaxType(SyntaxTypeEnum.Symbol) {
                     Foreground = "#E8E2B7",
-                    Background = "#000000",
+                    Background = "#293134",
                     IsBold = false,
                     IsItalic = false,
                     IsUnderline = false
@@ -861,6 +862,126 @@ namespace DevCpp.Models {
                 });
             return theme;
         }
-        #endregion
-    }
+		#endregion
+
+		#region Obvilion theme
+		private static EditorTheme ObvilionTheme() {
+			EditorTheme theme = new EditorTheme("Obvilion", true);
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.Character) {
+					Foreground = "#D25252",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.Comment) {
+					Foreground = "#C7DD0C",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = true,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.Identifier) {
+					Foreground = "#BED6FF",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.Number) {
+					Foreground = "#7FB347",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.Preprocessor) {
+					Foreground = "#79ABFF",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.ReservedWord) {
+					Foreground = "#FFFFFF",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.Space) {
+					Foreground = "#FFFFFF",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.String) {
+					Foreground = "#FFC600",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.Symbol) {
+					Foreground = "#D9E577",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.SelectedText) {
+					Foreground = "#D0D0D0",
+					Background = "#000000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.ErrorLine) {
+					Foreground = "#FFFFFF",
+					Background = "#FF2A55",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.Breakpoint) {
+					Foreground = "#FFFFFF",
+					Background = "#808000",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.ExecutionLine) {
+					Foreground = "#FFFFFF",
+					Background = "#33CCCC",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			theme.SyntaxTypeCollection.Add(
+				new SyntaxType(SyntaxTypeEnum.Backtrace) {
+					Foreground = "#FFFFFF",
+					Background = "#FEA400",
+					IsBold = false,
+					IsItalic = false,
+					IsUnderline = false
+				});
+			return theme;
+		}
+		#endregion
+
+	}
 }
