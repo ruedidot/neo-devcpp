@@ -362,6 +362,9 @@ namespace DevCpp
             this.KryptonDockingManager = new Krypton.Docking.KryptonDockingManager();
             this.kryptonPage4 = new Krypton.Navigator.KryptonPage();
             this.kryptonPage5 = new Krypton.Navigator.KryptonPage();
+            this.NoExternalProgramToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem35 = new System.Windows.Forms.ToolStripSeparator();
+            this.ChooseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.CommonContextMenu.SuspendLayout();
             this.Menu.SuspendLayout();
             this.StatusStrip.SuspendLayout();
@@ -416,8 +419,13 @@ namespace DevCpp
             // 
             // OpenWithToolStripContextMenuItem
             // 
+            this.OpenWithToolStripContextMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.NoExternalProgramToolStripMenuItem,
+            this.toolStripMenuItem35,
+            this.ChooseToolStripMenuItem});
             this.OpenWithToolStripContextMenuItem.Name = "OpenWithToolStripContextMenuItem";
             resources.ApplyResources(this.OpenWithToolStripContextMenuItem, "OpenWithToolStripContextMenuItem");
+            this.OpenWithToolStripContextMenuItem.DropDownOpening += new System.EventHandler(this.OpenWithMenuDropDownOpeningEvent);
             // 
             // NewFileToolStripContextMenuItem
             // 
@@ -2771,6 +2779,21 @@ namespace DevCpp
             this.kryptonPage5.Name = "kryptonPage5";
             this.kryptonPage5.UniqueName = "f85f0b40d8464e8ea24017c288e34da7";
             // 
+            // NoExternalProgramToolStripMenuItem
+            // 
+            resources.ApplyResources(this.NoExternalProgramToolStripMenuItem, "NoExternalProgramToolStripMenuItem");
+            this.NoExternalProgramToolStripMenuItem.Name = "NoExternalProgramToolStripMenuItem";
+            // 
+            // toolStripMenuItem35
+            // 
+            this.toolStripMenuItem35.Name = "toolStripMenuItem35";
+            resources.ApplyResources(this.toolStripMenuItem35, "toolStripMenuItem35");
+            // 
+            // ChooseToolStripMenuItem
+            // 
+            this.ChooseToolStripMenuItem.Name = "ChooseToolStripMenuItem";
+            resources.ApplyResources(this.ChooseToolStripMenuItem, "ChooseToolStripMenuItem");
+            // 
             // DevCppForm
             // 
             this.AllowDrop = true;
@@ -3168,6 +3191,9 @@ namespace DevCpp
         private ToolStripMenuItem toolStripMenuItem51;
         private ToolStripMenuItem toolStripMenuItem52;
         private ToolStripMenuItem LibrariesToolStripMenuItem;
+        private ToolStripMenuItem NoExternalProgramToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem35;
+        private ToolStripMenuItem ChooseToolStripMenuItem;
     }
 }
 

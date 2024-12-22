@@ -130,6 +130,25 @@
   <data name="OpenToolStripContextMenuItem.Text" xml:space="preserve">
     <value>Open</value>
   </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="NoExternalProgramToolStripMenuItem.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="NoExternalProgramToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>189, 22</value>
+  </data>
+  <data name="NoExternalProgramToolStripMenuItem.Text" xml:space="preserve">
+    <value>No External Programs</value>
+  </data>
+  <data name="toolStripMenuItem35.Size" type="System.Drawing.Size, System.Drawing">
+    <value>186, 6</value>
+  </data>
+  <data name="ChooseToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>189, 22</value>
+  </data>
+  <data name="ChooseToolStripMenuItem.Text" xml:space="preserve">
+    <value>Choose...</value>
+  </data>
   <data name="OpenWithToolStripContextMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>193, 22</value>
   </data>
@@ -203,12 +222,11 @@
   <data name="HelpProvider.HelpNamespace" xml:space="preserve">
     <value>Help\Neo Dev-C++.chm</value>
   </data>
-  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="CommonContextMenu.ShowHelp" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="CommonContextMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>194, 242</value>
+    <value>194, 264</value>
   </data>
   <data name="&gt;&gt;CommonContextMenu.Name" xml:space="preserve">
     <value>CommonContextMenu</value>
@@ -224,7 +242,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAADO
-        CQAAAk1TRnQBSQFMAgEBBAEAAawBJQGsASUBEAEAARABAAT/AREBAAj/AUIBTQE2BwABNgMAASgDAAFA
+        CQAAAk1TRnQBSQFMAgEBBAEAAbwBJQG8ASUBEAEAARABAAT/AREBAAj/AUIBTQE2BwABNgMAASgDAAFA
         AwABIAMAAQEBAAEQBgABEP8A/wD/AP8A/wD/AP8A/wAaAAH3AV4B9wFeAfcBXgH3AV4B9wFeAfcBXgH3
         AV4B9wFeAfcBXgH3AV4B9wFeAfcBXgH3AV4B9wFeAfcBXgH3AV6AAAHGARgBPwEzAT8BTwE/AU8BPwFP
         AT8BTwYAAcYBGAHzAX8B8wF/AfMBfwHsAX8B7AF/EAABjAF9AUoBaQFKAWkBSgFpAUoBaQFKAWkBSgFp
@@ -4973,6 +4991,24 @@
   </data>
   <data name="&gt;&gt;KryptonDockingManager.Type" xml:space="preserve">
     <value>Krypton.Docking.KryptonDockingManager, Krypton.Docking, Version=6.2111.312.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;NoExternalProgramToolStripMenuItem.Name" xml:space="preserve">
+    <value>NoExternalProgramToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;NoExternalProgramToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;toolStripMenuItem35.Name" xml:space="preserve">
+    <value>toolStripMenuItem35</value>
+  </data>
+  <data name="&gt;&gt;toolStripMenuItem35.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ChooseToolStripMenuItem.Name" xml:space="preserve">
+    <value>ChooseToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;ChooseToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>DevCppForm</value>

@@ -410,3 +410,5 @@ FodyWeavers.xsd
 /Utils/NuGet.Common.dll
 /Utils/Newtonsoft.Json.dll
 /Utils/CommandLine.dll
+# End of https://www.toptal.com/developers/gitignore/api/visualstudio
+/Utils
