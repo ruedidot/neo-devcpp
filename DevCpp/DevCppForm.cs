@@ -43,19 +43,21 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Media;
+using System.Reflection;
 using System.Security.Principal;
 using System.Threading;
+using System.Timers;
 using System.Windows.Forms;
 using static DevCpp.Debugger.DebugSession;
 using static DevCpp.Editor.Breakpoint;
 using static DevCpp.Resources.Themes.DefaultUIThemes;
 using static DevCpp.UI.Dialogs.FindReplace.FindDialog;
 using static DevCpp.Win32.NativeWin32;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 using Application = System.Windows.Forms.Application;
 using Breakpoint = DevCpp.Editor.Breakpoint;
 
-namespace DevCpp
-{
+namespace DevCpp {
     public partial class DevCppForm : KryptonForm {
         enum IDEStateEnum {
             Idle,
@@ -114,6 +116,8 @@ namespace DevCpp
         private DebugSession mDebugSession;
 
         private DevCppWorkspaceManager mDevCppWorkspaceManager;
+
+        private System.Timers.Timer mAutoSaveTimer;
 
         public DevCppForm(string filename = null, bool showWizard = false) {
             InitializeComponent();
@@ -465,6 +469,15 @@ namespace DevCpp
                 return entries.ToArray<ToolStripItem>();
             };
 
+            // Auto save setup
+            mAutoSaveTimer = new System.Timers.Timer();
+            mAutoSaveTimer.Interval = config.Editor.AutoSave.Interval * 1000 * 60;
+            mAutoSaveTimer.AutoReset = true;
+            mAutoSaveTimer.Enabled = true;
+            mAutoSaveTimer.Elapsed += new System.Timers.ElapsedEventHandler(AutoSaveTimerEvent);
+
+            // But only starts the timer if a project is loaded
+
             KryptonDockingWorkspace w = KryptonDockingManager.ManageWorkspace(KryptonDockableWorkspace);
             KryptonDockingManager.ManageControl(KryptonPanel, w);
             KryptonDockingManager.ManageFloating(this);
@@ -531,6 +544,98 @@ namespace DevCpp
             UpdateApplicationTitle();
 
             mDebugSession = DebugSession.Instance;
+        }
+
+        private void AutoSaveTimerEvent(object sender, ElapsedEventArgs e) {
+            // TODO: move this to a separate/isolated class
+
+            if (mProject == null) {
+                return;
+            }
+
+            string backupFolder = Path.Combine(mProject.BaseDir, Constants.BackupFolderName);
+
+            // First, make sure we have the __backup folder created (this folder should be hidden)
+            if (!System.IO.Directory.Exists(backupFolder)) {
+                try {
+                    DirectoryInfo di = System.IO.Directory.CreateDirectory(backupFolder);
+
+                    // Make it hidden
+                    di.Attributes |= FileAttributes.Hidden;
+                }
+                catch {
+                    // TODO: find a way to report the issue
+                    return;
+                }
+            }
+
+            DevCpp.Configuration.DevCpp config = ConfigurationSingleton.Instance.DevCpp;
+            List<TextEditor> editorsToBackup = new List<TextEditor>();
+
+            Invoke((MethodInvoker)(() => {
+                switch (config.Editor.AutoSave.Mode) {
+                    case AutoSaveModeEnum.CurrentOpenFile:
+                        if (GetActiveEditor() != null) {
+                            TextEditor textEditor = GetActiveEditor();
+                            if (textEditor != null && textEditor.IsModified()) {
+                                editorsToBackup.Add(textEditor);
+                            }
+                        }
+                        break;
+                    case AutoSaveModeEnum.AllOpenFiles:
+                        foreach (TextEditor textEditor in GetOpenEditors()) {
+                            if (textEditor != null && textEditor.IsModified()) {
+                                editorsToBackup.Add(textEditor);
+                            }
+                        }
+                        break;
+                }
+
+                try {
+
+                    foreach (TextEditor textEditor in editorsToBackup) {
+                        switch (config.Editor.AutoSave.Format) {
+                            case AutoSaveFormatEnum.Original:
+                                string destinationFile = Path.Combine(backupFolder, Path.GetFileName(textEditor.Unit.Filename));
+                                textEditor.Export(destinationFile);
+                                break;
+                            case AutoSaveFormatEnum.UnixTimestamp:
+                                var timeSpan = (DateTime.Now - new DateTime(1970, 1, 1, 0, 0, 0));
+                                long unixTime = (long)timeSpan.TotalSeconds;
+
+                                destinationFile = Path.Combine(new string[] {
+                            backupFolder,
+                            string.Format("{0}.{1}{2}",
+                                Path.GetFileNameWithoutExtension(textEditor.Unit.Filename),
+                                unixTime.ToString(),
+                                Path.GetExtension(textEditor.Unit.Filename)
+                            )
+                        });
+                                textEditor.Export(destinationFile);
+                                break;
+                            case AutoSaveFormatEnum.FormattedTimestamp:
+                                destinationFile = Path.Combine(new string[] {
+                            backupFolder,
+                            string.Format("{0}.{1}{2}",
+                                Path.GetFileNameWithoutExtension(textEditor.Unit.Filename),
+                                DateTime.Now.ToString("yyyyMMdd_HHmmss"),
+                                Path.GetExtension(textEditor.Unit.Filename)
+                            )
+                        });
+                                textEditor.Export(destinationFile);
+                                break;
+                        }
+                    }
+                }
+                catch {
+                    // TODO: find a way to report the issue
+                    return;
+                }
+
+                if (editorsToBackup.Count > 0) {
+                    TextOperationToolStripStatusLabel.Text = "Files(s) autosaved.";
+                }
+            }));
         }
 
         private void DockableWorkspaceCellAddingEvent(object sender, WorkspaceCellEventArgs e) {
@@ -1628,6 +1733,12 @@ namespace DevCpp
                 if (!ProjectExplorerToolStripMenuItem.Checked) {
                     ViewProjectExplorerMenuOnExecute(this, null);
                 }
+
+                // Start AutoSave?
+                DevCpp.Configuration.DevCpp config = ConfigurationSingleton.Instance.DevCpp;
+                if (config.Editor.AutoSave.Enabled) {
+                    mAutoSaveTimer.Start();
+                }
                 UpdateApplicationTitle();
             }
             catch (UnauthorizedAccessException) {
@@ -2119,8 +2230,7 @@ namespace DevCpp
 
             if (GetActiveEditor().IsEmptyLine(line)) {
                 // we may have a breakpoint set on an empty line, so let's remove it in this case
-                if (unit.Breakpoints.Contains(line))
-                {
+                if (unit.Breakpoints.Contains(line)) {
                     // then, remove rather than add
                     unit.Breakpoints.Remove(line);
                     return;
@@ -3108,8 +3218,7 @@ namespace DevCpp
 
             // is a console app?
             bool isConsole = false;
-            if (mProject.ProjectType == ProjectTypeEnum.Console)
-            {
+            if (mProject.ProjectType == ProjectTypeEnum.Console) {
                 isConsole = true;
             }
             ProcessHelper.Instance.RunAsync(executable.Quote(),
@@ -3188,6 +3297,15 @@ namespace DevCpp
 
                 foreach (TextEditor editor in GetOpenEditors()) {
                     EditorUtils.ApplyConfiguration(editor, config.Editor);
+                }
+
+                // enable/disable auto save
+                if (config.Editor.AutoSave.Enabled) {
+                    mAutoSaveTimer.Interval = config.Editor.AutoSave.Interval * 1000 * 60;
+                    mAutoSaveTimer.Enabled = true;
+                }
+                else {
+                    mAutoSaveTimer.Enabled = false;
                 }
             }
         }
@@ -3756,12 +3874,15 @@ namespace DevCpp
             mFindResultsView.Clear();
             mBreakpointsView.Clear();
 
+            // Stop autosave
+            mAutoSaveTimer.Stop();
+
             mProjectView.Project = null;
             mProject = null;
-            
+
             UpdateApplicationTitle();
 
-            TextOperationToolStripStatusLabel.Text = "Project closed";
+            TextOperationToolStripStatusLabel.Text = "Project closed.";
         }
 
         private void CloseProjectMenuOnUpdate(object sender, EventArgs e) {
@@ -4074,8 +4195,8 @@ namespace DevCpp
             mDebugSession.Project = mProject;
             mDebugSession.Watches.Clear();
             foreach (var watch in mProject.UserOptions.Watches) {
-                mDebugSession.Watches.Add(new Watch() { 
-                    Name = watch.Name 
+                mDebugSession.Watches.Add(new Watch() {
+                    Name = watch.Name
                 });
             }
             try {
@@ -4253,7 +4374,7 @@ namespace DevCpp
         private void CallStackMenuOnExecute(object sender, EventArgs e) {
             if (CallStackToolStripMenuItem.Checked) {
                 mDevCppWorkspaceManager.GetCurrentWorkspace().ShowView(mCallStackView.ViewName);
-            }   
+            }
             else {
                 mDevCppWorkspaceManager.GetCurrentWorkspace().HideView(mCallStackView.ViewName);
             }
@@ -4586,11 +4707,11 @@ namespace DevCpp
             DebugLogToolStripMenuItem.Checked = mDevCppWorkspaceManager.IsViewVisible(mDebugLogView.ViewName);
         }
 
-		private void EncodingToolStripStatusLabelClickEvent(object sender, EventArgs e) {
+        private void EncodingToolStripStatusLabelClickEvent(object sender, EventArgs e) {
             EncodingMoreToolStripMenuItemClickEvent(sender, e);
         }
 
-		private void EncodingMoreToolStripMenuItemClickEvent(object sender, EventArgs e) {
+        private void EncodingMoreToolStripMenuItemClickEvent(object sender, EventArgs e) {
             TextEditor textEditor = GetActiveEditor();
 
             EncodingDialog dialog = new EncodingDialog();
@@ -4603,36 +4724,36 @@ namespace DevCpp
             }
         }
 
-		private void EncodingToolStripStatusLabelDropDownOpening(object sender, EventArgs e) {
+        private void EncodingToolStripStatusLabelDropDownOpening(object sender, EventArgs e) {
             TextEditor textEditor = GetActiveEditor();
             EncodingInfo encodingInfo = textEditor.GetEncoding();
 
             List<ToolStripItem> entries = new List<ToolStripItem>();
             foreach (EncodingInfo encoding in EncodingsHelper.GetDefaultEncodings()) {
-				ToolStripMenuItem item = new ToolStripMenuItem {
-					Text = encoding.HeaderName.ToUpper()
-				};
-				entries.Add(item);
+                ToolStripMenuItem item = new ToolStripMenuItem {
+                    Text = encoding.HeaderName.ToUpper()
+                };
+                entries.Add(item);
                 item.Click += delegate (object sender2, EventArgs e2) {
                     textEditor.Reload(encoding);
                     EncodingToolStripStatusLabel.Text = textEditor.GetEncoding().CapitalizedHeaderName;
                 };
-			}
+            }
             EncodingToolStripStatusLabel.DropDownItems.Clear();
-			EncodingToolStripStatusLabel.DropDownItems.AddRange(entries.ToArray());
+            EncodingToolStripStatusLabel.DropDownItems.AddRange(entries.ToArray());
             EncodingToolStripStatusLabel.DropDownItems.Add(new ToolStripSeparator());
 
-			ToolStripMenuItem moreItem = new ToolStripMenuItem {
-				Text = "More..."
-			};
-			moreItem.Click += EncodingMoreToolStripMenuItemClickEvent;
+            ToolStripMenuItem moreItem = new ToolStripMenuItem {
+                Text = "More..."
+            };
+            moreItem.Click += EncodingMoreToolStripMenuItemClickEvent;
             EncodingToolStripStatusLabel.DropDownItems.Add(moreItem);
 
-			ToolStripMenuItem selectedItem = new ToolStripMenuItem {
-				Checked = true,
-				Text = encodingInfo.HeaderName.ToUpper()
-			};
-			EncodingToolStripStatusLabel.DropDownItems.Insert(0, selectedItem);
+            ToolStripMenuItem selectedItem = new ToolStripMenuItem {
+                Checked = true,
+                Text = encodingInfo.HeaderName.ToUpper()
+            };
+            EncodingToolStripStatusLabel.DropDownItems.Insert(0, selectedItem);
             EncodingToolStripStatusLabel.DropDownItems.Insert(1, new ToolStripSeparator());
         }
     }
