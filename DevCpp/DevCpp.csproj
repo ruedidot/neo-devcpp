@@ -349,6 +349,9 @@
     <Compile Include="Build\Entities\Directory.cs" />
     <Compile Include="Build\Entities\Converters\BooleanTypeConverter.cs" />
     <Compile Include="Build\Entities\CCompilerOptions.cs" />
+    <Compile Include="Configuration\AutoSave.cs" />
+    <Compile Include="Configuration\AutoSaveFormatEnum.cs" />
+    <Compile Include="Configuration\AutoSaveModeEnum.cs" />
     <Compile Include="Configuration\ExternalProgram.cs" />
     <Compile Include="Debugger\Impl\DebuggerExceptionEventArgs.cs" />
     <Compile Include="Debugger\Impl\DebuggerNotStartedException.cs" />

@@ -191,6 +191,31 @@ namespace DevCpp.UI.Dialogs {
 #if DEBUG
             CodeFormattingSampleScintilla.ViewWhitespace = WhitespaceMode.VisibleAlways;
 #endif
+            AutoSaveEnabledCheckBox.DataBindings.Add("Checked", mConfig.AutoSave, "Enabled");
+            IntervalNumericUpDown.DataBindings.Add("Value", mConfig.AutoSave, "Interval");
+
+            // let's do the manual "binding" for the radio buttons
+            switch (mConfig.AutoSave.Mode) {
+                case AutoSaveModeEnum.CurrentOpenFile:
+                    SaveCurrentFileRadioButton.Checked = true;
+                    break;
+                case AutoSaveModeEnum.AllOpenFiles:
+                    SaveOpenFilesRadioButton.Checked = true;
+                    break;
+            }
+
+            switch (mConfig.AutoSave.Format) {
+                case AutoSaveFormatEnum.Original:
+                    KeepOriginalFilenameRadioButton.Checked = true;
+                    break;
+                case AutoSaveFormatEnum.UnixTimestamp:
+                    AppendUnixTimestampRadioButton.Checked = true;
+                    break;
+                case AutoSaveFormatEnum.FormattedTimestamp:
+                    AppendFormattedTimestampRadioButton.Checked = true;
+                    break;
+            }
+            AutoSaveEnabledCheckBoxCheckedChangedEvent(this, EventArgs.Empty);
         }
 
         public DevCpp.Configuration.Editor EditorConfig {
@@ -208,6 +233,24 @@ namespace DevCpp.UI.Dialogs {
                     mConfig.ThemeCollection.Add(theme);
                 }
             }
+
+            if (SaveCurrentFileRadioButton.Checked == true) {
+                mConfig.AutoSave.Mode = AutoSaveModeEnum.CurrentOpenFile;
+            }
+            else if (SaveOpenFilesRadioButton.Checked == true) {
+                mConfig.AutoSave.Mode = AutoSaveModeEnum.AllOpenFiles;
+            }
+
+            if (KeepOriginalFilenameRadioButton.Checked == true) {
+                mConfig.AutoSave.Format = AutoSaveFormatEnum.Original;
+            }
+            else if (AppendUnixTimestampRadioButton.Checked == true) {
+                mConfig.AutoSave.Format = AutoSaveFormatEnum.UnixTimestamp;
+            }
+            else if (AppendFormattedTimestampRadioButton.Checked == true) {
+                mConfig.AutoSave.Format = AutoSaveFormatEnum.FormattedTimestamp;
+            }
+
             DialogResult = DialogResult.OK;
         }
 
@@ -489,8 +532,6 @@ namespace DevCpp.UI.Dialogs {
             HighlightCurrentLineCheckBoxCheckedChangedEvent(this, null);
             UseSyntaxHighlightingCheckBoxCheckedChangedEvent(this, null);
             IndentClassesCheckBoxCheckedChangedEvent(this, null);
-            //IndentClassesCheckBox.DataBindings["Checked"].WriteValue(); // force update
-
         }
 
         private void CodeCompletionCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
@@ -576,48 +617,51 @@ namespace DevCpp.UI.Dialogs {
             }
         }
 
-        private bool a = false;
-
 		private void UseTabsCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
-/*            Console.WriteLine("use tabs start = " + a);
-            if (a) {
-                a = false;
-                return;
-            }*/
-
             if (UseTabsCheckBox.Checked) {
                 if (SmartTabCheckBox.Checked) {
-                    a = true;
-                    Console.WriteLine("use tabs before check");
                     mConfig.SmartTab = false;
-                    //SmartTabCheckBox.Checked = false;
-                    Console.WriteLine("use tabs after check");
                 }
             }
-            Console.WriteLine("use tabs end");
         }
 
 		private void SmartTabCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
-/*            Console.WriteLine("smart tab start = " + a);
-            if (a) {
-                a = false;
-                return;
-            }*/
-
             if (SmartTabCheckBox.Checked) {
                 if (UseTabsCheckBox.Checked) {
-                    a = true;
-                    Console.WriteLine("smart tab before check");
                     mConfig.UseTabs = false;
-                    //UseTabsCheckBox.Checked = false;
-                    Console.WriteLine("smart tab after check");
                 }
             }
-            Console.WriteLine("smart tab end");
         }
 
         private void MaxLineLengthCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
             MaxLineLengthNumericUpDown.Enabled = MaxLineLengthCheckBox.Checked;
 		}
-	}
+
+        private void AutoSaveEnabledCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
+            AutoSaveOptionsGroupBox.Enabled = AutoSaveEnabledCheckBox.Checked;
+        }
+
+        private void UpdateSampleFilename() {
+            string filename = "main";
+            if (KeepOriginalFilenameRadioButton.Checked) {
+                filename += ".cpp";
+            }
+            else if (AppendUnixTimestampRadioButton.Checked) {
+                filename += "." + UnixTimeNow().ToString() + ".cpp";
+            }
+            else {
+                filename += "." + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".cpp";
+            }
+            SampleFilenameTextBox.Text = filename;
+        }
+
+        private long UnixTimeNow() {
+            var timeSpan = (DateTime.Now - new DateTime(1970, 1, 1, 0, 0, 0));
+            return (long)timeSpan.TotalSeconds;
+        }
+
+        private void SaveFormatRadioButtonCheckedChangedEvent(object sender, EventArgs e) {
+            UpdateSampleFilename();
+        }
+    }
 }
