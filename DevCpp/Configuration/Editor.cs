@@ -33,13 +33,14 @@ namespace DevCpp.Configuration {
 		private bool mUseDefaultCode;
 		private string mDefaultCode;
 		private string mTheme = "Classic";
+		private Collection<EditorTheme> mThemes = new Collection<EditorTheme>();
 
 		private bool mUseCodeCompletion = true;
 		private string mCodeCompletionWords = string.Empty;
 
 		private CodeFormatting mCodeFormatting;
 
-		private Collection<EditorTheme> mThemes = new Collection<EditorTheme>();
+		private AutoSave mAutoSave;
 
 		[field: NonSerialized()]
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -311,6 +312,16 @@ namespace DevCpp.Configuration {
 			}
 		}
 
+		[DataMember()]
+		public AutoSave AutoSave {
+			get {
+				return mAutoSave;
+			}
+			set {
+				mAutoSave = value;
+			}
+		}
+
 		private void RaisePropertyChanged(string propertyName) {
 			var handler = PropertyChanged;
 			if (handler != null) {
@@ -333,6 +344,13 @@ namespace DevCpp.Configuration {
 			if (mCodeFormatting == null) {
 				mCodeFormatting = new CodeFormatting();
 				mCodeFormatting.BracketStyle = BracketStyleEnum.A1;
+			}
+			if (mAutoSave == null) {
+				mAutoSave = new AutoSave();
+				mAutoSave.Enabled = false;
+				mAutoSave.Interval = 10;
+				mAutoSave.Mode = AutoSaveModeEnum.CurrentOpenFile;
+				mAutoSave.Format = AutoSaveFormatEnum.Original;
 			}
 		}
 
