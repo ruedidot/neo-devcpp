@@ -40,8 +40,7 @@ namespace DevCpp.Configuration {
 
 		private CodeFormatting mCodeFormatting;
 
-		private Collection<EditorTheme> mThemes = new Collection<EditorTheme>();
-    private Collection<CodeSnippet> mCodeSnippets = new Collection<CodeSnippet>();
+		private Collection<CodeSnippet> mCodeSnippets = new Collection<CodeSnippet>();
 
 		private AutoSave mAutoSave;
 
