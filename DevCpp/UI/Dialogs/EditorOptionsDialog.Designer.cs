@@ -87,9 +87,9 @@
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.RemoveButton = new System.Windows.Forms.Button();
+            this.DeleteButton = new System.Windows.Forms.Button();
             this.EditButton = new System.Windows.Forms.Button();
-            this.InsertButton = new System.Windows.Forms.Button();
+            this.AddButton = new System.Windows.Forms.Button();
             this.DefaultCodePage = new System.Windows.Forms.TabPage();
             this.DefaultCodeScintilla = new ScintillaNET.Scintilla();
             this.DefaultCodeCheckBox = new System.Windows.Forms.CheckBox();
@@ -713,9 +713,9 @@
             this.SnippetsPage.Controls.Add(this.label11);
             this.SnippetsPage.Controls.Add(this.CodeSnippetScintilla);
             this.SnippetsPage.Controls.Add(this.SnippetsListView);
-            this.SnippetsPage.Controls.Add(this.RemoveButton);
+            this.SnippetsPage.Controls.Add(this.DeleteButton);
             this.SnippetsPage.Controls.Add(this.EditButton);
-            this.SnippetsPage.Controls.Add(this.InsertButton);
+            this.SnippetsPage.Controls.Add(this.AddButton);
             this.SnippetsPage.Location = new System.Drawing.Point(4, 22);
             this.SnippetsPage.Name = "SnippetsPage";
             this.SnippetsPage.Padding = new System.Windows.Forms.Padding(3);
@@ -765,6 +765,7 @@
             this.SnippetsListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
             this.SnippetsListView.HideSelection = false;
             this.SnippetsListView.Location = new System.Drawing.Point(7, 29);
+            this.SnippetsListView.MultiSelect = false;
             this.SnippetsListView.Name = "SnippetsListView";
             this.SnippetsListView.OwnerDraw = true;
             this.SnippetsListView.Size = new System.Drawing.Size(314, 130);
@@ -787,15 +788,15 @@
             this.columnHeader3.Text = "Description";
             this.columnHeader3.Width = 170;
             // 
-            // RemoveButton
+            // DeleteButton
             // 
-            this.RemoveButton.Location = new System.Drawing.Point(327, 87);
-            this.RemoveButton.Name = "RemoveButton";
-            this.RemoveButton.Size = new System.Drawing.Size(75, 23);
-            this.RemoveButton.TabIndex = 2;
-            this.RemoveButton.Text = "Remove";
-            this.RemoveButton.UseVisualStyleBackColor = true;
-            this.RemoveButton.Click += new System.EventHandler(this.RemoveButtonClickEvent);
+            this.DeleteButton.Location = new System.Drawing.Point(327, 87);
+            this.DeleteButton.Name = "DeleteButton";
+            this.DeleteButton.Size = new System.Drawing.Size(75, 23);
+            this.DeleteButton.TabIndex = 2;
+            this.DeleteButton.Text = "Delete";
+            this.DeleteButton.UseVisualStyleBackColor = true;
+            this.DeleteButton.Click += new System.EventHandler(this.RemoveButtonClickEvent);
             // 
             // EditButton
             // 
@@ -807,15 +808,18 @@
             this.EditButton.UseVisualStyleBackColor = true;
             this.EditButton.Click += new System.EventHandler(this.EditButtonClickEvent);
             // 
-            // InsertButton
+            // AddButton
             // 
-            this.InsertButton.Location = new System.Drawing.Point(327, 29);
-            this.InsertButton.Name = "InsertButton";
-            this.InsertButton.Size = new System.Drawing.Size(75, 23);
-            this.InsertButton.TabIndex = 0;
-            this.InsertButton.Text = "Insert";
-            this.InsertButton.UseVisualStyleBackColor = true;
-            this.InsertButton.Click += new System.EventHandler(this.InsertButtonClickEvent);
+            this.AddButton.Image = global::DevCpp.Properties.Resources.add;
+            this.AddButton.Location = new System.Drawing.Point(327, 29);
+            this.AddButton.Name = "AddButton";
+            this.AddButton.Size = new System.Drawing.Size(75, 23);
+            this.AddButton.TabIndex = 0;
+            this.AddButton.Text = "Add";
+            this.AddButton.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.AddButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.AddButton.UseVisualStyleBackColor = true;
+            this.AddButton.Click += new System.EventHandler(this.InsertButtonClickEvent);
             // 
             // DefaultCodePage
             // 
@@ -1345,9 +1349,9 @@
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage SnippetsPage;
         private Controls.Generic.ListViewEx SnippetsListView;
-        private System.Windows.Forms.Button RemoveButton;
+        private System.Windows.Forms.Button DeleteButton;
         private System.Windows.Forms.Button EditButton;
-        private System.Windows.Forms.Button InsertButton;
+        private System.Windows.Forms.Button AddButton;
         private System.Windows.Forms.TabPage DefaultCodePage;
         private ScintillaNET.Scintilla DefaultCodeScintilla;
         private System.Windows.Forms.CheckBox DefaultCodeCheckBox;

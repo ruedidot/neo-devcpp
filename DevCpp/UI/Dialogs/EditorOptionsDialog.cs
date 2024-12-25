@@ -132,15 +132,16 @@ namespace DevCpp.UI.Dialogs {
             ForegroundColorPicker.DataBindings.Add("Color", mBindingSyntaxTypes, "Foreground");
             BackgroundColorPicker.DataBindings.Add("Color", mBindingSyntaxTypes, "Background");
 
-            if (mConfig.CodeSnippets == null) {
-                mSnippetsCollection = DefaultCodeSnippets.GetDefaultCodeSnippets();
-            }
-            else {
-                CodeSnippet[] array = new CodeSnippet[mConfig.CodeSnippets.Count];
-                mConfig.CodeSnippets.CopyTo(array, 0);
-                mSnippetsCollection = new Collection<CodeSnippet>(array.ToList());
+            CodeSnippet[] array = new CodeSnippet[mConfig.CodeSnippets.Count];
+            mConfig.CodeSnippets.CopyTo(array, 0);
+            mSnippetsCollection = new Collection<CodeSnippet>(array.ToList());
 
+            // Add readonly code snippets
+            int i = 0;
+            foreach (CodeSnippet snippet in DefaultCodeSnippets.GetReadOnlyCodeSnippets()) {
+                mSnippetsCollection.Insert(i++, snippet);
             }
+
             foreach (CodeSnippet snippet in mSnippetsCollection) {
                 ListViewItem row = new ListViewItem(snippet.MenuEntry);
                 row.SubItems.Add(snippet.Section.ToString());
@@ -231,7 +232,9 @@ namespace DevCpp.UI.Dialogs {
             }
             mConfig.CodeSnippets.Clear();
             foreach (CodeSnippet snippet in mSnippetsCollection) {
-                mConfig.CodeSnippets.Add(snippet);
+                if (!snippet.ReadOnly) {
+                    mConfig.CodeSnippets.Add(snippet);
+                }
             }
 
             DialogResult = DialogResult.OK;
@@ -314,6 +317,10 @@ namespace DevCpp.UI.Dialogs {
             ListView.SelectedIndexCollection selection =
                 SnippetsListView.SelectedIndices;
             if (selection.Count > 0) {
+                CodeSnippet codeSnippet = (CodeSnippet)SnippetsListView.Items[selection[0]].Tag;
+                if (codeSnippet.ReadOnly) {
+                    return;
+                }
                 mSnippetsCollection.RemoveAt(selection[0]);
                 SnippetsListView.Items.RemoveAt(selection[0]);
                 SnippetsListView.Focus();
@@ -322,16 +329,22 @@ namespace DevCpp.UI.Dialogs {
 
         private void SnippetsListViewSelectedIndexChangedEvent(object sender, EventArgs e) {
             if (SnippetsListView.SelectedIndices.Count > 0) {
-                EditButton.Enabled = true;
-                RemoveButton.Enabled = true;
                 ListViewItem row = SnippetsListView.SelectedItems[0];
+                if (((CodeSnippet)row.Tag).ReadOnly) {
+                    EditButton.Enabled = false;
+                    DeleteButton.Enabled = false;
+                }
+                else {
+                    EditButton.Enabled = true;
+                    DeleteButton.Enabled = true;
+                }
                 CodeSnippetScintilla.ReadOnly = false;
                 CodeSnippetScintilla.Text = ((CodeSnippet)row.Tag).Code;
                 CodeSnippetScintilla.ReadOnly = true;
             }
             else {
                 EditButton.Enabled = false;
-                RemoveButton.Enabled = false;
+                DeleteButton.Enabled = false;
                 CodeSnippetScintilla.ReadOnly = false;
                 CodeSnippetScintilla.Text = String.Empty;
                 CodeSnippetScintilla.ReadOnly = true;

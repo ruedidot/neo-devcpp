@@ -16,7 +16,7 @@ namespace DevCpp.UI.Dialogs {
 
         public CodeSnippetDialog() {
             InitializeComponent();
-            MenuEntryTextChangedEvent(this, null);
+            TextChangedEvent(this, null);
         }
 
         public EditorTheme Theme {
@@ -57,8 +57,8 @@ namespace DevCpp.UI.Dialogs {
             Close();
         }
 
-        private void MenuEntryTextChangedEvent(object sender, EventArgs e) {
-            if (string.IsNullOrWhiteSpace(MenuEntryText.Text)) {
+        private void TextChangedEvent(object sender, EventArgs e) {
+            if (string.IsNullOrWhiteSpace(MenuEntryText.Text) || string.IsNullOrWhiteSpace(CodeSnippetScintilla.Text)) {
                 OKButton.Enabled = false;
             }
             else {

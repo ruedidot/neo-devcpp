@@ -1,4 +1,5 @@
 ﻿using DevCpp.Models;
+using DevCpp.Models.Entities;
 using DevCpp.Registry;
 using DevCpp.Utils;
 using System;
@@ -54,10 +55,6 @@ namespace DevCpp.Configuration {
 
             XmlWriterSettings settings = new XmlWriterSettings();
             settings.Indent = true;
-
-            //string folder = System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData) +
-            //    @"\" + Constants.ApplicationName;
-            //string filename = folder + @"\" + Constants.ConfigurationFilename;
 
             XmlWriter writer = XmlWriter.Create(mFilename, settings);
             // TODO: add try catch to avoid saving problems...

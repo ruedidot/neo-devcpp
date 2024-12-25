@@ -95,6 +95,7 @@ namespace DevCpp
             this.SelectAllToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem17 = new System.Windows.Forms.ToolStripSeparator();
             this.InsertCodeSnippetMenu = new System.Windows.Forms.ToolStripMenuItem();
+            this.InsertPlaceholderMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.ToggleBookmarksMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.Bookmark1Menu = new System.Windows.Forms.ToolStripMenuItem();
             this.Bookmark2Menu = new System.Windows.Forms.ToolStripMenuItem();
@@ -272,6 +273,7 @@ namespace DevCpp
             this.NewSourceFileDropDownMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.NewResourceFileDropDownMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.InsertCodeSnippetDropDownButton = new System.Windows.Forms.ToolStripDropDownButton();
+            this.InsertPlaceholderDropDownMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.ToogleBookmarksDropDownButton = new System.Windows.Forms.ToolStripDropDownButton();
             this.Bookmark1DropDownMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.Bookmark2DropDownMenu = new System.Windows.Forms.ToolStripMenuItem();
@@ -326,6 +328,7 @@ namespace DevCpp
             this.SelectAllContextMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem36 = new System.Windows.Forms.ToolStripSeparator();
             this.InsertCodeSnippetContextMenu = new System.Windows.Forms.ToolStripMenuItem();
+            this.InsertPlaceholderContextMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.ToogleBookmarksContextMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.Bookmark1ContextMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.Bookmark2ContextMenu = new System.Windows.Forms.ToolStripMenuItem();
@@ -365,9 +368,6 @@ namespace DevCpp
             this.KryptonDockingManager = new Krypton.Docking.KryptonDockingManager();
             this.kryptonPage4 = new Krypton.Navigator.KryptonPage();
             this.kryptonPage5 = new Krypton.Navigator.KryptonPage();
-            this.InsertPlaceholderContextMenu = new System.Windows.Forms.ToolStripMenuItem();
-            this.InsertPlaceholderDropDownMenu = new System.Windows.Forms.ToolStripMenuItem();
-            this.InsertPlaceholderMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.CommonContextMenu.SuspendLayout();
             this.Menu.SuspendLayout();
             this.StatusStrip.SuspendLayout();
@@ -826,6 +826,12 @@ namespace DevCpp
             this.InsertPlaceholderMenu});
             this.InsertCodeSnippetMenu.Name = "InsertCodeSnippetMenu";
             resources.ApplyResources(this.InsertCodeSnippetMenu, "InsertCodeSnippetMenu");
+            this.InsertCodeSnippetMenu.DropDownOpening += new System.EventHandler(this.InsertCodeSnippetMenuDropDownOpeningEvent);
+            // 
+            // InsertPlaceholderMenu
+            // 
+            this.InsertPlaceholderMenu.Name = "InsertPlaceholderMenu";
+            resources.ApplyResources(this.InsertPlaceholderMenu, "InsertPlaceholderMenu");
             // 
             // ToggleBookmarksMenu
             // 
@@ -2073,6 +2079,12 @@ namespace DevCpp
             resources.ApplyResources(this.InsertCodeSnippetDropDownButton, "InsertCodeSnippetDropDownButton");
             this.InsertCodeSnippetDropDownButton.Name = "InsertCodeSnippetDropDownButton";
             this.InsertCodeSnippetDropDownButton.ShowDropDownArrow = false;
+            this.InsertCodeSnippetDropDownButton.DropDownOpening += new System.EventHandler(this.InsertCodeSnippetMenuDropDownOpeningEvent);
+            // 
+            // InsertPlaceholderDropDownMenu
+            // 
+            this.InsertPlaceholderDropDownMenu.Name = "InsertPlaceholderDropDownMenu";
+            resources.ApplyResources(this.InsertPlaceholderDropDownMenu, "InsertPlaceholderDropDownMenu");
             // 
             // ToogleBookmarksDropDownButton
             // 
@@ -2496,7 +2508,12 @@ namespace DevCpp
             this.InsertPlaceholderContextMenu});
             this.InsertCodeSnippetContextMenu.Name = "InsertCodeSnippetContextMenu";
             resources.ApplyResources(this.InsertCodeSnippetContextMenu, "InsertCodeSnippetContextMenu");
-            this.InsertCodeSnippetContextMenu.DropDownOpening += new System.EventHandler(this.InsertCodeSnippetContextMenuDropDownOpeningEvent);
+            this.InsertCodeSnippetContextMenu.DropDownOpening += new System.EventHandler(this.InsertCodeSnippetMenuDropDownOpeningEvent);
+            // 
+            // InsertPlaceholderContextMenu
+            // 
+            this.InsertPlaceholderContextMenu.Name = "InsertPlaceholderContextMenu";
+            resources.ApplyResources(this.InsertPlaceholderContextMenu, "InsertPlaceholderContextMenu");
             // 
             // ToogleBookmarksContextMenu
             // 
@@ -2760,10 +2777,25 @@ namespace DevCpp
             this.KryptonWorkspaceCell.AllowDrop = true;
             this.KryptonWorkspaceCell.AllowPageDrag = true;
             this.KryptonWorkspaceCell.AllowTabFocus = false;
+            this.KryptonWorkspaceCell.Bar.BarMapExtraText = Krypton.Navigator.MapKryptonPageText.None;
+            this.KryptonWorkspaceCell.Bar.BarMapImage = ((Krypton.Navigator.MapKryptonPageImage)(resources.GetObject("KryptonWorkspaceCell.Bar.BarMapImage")));
+            this.KryptonWorkspaceCell.Bar.BarMapText = Krypton.Navigator.MapKryptonPageText.TextTitle;
             this.KryptonWorkspaceCell.Bar.CheckButtonStyle = Krypton.Toolkit.ButtonStyle.LowProfile;
+            this.KryptonWorkspaceCell.Bar.ItemSizing = Krypton.Navigator.BarItemSizing.SameHeight;
             this.KryptonWorkspaceCell.Bar.TabBorderStyle = Krypton.Toolkit.TabBorderStyle.DockEqual;
+            this.KryptonWorkspaceCell.Button.ButtonDisplayLogic = Krypton.Navigator.ButtonDisplayLogic.Context;
+            this.KryptonWorkspaceCell.Button.CloseButtonAction = Krypton.Navigator.CloseButtonAction.RemovePageAndDispose;
+            this.KryptonWorkspaceCell.Button.CloseButtonDisplay = Krypton.Navigator.ButtonDisplay.Logic;
+            this.KryptonWorkspaceCell.Button.ContextButtonAction = Krypton.Navigator.ContextButtonAction.SelectPage;
             this.KryptonWorkspaceCell.Button.ContextButtonDisplay = Krypton.Navigator.ButtonDisplay.Hide;
+            this.KryptonWorkspaceCell.Button.ContextMenuMapImage = Krypton.Navigator.MapKryptonPageImage.Small;
+            this.KryptonWorkspaceCell.Button.ContextMenuMapText = Krypton.Navigator.MapKryptonPageText.TextTitle;
+            this.KryptonWorkspaceCell.Button.NextButtonAction = Krypton.Navigator.DirectionButtonAction.ModeAppropriateAction;
+            this.KryptonWorkspaceCell.Button.NextButtonDisplay = Krypton.Navigator.ButtonDisplay.Logic;
+            this.KryptonWorkspaceCell.Button.PreviousButtonAction = Krypton.Navigator.DirectionButtonAction.ModeAppropriateAction;
+            this.KryptonWorkspaceCell.Button.PreviousButtonDisplay = Krypton.Navigator.ButtonDisplay.Logic;
             this.KryptonWorkspaceCell.Name = "KryptonWorkspaceCell";
+            this.KryptonWorkspaceCell.NavigatorMode = Krypton.Navigator.NavigatorMode.BarTabGroup;
             this.KryptonWorkspaceCell.PageBackStyle = Krypton.Toolkit.PaletteBackStyle.HeaderForm;
             this.KryptonWorkspaceCell.Panel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.HeaderForm;
             this.HelpProvider.SetShowHelp(this.KryptonWorkspaceCell, ((bool)(resources.GetObject("KryptonWorkspaceCell.ShowHelp"))));
@@ -2803,21 +2835,6 @@ namespace DevCpp
             resources.ApplyResources(this.kryptonPage5, "kryptonPage5");
             this.kryptonPage5.Name = "kryptonPage5";
             this.kryptonPage5.UniqueName = "f85f0b40d8464e8ea24017c288e34da7";
-            // 
-            // InsertPlaceholderContextMenu
-            // 
-            this.InsertPlaceholderContextMenu.Name = "InsertPlaceholderContextMenu";
-            resources.ApplyResources(this.InsertPlaceholderContextMenu, "InsertPlaceholderContextMenu");
-            // 
-            // InsertPlaceholderDropDownMenu
-            // 
-            this.InsertPlaceholderDropDownMenu.Name = "InsertPlaceholderDropDownMenu";
-            resources.ApplyResources(this.InsertPlaceholderDropDownMenu, "InsertPlaceholderDropDownMenu");
-            // 
-            // InsertPlaceholderMenu
-            // 
-            this.InsertPlaceholderMenu.Name = "InsertPlaceholderMenu";
-            resources.ApplyResources(this.InsertPlaceholderMenu, "InsertPlaceholderMenu");
             // 
             // DevCppForm
             // 

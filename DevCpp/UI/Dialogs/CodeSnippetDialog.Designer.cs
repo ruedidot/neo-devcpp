@@ -93,7 +93,7 @@
             this.MenuEntryText.Name = "MenuEntryText";
             this.MenuEntryText.Size = new System.Drawing.Size(402, 22);
             this.MenuEntryText.TabIndex = 3;
-            this.MenuEntryText.TextChanged += new System.EventHandler(this.MenuEntryTextChangedEvent);
+            this.MenuEntryText.TextChanged += new System.EventHandler(this.TextChangedEvent);
             // 
             // label2
             // 
@@ -107,10 +107,25 @@
             // MenuSectionNumeric
             // 
             this.MenuSectionNumeric.Location = new System.Drawing.Point(15, 68);
+            this.MenuSectionNumeric.Maximum = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            this.MenuSectionNumeric.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
             this.MenuSectionNumeric.Name = "MenuSectionNumeric";
             this.MenuSectionNumeric.Size = new System.Drawing.Size(87, 22);
             this.MenuSectionNumeric.TabIndex = 5;
             this.MenuSectionNumeric.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.MenuSectionNumeric.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
             // 
             // label3
             // 
@@ -142,6 +157,7 @@
             // 
             // CodeSnippetScintilla
             // 
+            this.CodeSnippetScintilla.AutoCMaxHeight = 9;
             this.CodeSnippetScintilla.Lexer = ScintillaNET.Lexer.Cpp;
             this.CodeSnippetScintilla.Location = new System.Drawing.Point(15, 111);
             this.CodeSnippetScintilla.Margins.Left = 0;
@@ -149,6 +165,7 @@
             this.CodeSnippetScintilla.ScrollWidth = 200;
             this.CodeSnippetScintilla.Size = new System.Drawing.Size(402, 166);
             this.CodeSnippetScintilla.TabIndex = 9;
+            this.CodeSnippetScintilla.TextChanged += new System.EventHandler(this.TextChangedEvent);
             // 
             // label5
             // 

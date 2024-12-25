@@ -6,13 +6,19 @@ namespace DevCpp.Models.Entities {
     [DataContract(Namespace = "")]
     [Serializable()]
     public class CodeSnippet {
-        private string mMenu;
-        private string mDescription;
-        private int mSection;
-        private string mCode;
 
         public CodeSnippet() {
         }
+
+        public bool ReadOnly {
+            get {
+                return mReadOnly;
+            }
+            set {
+                mReadOnly = value;
+            }
+        }
+        private bool mReadOnly;
 
         [DataMember()]
         public string MenuEntry {
@@ -23,6 +29,7 @@ namespace DevCpp.Models.Entities {
                 mMenu = value;
             }
         }
+        private string mMenu;
 
         [DataMember()]
         public string Description {
@@ -33,6 +40,7 @@ namespace DevCpp.Models.Entities {
                 mDescription = value;
             }
         }
+        private string mDescription;
 
         [DataMember()]
         public int Section {
@@ -43,6 +51,7 @@ namespace DevCpp.Models.Entities {
                 mSection = value;
             }
         }
+        private int mSection;
 
         [DataMember()]
         public string Code {
@@ -53,5 +62,6 @@ namespace DevCpp.Models.Entities {
                 mCode = value;
             }
         }
+        private string mCode;
     }
 }

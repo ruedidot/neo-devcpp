@@ -1,4 +1,5 @@
 ﻿using DevCpp.Configuration;
+using DevCpp.Models;
 using DevCpp.Resources.Themes;
 using DevCpp.Utils;
 using System;
@@ -89,7 +90,10 @@ namespace DevCpp.UI.Dialogs.Wizard {
             mConfig.Application.DelphiButtons = DelphiStyleCheckBox.Checked;
             mConfig.Application.FileAssociationCollection = mAssociations;
 
-            // set internal tools (Error Lookup and Guid Generator)
+            // Load default code snippets
+            mConfig.Editor.CodeSnippets = DefaultCodeSnippets.GetDefaultCodeSnippets();
+
+            // Set internal tools (Error Lookup and Guid Generator)
             mConfig.Environment.ExternalToolCollection.Add(
                 new Tools.Entities.ExternalTool("Error Loo&kup") {
                     Program = Environment.Environment.ApplicationDirectory + @"\ErrorLookup.exe",
