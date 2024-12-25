@@ -122,7 +122,7 @@
             this.AutoSavePage = new System.Windows.Forms.TabPage();
             this.AutoSaveOptionsGroupBox = new System.Windows.Forms.GroupBox();
             this.IntervalNumericUpDown = new System.Windows.Forms.NumericUpDown();
-            this.label19 = new System.Windows.Forms.Label();
+            this.label22 = new System.Windows.Forms.Label();
             this.SampleFilenameTextBox = new System.Windows.Forms.TextBox();
             this.groupBox13 = new System.Windows.Forms.GroupBox();
             this.AppendFormattedTimestampRadioButton = new System.Windows.Forms.RadioButton();
@@ -133,7 +133,7 @@
             this.label20 = new System.Windows.Forms.Label();
             this.SaveOpenFilesRadioButton = new System.Windows.Forms.RadioButton();
             this.SaveCurrentFileRadioButton = new System.Windows.Forms.RadioButton();
-            this.label11 = new System.Windows.Forms.Label();
+            this.label23 = new System.Windows.Forms.Label();
             this.AutoSaveEnabledCheckBox = new System.Windows.Forms.CheckBox();
             this.label1 = new System.Windows.Forms.Label();
             this.CancelButton = new DevCpp.UI.Controls.Generic.ButtonEx();
@@ -1191,11 +1191,11 @@
             // AutoSaveOptionsGroupBox
             // 
             this.AutoSaveOptionsGroupBox.Controls.Add(this.IntervalNumericUpDown);
-            this.AutoSaveOptionsGroupBox.Controls.Add(this.label19);
+            this.AutoSaveOptionsGroupBox.Controls.Add(this.label22);
             this.AutoSaveOptionsGroupBox.Controls.Add(this.SampleFilenameTextBox);
             this.AutoSaveOptionsGroupBox.Controls.Add(this.groupBox13);
             this.AutoSaveOptionsGroupBox.Controls.Add(this.groupBox12);
-            this.AutoSaveOptionsGroupBox.Controls.Add(this.label11);
+            this.AutoSaveOptionsGroupBox.Controls.Add(this.label23);
             this.AutoSaveOptionsGroupBox.Location = new System.Drawing.Point(11, 35);
             this.AutoSaveOptionsGroupBox.Name = "AutoSaveOptionsGroupBox";
             this.AutoSaveOptionsGroupBox.Size = new System.Drawing.Size(414, 388);
@@ -1225,14 +1225,14 @@
             0,
             0});
             // 
-            // label19
+            // label22
             // 
-            this.label19.AutoSize = true;
-            this.label19.Location = new System.Drawing.Point(6, 277);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(94, 13);
-            this.label19.TabIndex = 8;
-            this.label19.Text = "Sample filename:";
+            this.label22.AutoSize = true;
+            this.label22.Location = new System.Drawing.Point(6, 277);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(94, 13);
+            this.label22.TabIndex = 8;
+            this.label22.Text = "Sample filename:";
             // 
             // SampleFilenameTextBox
             // 
@@ -1346,14 +1346,14 @@
             this.SaveCurrentFileRadioButton.Text = "Save only the current visible file";
             this.SaveCurrentFileRadioButton.UseVisualStyleBackColor = true;
             // 
-            // label11
+            // label23
             // 
-            this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(6, 25);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(98, 13);
-            this.label11.TabIndex = 4;
-            this.label11.Text = "Interval (minutes):";
+            this.label23.AutoSize = true;
+            this.label23.Location = new System.Drawing.Point(6, 25);
+            this.label23.Name = "label23";
+            this.label23.Size = new System.Drawing.Size(98, 13);
+            this.label23.TabIndex = 4;
+            this.label23.Text = "Interval (minutes):";
             // 
             // AutoSaveEnabledCheckBox
             // 
@@ -1596,9 +1596,9 @@
         private System.Windows.Forms.GroupBox groupBox12;
         private System.Windows.Forms.RadioButton SaveOpenFilesRadioButton;
         private System.Windows.Forms.RadioButton SaveCurrentFileRadioButton;
-        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Label label23;
         private System.Windows.Forms.CheckBox AutoSaveEnabledCheckBox;
-        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.Label label22;
         private System.Windows.Forms.TextBox SampleFilenameTextBox;
         private System.Windows.Forms.NumericUpDown IntervalNumericUpDown;
         private System.Windows.Forms.Panel panel1;
