@@ -349,6 +349,9 @@
     <Compile Include="Build\Entities\Directory.cs" />
     <Compile Include="Build\Entities\Converters\BooleanTypeConverter.cs" />
     <Compile Include="Build\Entities\CCompilerOptions.cs" />
+    <Compile Include="Configuration\AutoSave.cs" />
+    <Compile Include="Configuration\AutoSaveFormatEnum.cs" />
+    <Compile Include="Configuration\AutoSaveModeEnum.cs" />
     <Compile Include="Configuration\ExternalProgram.cs" />
     <Compile Include="Debugger\Impl\DebuggerExceptionEventArgs.cs" />
     <Compile Include="Debugger\Impl\DebuggerNotStartedException.cs" />
@@ -986,7 +989,6 @@
     <None Include="Resources\setup.bmp" />
     <None Include="Resources\activebreakpoint.png" />
     <None Include="Resources\backtrace.png" />
-    <None Include="Installer\Dev-C++4.0.5441.24797-TDM-GCC-5.1.0.Setup.exe" />
     <Content Include="Resources\breakpoint.png" />
     <None Include="Resources\callstack.png" />
     <None Include="Resources\down.png" />
