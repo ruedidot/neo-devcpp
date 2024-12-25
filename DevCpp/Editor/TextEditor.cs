@@ -907,10 +907,17 @@ namespace DevCpp.Editor {
             return p;
         }
 
-        public void InsertText(string text) {
-            if (!string.IsNullOrEmpty(text)) {
+        public void InsertText(string text, int position = -1)
+        {
+            if (!string.IsNullOrEmpty(text))
+            {
                 mScintilla.InsertText(mScintilla.CurrentPosition, text);
-                mScintilla.GotoPosition(mScintilla.CurrentPosition + text.Length);
+                if (position != -1) {
+                    mScintilla.GotoPosition(mScintilla.CurrentPosition + position);
+                }
+                else {
+                    mScintilla.GotoPosition(mScintilla.CurrentPosition + text.Length);
+                }
             }
         }
 

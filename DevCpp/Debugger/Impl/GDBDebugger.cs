@@ -142,18 +142,18 @@ namespace DevCpp.Debugger.Impl {
 
         public void Release() {
             try {
-                mProcess.CancelOutputRead();
+                mProcess?.CancelOutputRead();
             }
             catch (Exception) {
                 // do nothing
             }
             try {
-                mProcess.CancelErrorRead();
+                mProcess?.CancelErrorRead();
             }
             catch (Exception) {
                 // do nothing
             }
-            mProcess.Close();
+            mProcess?.Close();
         }
 
         public void Terminate() {

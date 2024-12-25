@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.35425.106
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113 d17.12
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DevCpp", "DevCpp\DevCpp.csproj", "{E9074E60-2732-4713-B4F9-B2DA57638701}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -83,8 +83,8 @@ Global
 		{4425F17B-4763-424C-B777-0829B5E114D9}.Signed|x86.Build.0 = Debug|Any CPU
 		{4425F17B-4763-424C-B777-0829B5E114D9}.Static|x86.ActiveCfg = Debug|Any CPU
 		{4425F17B-4763-424C-B777-0829B5E114D9}.Static|x86.Build.0 = Debug|Any CPU
-		{22AE2386-60F1-476E-9303-61CDB0AAC4CF}.Debug|x86.ActiveCfg = Debug|x86
-		{22AE2386-60F1-476E-9303-61CDB0AAC4CF}.Debug|x86.Build.0 = Debug|x86
+		{22AE2386-60F1-476E-9303-61CDB0AAC4CF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{22AE2386-60F1-476E-9303-61CDB0AAC4CF}.Debug|x86.Build.0 = Debug|Any CPU
 		{22AE2386-60F1-476E-9303-61CDB0AAC4CF}.Debug32|x86.ActiveCfg = Debug|x86
 		{22AE2386-60F1-476E-9303-61CDB0AAC4CF}.Debug32|x86.Build.0 = Debug|x86
 		{22AE2386-60F1-476E-9303-61CDB0AAC4CF}.Release|x86.ActiveCfg = Release|x86
@@ -108,9 +108,9 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		RESX_TaskErrorCategory = Warning
-		RESX_AutoCreateNewLanguageFiles = False
-		RESX_ConfirmAddLanguageFile = False
 		SolutionGuid = {86C3B44A-44D8-4758-8DA0-86AC59E6ADA8}
+		RESX_ConfirmAddLanguageFile = False
+		RESX_AutoCreateNewLanguageFiles = False
+		RESX_TaskErrorCategory = Warning
 	EndGlobalSection
 EndGlobal

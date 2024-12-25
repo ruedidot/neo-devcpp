@@ -78,6 +78,19 @@
             this.ForegroundColorPicker = new DevCpp.UI.Controls.ColorPickerControl();
             this.SyntaxTypeListBox = new DevCpp.UI.Controls.Generic.ListBoxEx();
             this.CodeInsertionPage = new System.Windows.Forms.TabPage();
+            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.SnippetsPage = new System.Windows.Forms.TabPage();
+            this.label19 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.CodeSnippetScintilla = new ScintillaNET.Scintilla();
+            this.SnippetsListView = new DevCpp.UI.Controls.Generic.ListViewEx();
+            this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.DeleteButton = new System.Windows.Forms.Button();
+            this.EditButton = new System.Windows.Forms.Button();
+            this.AddButton = new System.Windows.Forms.Button();
+            this.DefaultCodePage = new System.Windows.Forms.TabPage();
             this.DefaultCodeScintilla = new ScintillaNET.Scintilla();
             this.DefaultCodeCheckBox = new System.Windows.Forms.CheckBox();
             this.CodeCompletionPage = new System.Windows.Forms.TabPage();
@@ -139,6 +152,9 @@
             this.SyntaxColorsPage.SuspendLayout();
             this.groupBox6.SuspendLayout();
             this.CodeInsertionPage.SuspendLayout();
+            this.tabControl1.SuspendLayout();
+            this.SnippetsPage.SuspendLayout();
+            this.DefaultCodePage.SuspendLayout();
             this.CodeCompletionPage.SuspendLayout();
             this.groupBox5.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -620,6 +636,7 @@
             // CodeSampleScintilla
             // 
             this.CodeSampleScintilla.AutoCMaxHeight = 9;
+            this.CodeSampleScintilla.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.CodeSampleScintilla.Lexer = ScintillaNET.Lexer.Cpp;
             this.CodeSampleScintilla.Location = new System.Drawing.Point(10, 180);
             this.CodeSampleScintilla.Name = "CodeSampleScintilla";
@@ -695,6 +712,7 @@
             // 
             // CodeInsertionPage
             // 
+            this.CodeInsertionPage.Controls.Add(this.tabControl1);
             this.CodeInsertionPage.Controls.Add(this.DefaultCodeScintilla);
             this.CodeInsertionPage.Controls.Add(this.DefaultCodeCheckBox);
             this.CodeInsertionPage.Location = new System.Drawing.Point(4, 22);
@@ -704,24 +722,161 @@
             this.CodeInsertionPage.Text = "Code";
             this.CodeInsertionPage.UseVisualStyleBackColor = true;
             // 
+            // tabControl1
+            // 
+            this.tabControl1.Controls.Add(this.SnippetsPage);
+            this.tabControl1.Controls.Add(this.DefaultCodePage);
+            this.tabControl1.Location = new System.Drawing.Point(7, 7);
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.Size = new System.Drawing.Size(416, 416);
+            this.tabControl1.TabIndex = 3;
+            // 
+            // SnippetsPage
+            // 
+            this.SnippetsPage.Controls.Add(this.label19);
+            this.SnippetsPage.Controls.Add(this.label11);
+            this.SnippetsPage.Controls.Add(this.CodeSnippetScintilla);
+            this.SnippetsPage.Controls.Add(this.SnippetsListView);
+            this.SnippetsPage.Controls.Add(this.DeleteButton);
+            this.SnippetsPage.Controls.Add(this.EditButton);
+            this.SnippetsPage.Controls.Add(this.AddButton);
+            this.SnippetsPage.Location = new System.Drawing.Point(4, 22);
+            this.SnippetsPage.Name = "SnippetsPage";
+            this.SnippetsPage.Padding = new System.Windows.Forms.Padding(3);
+            this.SnippetsPage.Size = new System.Drawing.Size(408, 390);
+            this.SnippetsPage.TabIndex = 0;
+            this.SnippetsPage.Text = "Snippets";
+            this.SnippetsPage.UseVisualStyleBackColor = true;
+            // 
+            // label19
+            // 
+            this.label19.AutoSize = true;
+            this.label19.Location = new System.Drawing.Point(4, 172);
+            this.label19.Margin = new System.Windows.Forms.Padding(0, 0, 3, 0);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(37, 13);
+            this.label19.TabIndex = 6;
+            this.label19.Text = "Code:";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(4, 8);
+            this.label11.Margin = new System.Windows.Forms.Padding(0, 0, 3, 0);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(55, 13);
+            this.label11.TabIndex = 5;
+            this.label11.Text = "Snippets:";
+            // 
+            // CodeSnippetScintilla
+            // 
+            this.CodeSnippetScintilla.AutoCMaxHeight = 9;
+            this.CodeSnippetScintilla.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.CodeSnippetScintilla.Location = new System.Drawing.Point(7, 190);
+            this.CodeSnippetScintilla.Name = "CodeSnippetScintilla";
+            this.CodeSnippetScintilla.ScrollWidth = 1000;
+            this.CodeSnippetScintilla.Size = new System.Drawing.Size(395, 194);
+            this.CodeSnippetScintilla.TabIndex = 4;
+            // 
+            // SnippetsListView
+            // 
+            this.SnippetsListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3});
+            this.SnippetsListView.FullRowSelect = true;
+            this.SnippetsListView.GridLines = true;
+            this.SnippetsListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.SnippetsListView.HideSelection = false;
+            this.SnippetsListView.Location = new System.Drawing.Point(7, 29);
+            this.SnippetsListView.MultiSelect = false;
+            this.SnippetsListView.Name = "SnippetsListView";
+            this.SnippetsListView.OwnerDraw = true;
+            this.SnippetsListView.Size = new System.Drawing.Size(314, 130);
+            this.SnippetsListView.TabIndex = 3;
+            this.SnippetsListView.UseCompatibleStateImageBehavior = false;
+            this.SnippetsListView.View = System.Windows.Forms.View.Details;
+            this.SnippetsListView.SelectedIndexChanged += new System.EventHandler(this.SnippetsListViewSelectedIndexChangedEvent);
+            // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "Menu Text";
+            this.columnHeader1.Width = 80;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "Section";
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Description";
+            this.columnHeader3.Width = 170;
+            // 
+            // DeleteButton
+            // 
+            this.DeleteButton.Location = new System.Drawing.Point(327, 87);
+            this.DeleteButton.Name = "DeleteButton";
+            this.DeleteButton.Size = new System.Drawing.Size(75, 23);
+            this.DeleteButton.TabIndex = 2;
+            this.DeleteButton.Text = "Delete";
+            this.DeleteButton.UseVisualStyleBackColor = true;
+            this.DeleteButton.Click += new System.EventHandler(this.RemoveButtonClickEvent);
+            // 
+            // EditButton
+            // 
+            this.EditButton.Location = new System.Drawing.Point(327, 58);
+            this.EditButton.Name = "EditButton";
+            this.EditButton.Size = new System.Drawing.Size(75, 23);
+            this.EditButton.TabIndex = 1;
+            this.EditButton.Text = "Edit";
+            this.EditButton.UseVisualStyleBackColor = true;
+            this.EditButton.Click += new System.EventHandler(this.EditButtonClickEvent);
+            // 
+            // AddButton
+            // 
+            this.AddButton.Image = global::DevCpp.Properties.Resources.add;
+            this.AddButton.Location = new System.Drawing.Point(327, 29);
+            this.AddButton.Name = "AddButton";
+            this.AddButton.Size = new System.Drawing.Size(75, 23);
+            this.AddButton.TabIndex = 0;
+            this.AddButton.Text = "Add";
+            this.AddButton.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.AddButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.AddButton.UseVisualStyleBackColor = true;
+            this.AddButton.Click += new System.EventHandler(this.InsertButtonClickEvent);
+            // 
+            // DefaultCodePage
+            // 
+            this.DefaultCodePage.Controls.Add(this.DefaultCodeScintilla);
+            this.DefaultCodePage.Controls.Add(this.DefaultCodeCheckBox);
+            this.DefaultCodePage.Location = new System.Drawing.Point(4, 22);
+            this.DefaultCodePage.Name = "DefaultCodePage";
+            this.DefaultCodePage.Padding = new System.Windows.Forms.Padding(3);
+            this.DefaultCodePage.Size = new System.Drawing.Size(408, 390);
+            this.DefaultCodePage.TabIndex = 1;
+            this.DefaultCodePage.Text = "Default Code";
+            this.DefaultCodePage.UseVisualStyleBackColor = true;
+            // 
             // DefaultCodeScintilla
             // 
             this.DefaultCodeScintilla.AutoCMaxHeight = 9;
-            this.DefaultCodeScintilla.Location = new System.Drawing.Point(11, 35);
+            this.DefaultCodeScintilla.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.DefaultCodeScintilla.Location = new System.Drawing.Point(7, 29);
             this.DefaultCodeScintilla.Name = "DefaultCodeScintilla";
             this.DefaultCodeScintilla.ScrollWidth = 300;
-            this.DefaultCodeScintilla.Size = new System.Drawing.Size(406, 391);
-            this.DefaultCodeScintilla.TabIndex = 2;
+            this.DefaultCodeScintilla.Size = new System.Drawing.Size(395, 355);
+            this.DefaultCodeScintilla.TabIndex = 3;
             this.DefaultCodeScintilla.Text = "#include <stdio.h>\r\n#include <stdlib.h>\r\n#include <windows.h>\r\n\r\nint main(int arg" +
     "c, char *argv[])\r\n{\r\n    /* Put your C code here */\r\n    return 0;\r\n}\r\n";
             // 
             // DefaultCodeCheckBox
             // 
             this.DefaultCodeCheckBox.AutoSize = true;
-            this.DefaultCodeCheckBox.Location = new System.Drawing.Point(11, 12);
+            this.DefaultCodeCheckBox.Location = new System.Drawing.Point(7, 8);
             this.DefaultCodeCheckBox.Name = "DefaultCodeCheckBox";
             this.DefaultCodeCheckBox.Size = new System.Drawing.Size(255, 17);
-            this.DefaultCodeCheckBox.TabIndex = 1;
+            this.DefaultCodeCheckBox.TabIndex = 2;
             this.DefaultCodeCheckBox.Text = "Default code when creating new source files";
             this.DefaultCodeCheckBox.UseVisualStyleBackColor = true;
             this.DefaultCodeCheckBox.CheckedChanged += new System.EventHandler(this.DefaultCodeCheckedChangedEvent);
@@ -1305,6 +1460,11 @@
             this.groupBox6.ResumeLayout(false);
             this.groupBox6.PerformLayout();
             this.CodeInsertionPage.ResumeLayout(false);
+            this.tabControl1.ResumeLayout(false);
+            this.SnippetsPage.ResumeLayout(false);
+            this.SnippetsPage.PerformLayout();
+            this.DefaultCodePage.ResumeLayout(false);
+            this.DefaultCodePage.PerformLayout();
             this.CodeInsertionPage.PerformLayout();
             this.CodeCompletionPage.ResumeLayout(false);
             this.groupBox5.ResumeLayout(false);
@@ -1382,8 +1542,6 @@
         private System.Windows.Forms.TextBox CodeCompletionDefaultTextBox;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Label label21;
-        private ScintillaNET.Scintilla DefaultCodeScintilla;
-        private System.Windows.Forms.CheckBox DefaultCodeCheckBox;
         private System.Windows.Forms.CheckBox EnableCodeCompletionCheckBox;
         private System.Windows.Forms.TextBox CodeCompletionUserTextBox;
         private System.Windows.Forms.Label label7;
@@ -1414,6 +1572,21 @@
     private System.Windows.Forms.NumericUpDown IndentSizeUpDown;
     private System.Windows.Forms.Label label12;
 		private System.Windows.Forms.CheckBox MaxLineLengthCheckBox;
+        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabPage SnippetsPage;
+        private Controls.Generic.ListViewEx SnippetsListView;
+        private System.Windows.Forms.Button DeleteButton;
+        private System.Windows.Forms.Button EditButton;
+        private System.Windows.Forms.Button AddButton;
+        private System.Windows.Forms.TabPage DefaultCodePage;
+        private ScintillaNET.Scintilla DefaultCodeScintilla;
+        private System.Windows.Forms.CheckBox DefaultCodeCheckBox;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.Label label11;
+        private ScintillaNET.Scintilla CodeSnippetScintilla;
+        private System.Windows.Forms.ColumnHeader columnHeader1;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
         private System.Windows.Forms.TabPage AutoSavePage;
         private System.Windows.Forms.GroupBox AutoSaveOptionsGroupBox;
         private System.Windows.Forms.GroupBox groupBox13;

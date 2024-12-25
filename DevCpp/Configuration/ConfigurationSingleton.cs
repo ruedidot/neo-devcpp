@@ -1,4 +1,6 @@
-﻿using DevCpp.Registry;
+﻿using DevCpp.Models;
+using DevCpp.Models.Entities;
+using DevCpp.Registry;
 using DevCpp.Utils;
 using System;
 using System.Collections.ObjectModel;
@@ -54,10 +56,6 @@ namespace DevCpp.Configuration {
             XmlWriterSettings settings = new XmlWriterSettings();
             settings.Indent = true;
 
-            //string folder = System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData) +
-            //    @"\" + Constants.ApplicationName;
-            //string filename = folder + @"\" + Constants.ConfigurationFilename;
-
             XmlWriter writer = XmlWriter.Create(mFilename, settings);
             // TODO: add try catch to avoid saving problems...
             serializer.WriteObject(writer, mConfig);
@@ -80,7 +78,7 @@ namespace DevCpp.Configuration {
 
                 mConfig = (DevCpp)serializer.ReadObject(reader);
             }
-            catch (System.Xml.XmlException xmle) {
+            catch (System.Xml.XmlException) {
                 // TODO: display message dialog box to inform user about config file corruption
                 mConfig = new DevCpp();
                 mConfig.IsNew = true;
@@ -89,7 +87,9 @@ namespace DevCpp.Configuration {
                 mConfig = new DevCpp();
                 mConfig.IsNew = true;
             }
-            catch (InvalidOperationException ioe) {
+            catch (InvalidOperationException) {
+                mConfig = new DevCpp();
+                mConfig.IsNew = true;
             }
             finally {
                 stream.Close();
@@ -102,6 +102,11 @@ namespace DevCpp.Configuration {
                 file.IsRegistered = registered;
             }
             mConfig.Application.FileAssociationCollection = files;
+
+            // setup default code snippets if new config
+            if (mConfig.IsNew) {
+                mConfig.Editor.CodeSnippets = DefaultCodeSnippets.GetDefaultCodeSnippets();
+            }
         }
 
         public bool Exists() {

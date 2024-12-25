@@ -33,6 +33,7 @@ using Krypton.Navigator;
 using Krypton.Toolkit;
 using Krypton.Workspace;
 using Microsoft.WindowsAPICodePack.Taskbar;
+using NuGet.Packaging;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -447,36 +448,12 @@ namespace DevCpp {
             mMRUFiles.SetLimit(Constants.MaxReopenFiles);
             mMRUProjects.SetLimit(Constants.MaxReopenFiles);
 
-            // populate menus with default code snippets
-            IEnumerable<CodeSnippet> snippets = DefaultCodeSnippets.GetDefaultCodeSnippets().OrderBy(s => s.Section);
-
-            Func<ToolStripItem[]> GenerateCodeSnippetsMenu = () => {
-
-                List<ToolStripItem> entries = new List<ToolStripItem>();
-                int section = snippets.First().Section;
-
-                foreach (CodeSnippet snippet in snippets) {
-                    ToolStripMenuItem mi = new ToolStripMenuItem(snippet.MenuEntry);
-                    mi.Click += delegate (object sender2, EventArgs e2) {
-                        InsertCodeSnippet(snippet.Code);
-                    };
-                    if (section != snippet.Section) {
-                        entries.Add(new ToolStripSeparator());
-                        section = snippet.Section;
-                    }
-                    entries.Add(mi);
-                }
-                return entries.ToArray<ToolStripItem>();
-            };
-
             // Auto save setup
             mAutoSaveTimer = new System.Timers.Timer();
             mAutoSaveTimer.Interval = config.Editor.AutoSave.Interval * 1000 * 60;
             mAutoSaveTimer.AutoReset = true;
             mAutoSaveTimer.Enabled = true;
             mAutoSaveTimer.Elapsed += new System.Timers.ElapsedEventHandler(AutoSaveTimerEvent);
-
-            // But only starts the timer if a project is loaded
 
             KryptonDockingWorkspace w = KryptonDockingManager.ManageWorkspace(KryptonDockableWorkspace);
             KryptonDockingManager.ManageControl(KryptonPanel, w);
@@ -530,10 +507,6 @@ namespace DevCpp {
             mDevCppWorkspaceManager.Init(baseWorkspace);
 
             KryptonDockableWorkspace.WorkspaceCellAdding += DockableWorkspaceCellAddingEvent;
-
-            InsertCodeSnippetContextMenu.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
-            InsertCodeSnippetMenu.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
-            InsertCodeSnippetDropDownButton.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
 
             mMessageListView.ViewItemDoubleClick += MessageListViewItemDoubleClickedEvent;
             mFindResultsView.ViewItemDoubleClick += MessageListViewItemDoubleClickedEvent;
@@ -2448,7 +2421,15 @@ namespace DevCpp {
         private void InsertCodeSnippet(string snippet) {
             TextEditor editor = GetActiveEditor();
             if (editor != null) {
-                editor.InsertText(snippet);
+                // do we have a placeholder for position? "*|*"
+                int index = snippet.IndexOf("*|*");
+                if (index != -1) {
+                    snippet = snippet.Replace("*|*", "");
+                    editor.InsertText(snippet, index);
+                }
+                else {
+                    editor.InsertText(snippet);
+                }
             }
         }
 
@@ -4755,6 +4736,53 @@ namespace DevCpp {
             };
             EncodingToolStripStatusLabel.DropDownItems.Insert(0, selectedItem);
             EncodingToolStripStatusLabel.DropDownItems.Insert(1, new ToolStripSeparator());
+        }
+
+        private void InsertCodeSnippetMenuDropDownOpeningEvent(object sender, EventArgs e) {
+
+            ToolStripDropDownItem m = (ToolStripDropDownItem)sender;
+
+            // Rebuild menu entries
+            m.DropDownItems.Clear();
+
+            // populate menus with default code snippets
+            Collection<CodeSnippet> snippets = DefaultCodeSnippets.GetReadOnlyCodeSnippets();
+            snippets.AddRange<CodeSnippet>(ConfigurationSingleton.Instance.DevCpp.Editor.CodeSnippets?.OrderBy(s => s.Section));
+
+            if (snippets == null || snippets.Count() == 0) {
+                ToolStripItem noSnippets = new ToolStripMenuItem("No code snippets defined");
+                noSnippets.Enabled = false;
+                m.DropDownItems.Add(noSnippets);
+
+                // We need to resubscribe the event handler
+                m.DropDownOpening += InsertCodeSnippetMenuDropDownOpeningEvent;
+
+                return;
+            }
+
+            Func<ToolStripItem[]> GenerateCodeSnippetsMenu = () => {
+
+                List<ToolStripItem> entries = new List<ToolStripItem>();
+                int section = snippets.First().Section;
+
+                foreach (CodeSnippet snippet in snippets) {
+                    ToolStripMenuItem mi = new ToolStripMenuItem(snippet.MenuEntry);
+                    mi.Click += delegate (object sender2, EventArgs e2) {
+                        InsertCodeSnippet(snippet.Code);
+                    };
+                    if (section != snippet.Section) {
+                        entries.Add(new ToolStripSeparator());
+                        section = snippet.Section;
+                    }
+                    entries.Add(mi);
+                }
+                return entries.ToArray<ToolStripItem>();
+            };
+
+            m.DropDownItems.AddRange(GenerateCodeSnippetsMenu());
+
+            // We need to resubscribe the event handler
+            m.DropDownOpening += InsertCodeSnippetMenuDropDownOpeningEvent;
         }
     }
 }
