@@ -8,7 +8,10 @@ namespace DevCpp.Tools.Macros {
         }
 
         public override string Evaluate(DevProject project, TextEditor editor = null) {
-            return (project == null ? null : project.Output);
+            return (project == null ?
+                null : project.OverwriteOutput.Overwrite ?
+                    project.OverwriteOutput.Output :
+                    project.Output);
         }
     }
 }

@@ -2860,6 +2860,7 @@ namespace DevCpp {
 
         private Compiler CheckForValidCompiler() {
             Compiler compiler = new Compiler();
+            compiler.CompilerSet = ConfigurationSingleton.Instance.DevCpp.Environment.GetDefaultCompilerSet();
             if (!compiler.Validate()) {
                 MessageBox.Show("There is no valid compiler set defined. " +
                     "Please, go to Options | Compiler Options menu and verify all compiler paths and parameters.",
@@ -2889,11 +2890,12 @@ namespace DevCpp {
                 return;
             }
 
+            mCompiler.LogOutput = mProject.LogOutput.Enabled;
+            mCompiler.LogOuputFolder = mProject.LogOutput.LogDirectory;
             mCompiler.CompilerOutputHandler += CompilerLogOutputHandler;
             mCompiler.BuildProgressHandler += BuildProgressHandler;
 
             mDevCppWorkspaceManager.SelectView("Build Output");
-            //BringConsoleOutput();
 
             // we don't support standalone file compilation
             if (mProject != null) {
@@ -2932,6 +2934,8 @@ namespace DevCpp {
                 return;
             }
 
+            mCompiler.LogOutput = mProject.LogOutput.Enabled;
+            mCompiler.LogOuputFolder = mProject.LogOutput.LogDirectory;
             mCompiler.CompilerOutputHandler += CompilerLogOutputHandler;
             mCompiler.BuildProgressHandler += BuildProgressHandler;
 
@@ -2979,6 +2983,8 @@ namespace DevCpp {
                 return;
             }
 
+            mCompiler.LogOutput = mProject.LogOutput.Enabled;
+            mCompiler.LogOuputFolder = mProject.LogOutput.LogDirectory;
             mCompiler.CompilerOutputHandler += CompilerLogOutputHandler;
             mCompiler.BuildProgressHandler += BuildProgressHandler;
 
@@ -3012,6 +3018,8 @@ namespace DevCpp {
                 return;
             }
 
+            mCompiler.LogOutput = mProject.LogOutput.Enabled;
+            mCompiler.LogOuputFolder = mProject.LogOutput.LogDirectory;
             mCompiler.CompilerOutputHandler += CompilerLogOutputHandler;
             mCompiler.BuildProgressHandler += BuildProgressHandler;
 
@@ -3156,8 +3164,7 @@ namespace DevCpp {
                     DevCpp.Utils.Constants.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            string executable = mProject.BaseDir;
-            executable += @"\" + mProject.Output;
+            string executable = mProject.GetOutputFilename();
 
             if (!System.IO.File.Exists(executable)) {
                 MessageBox.Show("The project is not compiled.", DevCpp.Utils.Constants.ApplicationName,
@@ -3980,8 +3987,7 @@ namespace DevCpp {
 
             bool dontShowMeAgain = false;
 
-            string executable = mProject.BaseDir;
-            executable += @"\" + mProject.Output;
+            string executable = mProject.GetOutputFilename(); // mProject.BaseDir;
 
             // check if .exe exists
             if (!System.IO.File.Exists(executable)) {

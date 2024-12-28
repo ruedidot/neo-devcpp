@@ -358,6 +358,8 @@
     <Compile Include="Project\Entities\ExtendedNotifyCollectionChangedActionEnum.cs" />
     <Compile Include="Project\Entities\ExtendedNotifyCollectionChangedEventArgs.cs" />
     <Compile Include="Project\Entities\ExtendedPropertyChangedEventArgs.cs" />
+    <Compile Include="Project\Entities\OverwriteOutput.cs" />
+    <Compile Include="Project\LogOutput.cs" />
     <Compile Include="Release\BuildConfig.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

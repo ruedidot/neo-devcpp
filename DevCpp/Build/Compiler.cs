@@ -15,6 +15,11 @@ namespace DevCpp.Build {
     public class Compiler {
         private DevProject mProject = null;
         private CompilerSet mCompilerSet = null;
+        private bool mLogOutput = false;
+        private string mLogOutputFolder = string.Empty;
+
+        // Let's store the log output here before we dump to a file
+        private StringBuilder mLogOutputBuilder = new StringBuilder();
 
         private BuildProgressEventArgs.BuildStageEnum mBuildStage = BuildProgressEventArgs.BuildStageEnum.Undefined;
 
@@ -34,7 +39,6 @@ namespace DevCpp.Build {
         private CancellationToken mCancellationToken; 
 
         public Compiler() {
-            mCompilerSet = ConfigurationSingleton.Instance.DevCpp.Environment.GetDefaultCompilerSet();
             mCancellationTokenSource = new CancellationTokenSource();
             mCancellationToken = mCancellationTokenSource.Token;
         }
@@ -44,9 +48,27 @@ namespace DevCpp.Build {
             mTotalSourceFiles += mProject.UnitCollection.CountByAction(UnitActionEnum.Compile);
         }
 
-        public CompilerSet CompilerSet {
+        public bool LogOutput {
             get {
-                return mCompilerSet;
+                return mLogOutput;
+            }
+            set {
+                mLogOutput = value;
+            }
+        }
+
+        public string LogOuputFolder {
+            get {
+                return mLogOutputFolder;
+            }
+            set {
+                mLogOutputFolder = value;
+            }
+        }
+
+        public CompilerSet CompilerSet {
+            set {
+                mCompilerSet = value;
             }
         }
 
@@ -78,11 +100,45 @@ namespace DevCpp.Build {
         }
 
         public void Compile() {
+            // Check directories and create them if needed (executable and object files)
+            ValidateOutputDirectories();
             DoCompile(false);
         }
 
         public void Rebuild() {
+            // Check directories and create them if needed (executable and object files)
+            ValidateOutputDirectories();
             DoCompile(true);
+        }
+
+        private void ValidateOutputDirectories() {
+
+            // TODO: We are ignoring errors for now
+            if (!string.IsNullOrWhiteSpace(mProject.OutputDirectory)) {
+                string outputDirectory = "";
+                if (Util.IsPathFullyQualified(mProject.OutputDirectory)) {
+                    outputDirectory = mProject.OutputDirectory;
+                }
+                else {
+                    outputDirectory = Path.Combine(mProject.BaseDir, mProject.OutputDirectory);
+                }
+                if (!System.IO.Directory.Exists(outputDirectory)) {
+                    System.IO.Directory.CreateDirectory(outputDirectory);
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(mProject.ObjectFilesOutputDirectory)) {
+                string objectFilesOutputDirectory = "";
+                if (Util.IsPathFullyQualified(mProject.ObjectFilesOutputDirectory)) {
+                    objectFilesOutputDirectory = mProject.ObjectFilesOutputDirectory;
+                }
+                else {
+                    objectFilesOutputDirectory = Path.Combine(mProject.BaseDir, mProject.ObjectFilesOutputDirectory);
+                }
+                if (!System.IO.Directory.Exists(objectFilesOutputDirectory)) {
+                    System.IO.Directory.CreateDirectory(objectFilesOutputDirectory);
+                }
+            }
         }
 
         public async void Clean() {
@@ -110,8 +166,10 @@ namespace DevCpp.Build {
 
         private int DoClean() {
             LogBuildOutput("Cleaning up files...");
-            // clean up all object files
-            DirectoryInfo di = new DirectoryInfo(mProject.BaseDir);
+
+            // Clean up all object files
+            string objectFilesDirectory = mProject.GetObjectFilesOutputDirectory();
+            DirectoryInfo di = new DirectoryInfo(objectFilesDirectory);
             foreach (FileInfo fiObject in di.EnumerateFiles("*.o", SearchOption.AllDirectories)) {
                 try {
                     LogBuildOutput(fiObject.Name);
@@ -122,7 +180,7 @@ namespace DevCpp.Build {
                 }
             }
 
-            // clean up res (binary rc) files
+            // Clean up res (binary rc) files
             foreach (FileInfo fiResourceObject in di.EnumerateFiles("*.res", SearchOption.AllDirectories)) {
                 try {
                     LogBuildOutput(fiResourceObject.Name);
@@ -133,8 +191,8 @@ namespace DevCpp.Build {
                 }
             }
 
-            // clean up output (.exe, .dll, .a/lib) files
-            string output = Path.Combine(mProject.BaseDir, mProject.Output);
+            // Clean up output (.exe, .dll, .a/lib) files
+            string output = mProject.GetOutputFilename();
             FileInfo fiOutput = new FileInfo(output);
             if (fiOutput.Exists) {
                 try {
@@ -220,7 +278,7 @@ namespace DevCpp.Build {
 
         private string PrepareObjectFile(string source, bool resource) {
             string obj = resource == false ? Path.ChangeExtension(source, ".o") : Path.ChangeExtension(source, ".res");
-            obj = DevCpp.Utils.Util.ToPosix(obj).Quote();
+            obj = Util.ToPosix(obj).Quote();
             return obj;
         }
 
@@ -246,7 +304,7 @@ namespace DevCpp.Build {
             return true;
         }
 
-        private int DoCompileFile(Unit unit) {
+        private int DoCompileFile(Unit unit, bool rebuild = false) {
             string parameters = "";
             bool isCpp = mProject.IsCpp;
             string executable = "";
@@ -257,7 +315,7 @@ namespace DevCpp.Build {
             // check if file object has been created
             string objectFilename = Path.ChangeExtension(unit.FullPath, ".o");
             FileInfo objectFile = new FileInfo(objectFilename);
-            if (objectFile.Exists) {
+            if (objectFile.Exists && !rebuild) {
                 // object file exists, so check timestamp
                 DateTime sourceDateTime = sourceFile.LastWriteTimeUtc;
                 DateTime objectDateTime = objectFile.LastWriteTimeUtc;
@@ -270,15 +328,21 @@ namespace DevCpp.Build {
             if (unit.IsResource) {
                 executable = mCompilerSet.CompilerSetPrograms.Windres;
 
-                string res = PrepareObjectFile(unit.Filename, true);
+                string res;
+                if (string.IsNullOrWhiteSpace(mProject.ObjectFilesOutputDirectory)) {
+                    res = PrepareObjectFile(Path.Combine(unit.RelativePath, unit.Filename), true);
+                }
+                else {
+                    res = PrepareObjectFile(Path.Combine(mProject.ObjectFilesOutputDirectory, unit.Filename), true);
+                }
                 string source = Path.Combine(unit.RelativePath, unit.Filename);
-                source = DevCpp.Utils.Util.ToPosix(source);
+                source = Util.ToPosix(source);
 
                 parameters = string.Format("-i {0} --input-format=rc -o {1} -O coff --target=pe-i386", source, res); // here, we are forcing 32bit compilation
                 string includes = "";
                 foreach (DevCpp.Build.Entities.Directory di in mProject.ProjectDirectories.ResourcesCollection) {
                     // check if include path has spaces within it (windres bug)
-                    string path = DevCpp.Utils.Util.ToPosix(di.Name);
+                    string path = Util.ToPosix(di.Name);
                     if (path.Contains(' ')) {
                         StringBuilder sb = new StringBuilder(256); // buffer size 256
                         Win32.NativeWin32.GetShortPathName(path, sb, sb.Capacity);
@@ -291,9 +355,16 @@ namespace DevCpp.Build {
             else if (unit.DoCompile && (unit.Type == UnitTypeEnum.CSource || unit.Type == UnitTypeEnum.CppSource)) {
                 executable = isCpp ? mCompilerSet.CompilerSetPrograms.Gpp : mCompilerSet.CompilerSetPrograms.Gcc;
 
-                string obj = PrepareObjectFile(Path.Combine(unit.RelativePath, unit.Filename), false);
+                string obj;
+                if (string.IsNullOrWhiteSpace(mProject.ObjectFilesOutputDirectory)) {
+                    obj = PrepareObjectFile(Path.Combine(unit.RelativePath, unit.Filename), false);
+                }
+                else {
+                    obj = PrepareObjectFile(Path.Combine(mProject.ObjectFilesOutputDirectory, unit.Filename), false);
+                }
+
                 string source = Path.Combine(unit.RelativePath, unit.Filename);
-                source = DevCpp.Utils.Util.ToPosix(source).Quote();
+                source = Util.ToPosix(source).Quote();
 
                 parameters = StringExtensions.JoinNoEmpty(" ", new string[] {
                     string.Format("-c {0}", source),
@@ -377,8 +448,14 @@ namespace DevCpp.Build {
 
             // get .o object files
             foreach (Unit unit in sorted) {
+                string o;
                 if (unit.DoCompile && (unit.Type == UnitTypeEnum.CSource || unit.Type == UnitTypeEnum.CppSource)) {
-                    string o = PrepareObjectFile(Path.Combine(unit.RelativePath, unit.Filename), false);
+                    if (string.IsNullOrWhiteSpace(mProject.ObjectFilesOutputDirectory)) {
+                        o = PrepareObjectFile(Path.Combine(unit.RelativePath, unit.Filename), false);
+                    }
+                    else {
+                        o = PrepareObjectFile(Path.Combine(mProject.ObjectFilesOutputDirectory, unit.Filename), false);
+                    }
                     toLink.Add(o);
                 }
             }
@@ -387,7 +464,8 @@ namespace DevCpp.Build {
             if (!hasPrivateResource) {
                 foreach (Unit unit in mProject.UnitCollection) {
                     if (unit.IsResource) {
-                        string res = Path.ChangeExtension(unit.Filename, ".res").Quote();
+                        string res = PrepareObjectFile(Path.Combine(unit.RelativePath, unit.Filename), true);
+                        //Path.ChangeExtension(unit.Filename, ".res").Quote();
                         toLink.Add(res);
                     }
                 }
@@ -415,7 +493,10 @@ namespace DevCpp.Build {
         }
 
         private string GetBinary() {
-            return DevCpp.Utils.Util.ToPosix(mProject.Output);
+            if (Util.IsPathFullyQualified(mProject.GetOutputFilename())) {
+                return Util.ToPosix(Util.GetRelativePath(mProject.BaseDir, mProject.GetOutputFilename()));
+            }
+            return Util.ToPosix(mProject.GetOutputFilename());
         }
 
         private async void DoCompile(bool rebuild) {
@@ -477,7 +558,7 @@ namespace DevCpp.Build {
                             if (!unit.IsResource && unit.DoCompile) {
                                 mCompiledUnits++;
                                 DoBuildProgressEvent(unit.Filename, BuildProgressEventArgs.BuildStageEnum.Compiling);
-                                build = DoCompileFile(unit);
+                                build = DoCompileFile(unit, rebuild);
                                 if (build != 0) {
                                     break;
                                 }
@@ -555,6 +636,11 @@ namespace DevCpp.Build {
             // encapsulate message into a BuildMessage object and dispatch as raw
             BuildMessage buildMessage = BuildMessage.ParseRaw(message);
             CompilerOutputHandler?.Invoke(buildMessage);
+
+            // Then, log the output to the specified filename, if enabled
+            if (mLogOutput == true) {
+                mLogOutputBuilder.AppendLine(message);
+            }
         }
 
         private void DoBuildOutputEvent(string message) {
@@ -575,7 +661,34 @@ namespace DevCpp.Build {
         }
 
         private void DoBuildFinishedEvent(int result) {
+            
+            // Dispatch event and...
             BuildTerminatedHandler?.Invoke(result);
+
+            // Dump to log file if enabled
+            if (mLogOutput == true) {
+                string logOutputFilename = "";
+                if (string.IsNullOrWhiteSpace(mLogOutputFolder)) {
+                    logOutputFilename = Path.Combine(mProject.BaseDir, Constants.LogOutputFilename);
+                }
+                else {
+                    if (Util.IsPathFullyQualified(mLogOutputFolder)) {
+                        logOutputFilename = Path.Combine(mLogOutputFolder, Constants.LogOutputFilename);
+                    }
+                    else {
+                        logOutputFilename = Path.Combine(mProject.BaseDir, mLogOutputFolder, Constants.LogOutputFilename);
+                    }
+                }
+                try {
+                    if (!System.IO.File.Exists(Path.GetDirectoryName(logOutputFilename))) {
+                        System.IO.Directory.CreateDirectory(Path.GetDirectoryName(logOutputFilename));
+                    }
+                    System.IO.File.WriteAllText(logOutputFilename, mLogOutputBuilder.ToString());
+                }
+                catch (Exception) {
+                    // We just ignore the exception (and no log file will be created)
+                }
+            }
         }
     }
 }
