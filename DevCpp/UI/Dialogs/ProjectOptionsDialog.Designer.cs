@@ -85,6 +85,22 @@
             this.ExecutableOutputDirectoryButton = new System.Windows.Forms.Button();
             this.ExecutableOutputDirectoryTextBox = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
+            this.MakefilePage = new System.Windows.Forms.TabPage();
+            this.AboutCustomTargetsButton = new System.Windows.Forms.Button();
+            this.TargetMappingGroupBox = new System.Windows.Forms.GroupBox();
+            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.DefaultPage = new System.Windows.Forms.TabPage();
+            this.listViewEx1 = new DevCpp.UI.Controls.Generic.ListViewEx();
+            this.DefaultTargetNameHeader = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.DefaultMapToHeader = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.CustomPage = new System.Windows.Forms.TabPage();
+            this.listViewEx2 = new DevCpp.UI.Controls.Generic.ListViewEx();
+            this.button2 = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.CustomMakefileTextBox = new System.Windows.Forms.TextBox();
+            this.BrowseCustomMakefileButton = new System.Windows.Forms.Button();
+            this.CustomMakefileCheckBox = new System.Windows.Forms.CheckBox();
             this.VersionInfoPage = new System.Windows.Forms.TabPage();
             this.VersionInfoGroupBox = new System.Windows.Forms.GroupBox();
             this.AutoIncrementCheckBox = new System.Windows.Forms.CheckBox();
@@ -122,6 +138,11 @@
             this.OutputPage.SuspendLayout();
             this.groupBox5.SuspendLayout();
             this.groupBox4.SuspendLayout();
+            this.MakefilePage.SuspendLayout();
+            this.TargetMappingGroupBox.SuspendLayout();
+            this.tabControl1.SuspendLayout();
+            this.DefaultPage.SuspendLayout();
+            this.CustomPage.SuspendLayout();
             this.VersionInfoPage.SuspendLayout();
             this.VersionInfoGroupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.BuildUpDown)).BeginInit();
@@ -139,6 +160,7 @@
             this.OptionsTab.Controls.Add(this.DirectoriesPage);
             this.OptionsTab.Controls.Add(this.ParametersPage);
             this.OptionsTab.Controls.Add(this.OutputPage);
+            this.OptionsTab.Controls.Add(this.MakefilePage);
             this.OptionsTab.Controls.Add(this.VersionInfoPage);
             this.OptionsTab.HotTrack = true;
             this.OptionsTab.Location = new System.Drawing.Point(12, 12);
@@ -710,6 +732,168 @@
             this.label4.TabIndex = 0;
             this.label4.Text = "Executable output directory:";
             // 
+            // MakefilePage
+            // 
+            this.MakefilePage.Controls.Add(this.AboutCustomTargetsButton);
+            this.MakefilePage.Controls.Add(this.TargetMappingGroupBox);
+            this.MakefilePage.Controls.Add(this.CustomMakefileTextBox);
+            this.MakefilePage.Controls.Add(this.BrowseCustomMakefileButton);
+            this.MakefilePage.Controls.Add(this.CustomMakefileCheckBox);
+            this.MakefilePage.Location = new System.Drawing.Point(4, 22);
+            this.MakefilePage.Name = "MakefilePage";
+            this.MakefilePage.Size = new System.Drawing.Size(478, 317);
+            this.MakefilePage.TabIndex = 9;
+            this.MakefilePage.Text = "Makefile";
+            this.MakefilePage.UseVisualStyleBackColor = true;
+            // 
+            // AboutCustomTargetsButton
+            // 
+            this.AboutCustomTargetsButton.Image = global::DevCpp.Properties.Resources.contexthelp;
+            this.AboutCustomTargetsButton.Location = new System.Drawing.Point(6, 71);
+            this.AboutCustomTargetsButton.Name = "AboutCustomTargetsButton";
+            this.AboutCustomTargetsButton.Size = new System.Drawing.Size(460, 23);
+            this.AboutCustomTargetsButton.TabIndex = 4;
+            this.AboutCustomTargetsButton.Text = "Information about custom targets";
+            this.AboutCustomTargetsButton.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.AboutCustomTargetsButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.AboutCustomTargetsButton.UseVisualStyleBackColor = true;
+            this.AboutCustomTargetsButton.Click += new System.EventHandler(this.AboutCustomTargetsButtonClickEvent);
+            // 
+            // TargetMappingGroupBox
+            // 
+            this.TargetMappingGroupBox.Controls.Add(this.textBox2);
+            this.TargetMappingGroupBox.Controls.Add(this.tabControl1);
+            this.TargetMappingGroupBox.Controls.Add(this.button2);
+            this.TargetMappingGroupBox.Controls.Add(this.button1);
+            this.TargetMappingGroupBox.Location = new System.Drawing.Point(6, 100);
+            this.TargetMappingGroupBox.Name = "TargetMappingGroupBox";
+            this.TargetMappingGroupBox.Size = new System.Drawing.Size(460, 214);
+            this.TargetMappingGroupBox.TabIndex = 3;
+            this.TargetMappingGroupBox.TabStop = false;
+            this.TargetMappingGroupBox.Text = "Target Mapping";
+            // 
+            // textBox2
+            // 
+            this.textBox2.Location = new System.Drawing.Point(10, 179);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(359, 22);
+            this.textBox2.TabIndex = 4;
+            // 
+            // tabControl1
+            // 
+            this.tabControl1.Controls.Add(this.DefaultPage);
+            this.tabControl1.Controls.Add(this.CustomPage);
+            this.tabControl1.Location = new System.Drawing.Point(6, 21);
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.Size = new System.Drawing.Size(367, 152);
+            this.tabControl1.TabIndex = 3;
+            // 
+            // DefaultPage
+            // 
+            this.DefaultPage.Controls.Add(this.listViewEx1);
+            this.DefaultPage.Location = new System.Drawing.Point(4, 22);
+            this.DefaultPage.Name = "DefaultPage";
+            this.DefaultPage.Padding = new System.Windows.Forms.Padding(3);
+            this.DefaultPage.Size = new System.Drawing.Size(359, 126);
+            this.DefaultPage.TabIndex = 0;
+            this.DefaultPage.Text = "Default";
+            this.DefaultPage.UseVisualStyleBackColor = true;
+            // 
+            // listViewEx1
+            // 
+            this.listViewEx1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.DefaultTargetNameHeader,
+            this.DefaultMapToHeader});
+            this.listViewEx1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listViewEx1.HideSelection = false;
+            this.listViewEx1.Location = new System.Drawing.Point(3, 3);
+            this.listViewEx1.Name = "listViewEx1";
+            this.listViewEx1.OwnerDraw = true;
+            this.listViewEx1.Size = new System.Drawing.Size(353, 120);
+            this.listViewEx1.TabIndex = 0;
+            this.listViewEx1.UseCompatibleStateImageBehavior = false;
+            this.listViewEx1.View = System.Windows.Forms.View.Details;
+            // 
+            // DefaultTargetNameHeader
+            // 
+            this.DefaultTargetNameHeader.Text = "Name";
+            // 
+            // DefaultMapToHeader
+            // 
+            this.DefaultMapToHeader.Text = "Map To";
+            // 
+            // CustomPage
+            // 
+            this.CustomPage.Controls.Add(this.listViewEx2);
+            this.CustomPage.Location = new System.Drawing.Point(4, 22);
+            this.CustomPage.Name = "CustomPage";
+            this.CustomPage.Padding = new System.Windows.Forms.Padding(3);
+            this.CustomPage.Size = new System.Drawing.Size(359, 126);
+            this.CustomPage.TabIndex = 1;
+            this.CustomPage.Text = "Custom";
+            this.CustomPage.UseVisualStyleBackColor = true;
+            // 
+            // listViewEx2
+            // 
+            this.listViewEx2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listViewEx2.HideSelection = false;
+            this.listViewEx2.Location = new System.Drawing.Point(3, 3);
+            this.listViewEx2.Name = "listViewEx2";
+            this.listViewEx2.OwnerDraw = true;
+            this.listViewEx2.Size = new System.Drawing.Size(353, 120);
+            this.listViewEx2.TabIndex = 0;
+            this.listViewEx2.UseCompatibleStateImageBehavior = false;
+            // 
+            // button2
+            // 
+            this.button2.Location = new System.Drawing.Point(379, 72);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(75, 23);
+            this.button2.TabIndex = 2;
+            this.button2.Text = "Delete";
+            this.button2.UseVisualStyleBackColor = true;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(379, 43);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 1;
+            this.button1.Text = "Add";
+            this.button1.UseVisualStyleBackColor = true;
+            // 
+            // CustomMakefileTextBox
+            // 
+            this.CustomMakefileTextBox.Location = new System.Drawing.Point(6, 33);
+            this.CustomMakefileTextBox.Name = "CustomMakefileTextBox";
+            this.CustomMakefileTextBox.Size = new System.Drawing.Size(379, 22);
+            this.CustomMakefileTextBox.TabIndex = 2;
+            // 
+            // BrowseCustomMakefileButton
+            // 
+            this.BrowseCustomMakefileButton.Image = global::DevCpp.Properties.Resources.explorer;
+            this.BrowseCustomMakefileButton.Location = new System.Drawing.Point(391, 33);
+            this.BrowseCustomMakefileButton.Name = "BrowseCustomMakefileButton";
+            this.BrowseCustomMakefileButton.Size = new System.Drawing.Size(75, 23);
+            this.BrowseCustomMakefileButton.TabIndex = 1;
+            this.BrowseCustomMakefileButton.Text = "Browse";
+            this.BrowseCustomMakefileButton.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.BrowseCustomMakefileButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.BrowseCustomMakefileButton.UseVisualStyleBackColor = true;
+            this.BrowseCustomMakefileButton.Click += new System.EventHandler(this.BrowseCustomMakefileButtonClickEvent);
+            // 
+            // CustomMakefileCheckBox
+            // 
+            this.CustomMakefileCheckBox.AutoSize = true;
+            this.CustomMakefileCheckBox.Location = new System.Drawing.Point(6, 10);
+            this.CustomMakefileCheckBox.Name = "CustomMakefileCheckBox";
+            this.CustomMakefileCheckBox.Size = new System.Drawing.Size(131, 17);
+            this.CustomMakefileCheckBox.TabIndex = 0;
+            this.CustomMakefileCheckBox.Text = "Use custom makefile";
+            this.CustomMakefileCheckBox.UseVisualStyleBackColor = true;
+            this.CustomMakefileCheckBox.CheckedChanged += new System.EventHandler(this.CustomMakefileCheckBoxCheckedChangedEvent);
+            // 
             // VersionInfoPage
             // 
             this.VersionInfoPage.Controls.Add(this.VersionInfoGroupBox);
@@ -986,6 +1170,13 @@
             this.groupBox5.PerformLayout();
             this.groupBox4.ResumeLayout(false);
             this.groupBox4.PerformLayout();
+            this.MakefilePage.ResumeLayout(false);
+            this.MakefilePage.PerformLayout();
+            this.TargetMappingGroupBox.ResumeLayout(false);
+            this.TargetMappingGroupBox.PerformLayout();
+            this.tabControl1.ResumeLayout(false);
+            this.DefaultPage.ResumeLayout(false);
+            this.CustomPage.ResumeLayout(false);
             this.VersionInfoPage.ResumeLayout(false);
             this.VersionInfoPage.PerformLayout();
             this.VersionInfoGroupBox.ResumeLayout(false);
@@ -1076,5 +1267,21 @@
         private System.Windows.Forms.Button CompilerLogDirectoryButton;
         private System.Windows.Forms.TextBox CompilerLogDirectoryTextBox;
         private System.Windows.Forms.CheckBox CompilerLogOutputCheckBox;
+        private System.Windows.Forms.TabPage MakefilePage;
+        private System.Windows.Forms.TextBox CustomMakefileTextBox;
+        private System.Windows.Forms.Button BrowseCustomMakefileButton;
+        private System.Windows.Forms.CheckBox CustomMakefileCheckBox;
+        private System.Windows.Forms.GroupBox TargetMappingGroupBox;
+        private System.Windows.Forms.Button AboutCustomTargetsButton;
+        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabPage DefaultPage;
+        private System.Windows.Forms.TabPage CustomPage;
+        private System.Windows.Forms.TextBox textBox2;
+        private Controls.Generic.ListViewEx listViewEx1;
+        private System.Windows.Forms.ColumnHeader DefaultTargetNameHeader;
+        private System.Windows.Forms.ColumnHeader DefaultMapToHeader;
+        private Controls.Generic.ListViewEx listViewEx2;
     }
 }

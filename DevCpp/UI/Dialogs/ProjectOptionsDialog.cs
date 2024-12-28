@@ -85,6 +85,10 @@ namespace DevCpp.UI.Dialogs {
                 CompilerLogOutputCheckBox.DataBindings.Add("Checked", mProject, "LogOutput.Enabled");
                 CompilerLogDirectoryTextBox.DataBindings.Add("Text", mProject, "LogOutput.LogDirectory");
 
+                // Makefile section
+                CustomMakefileCheckBox.DataBindings.Add("Checked", mProject, "CustomMakefile.Enabled");
+                CustomMakefileTextBox.DataBindings.Add("Text", mProject, "CustomMakefile.Filename");
+
                 mLanguages = new Collection<CultureInfo>();
                 foreach (CultureInfo ci in CultureInfo.GetCultures(CultureTypes.SpecificCultures)) {
                     if (string.IsNullOrWhiteSpace(ci.Name)) {
@@ -131,6 +135,7 @@ namespace DevCpp.UI.Dialogs {
 
                 CompilerLogOutputCheckedChangedEvent(this, EventArgs.Empty);
                 OverwriteOutputFilenameCheckBoxCheckedChangedEvent(this, EventArgs.Empty);
+                CustomMakefileCheckBoxCheckedChangedEvent(this, EventArgs.Empty);
             }
         }
 
@@ -365,6 +370,29 @@ namespace DevCpp.UI.Dialogs {
                 string selectedFolder = browserDialogEx.FileName;
                 mProject.LogOutput.LogDirectory = selectedFolder;
             }
+        }
+
+        private void CustomMakefileCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
+            CustomMakefileTextBox.Enabled = BrowseCustomMakefileButton.Enabled = TargetMappingGroupBox.Enabled =
+                AboutCustomTargetsButton.Enabled = CustomMakefileCheckBox.Checked;
+        }
+
+        private void BrowseCustomMakefileButtonClickEvent(object sender, EventArgs e) {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.CheckFileExists = true;
+            openFileDialog.Multiselect = false;
+            openFileDialog.InitialDirectory = mProject.BaseDir;
+            openFileDialog.Title = "Select Custom Makefile";
+            //openFileDialog.Filter = "Library (*.a;*.lib)|*.a;*.lib|Object (*.o;*.obj)|*.o;*.obj|All files (*.*)|*.*";
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK) {
+                CustomMakefileTextBox.Text = openFileDialog.FileName;
+                mProject.CustomMakefile.Filename = CustomMakefileTextBox.Text;
+            };
+        }
+
+        private void AboutCustomTargetsButtonClickEvent(object sender, EventArgs e) {
+            MessageBox.Show("Custom targets are not supported in this version of DevCpp", BuildConfig.ApplicationName, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

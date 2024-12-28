@@ -12,7 +12,7 @@ using System.Threading;
 using System.Threading.Tasks;
 
 namespace DevCpp.Build {
-    public class Compiler {
+    public class Compiler : IBuilder {
         private DevProject mProject = null;
         private CompilerSet mCompilerSet = null;
         private bool mLogOutput = false;
@@ -689,6 +689,14 @@ namespace DevCpp.Build {
                     // We just ignore the exception (and no log file will be created)
                 }
             }
+        }
+
+        public void Compile(string filename) {
+            throw new NotImplementedException();
+        }
+
+        public void SyntaxOnly() {
+            throw new NotImplementedException();
         }
     }
 }

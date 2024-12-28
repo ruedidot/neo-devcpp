@@ -33,6 +33,8 @@ namespace DevCpp.Project.Entities {
         private CompilerSetEnum mCompilerSet;
         private ProjectDirectories mProjectDirectories;
 
+        private CustomMakefile mCustomMakefile;
+
         private bool mIsCpp;
 
         private string mCCompilerParameters;
@@ -298,6 +300,16 @@ namespace DevCpp.Project.Entities {
         }
 
         [DataMember()]
+        public CustomMakefile CustomMakefile {
+            get {
+                return mCustomMakefile;
+            }
+            set {
+                mCustomMakefile = value;
+            }
+        }
+
+        [DataMember()]
         public bool IncludeVersionInfo {
             get {
                 return mIncludeVersionInfo;
@@ -391,6 +403,9 @@ namespace DevCpp.Project.Entities {
                 mOverwriteOutput = new OverwriteOutput();
                 mOverwriteOutput.Overwrite = false;
                 mOverwriteOutput.Output = "";
+            }
+            if (mCustomMakefile == null) {
+                mCustomMakefile = new CustomMakefile();
             }
         }
     }

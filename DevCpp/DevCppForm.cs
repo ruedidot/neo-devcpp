@@ -51,12 +51,14 @@ using System.Timers;
 using System.Windows.Forms;
 using static DevCpp.Debugger.DebugSession;
 using static DevCpp.Editor.Breakpoint;
+using static DevCpp.Release.BuildConfig;
 using static DevCpp.Resources.Themes.DefaultUIThemes;
 using static DevCpp.UI.Dialogs.FindReplace.FindDialog;
 using static DevCpp.Win32.NativeWin32;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 using Application = System.Windows.Forms.Application;
 using Breakpoint = DevCpp.Editor.Breakpoint;
+using Compiler = DevCpp.Build.Compiler;
 
 namespace DevCpp {
     public partial class DevCppForm : KryptonForm {
@@ -2870,6 +2872,15 @@ namespace DevCpp {
             return compiler;
         }
 
+        private void DoCustomBuild() {
+            CustomBuilder builder = new CustomBuilder();
+            builder.SetProject(mProject);
+            builder.CompilerSet = ConfigurationSingleton.Instance.DevCpp.Environment.GetDefaultCompilerSet();
+            builder.CompilerOutputHandler += CompilerLogOutputHandler;
+
+            builder.Compile();
+        }
+
         private void CompileMenuOnUpdate(object sender, EventArgs e) {
             CompileToolStripMenu.Enabled = CompileToolStripButton.Enabled =
                 (mProject != null && mIDEState == IDEStateEnum.Idle);
@@ -2882,6 +2893,13 @@ namespace DevCpp {
             DoSaveAll(true);
 
             if (!IsCompilable()) {
+                return;
+            }
+
+            // Temp code
+            if (mProject.CustomMakefile.Enabled) {
+                
+                DoCustomBuild();
                 return;
             }
 
