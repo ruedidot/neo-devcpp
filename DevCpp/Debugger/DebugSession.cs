@@ -332,14 +332,28 @@ namespace DevCpp.Debugger {
             CompilerSet compilerSet = ConfigurationSingleton.Instance.DevCpp.Environment.GetDefaultCompilerSet();
 
             mDebugger.GdbExecutable = compilerSet.CompilerSetPrograms.Gdb;
-            mDebugger.WorkingDirectory = Project.BaseDir;
+            // We need to check if the project executable dir is not overwritten
+            if (string.IsNullOrWhiteSpace(Project.OutputDirectory)) {
+                mDebugger.WorkingDirectory = Project.OutputDirectory;
+            }
+            else {
+                mDebugger.WorkingDirectory = Project.BaseDir;
+            }
+            
             mDebugState = DebugSessionStateEnum.Running;
             mDebugger.Start();
             mDebugger.SendCommand(new MIInputMessage() { Operation = "-gdb-version" });
             mDebugger.SendCommand(new MIInputMessage() {
                 Operation = "set step-mode off"
             });
-            mDebugger.SetExecutable(Project.Output);
+
+            // Then we need to check if output is overwritten
+            if (Project.OverwriteOutput.Overwrite && !string.IsNullOrWhiteSpace(Project.OverwriteOutput.Output)) {
+                mDebugger.SetExecutable(Project.OverwriteOutput.Output);
+            }
+            else {
+                mDebugger.SetExecutable(Project.Output);
+            }
 
             // let's skip standard include files
             // select and store all folders before submitting to debugger (we may have duplicated folders) 

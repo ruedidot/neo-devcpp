@@ -70,6 +70,21 @@
             this.label10 = new System.Windows.Forms.Label();
             this.CCompilerParametersTextBox = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
+            this.OutputPage = new System.Windows.Forms.TabPage();
+            this.groupBox5 = new System.Windows.Forms.GroupBox();
+            this.CompilerLogDirectoryButton = new System.Windows.Forms.Button();
+            this.CompilerLogDirectoryTextBox = new System.Windows.Forms.TextBox();
+            this.CompilerLogOutputCheckBox = new System.Windows.Forms.CheckBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.OverwriteOutputFilenameCheckBox = new System.Windows.Forms.CheckBox();
+            this.OverwriteOutputFilenameTextBox = new System.Windows.Forms.TextBox();
+            this.ObjectFilesOutputDirectoryButton = new System.Windows.Forms.Button();
+            this.ObjectFilesOutputDirectoryTextBox = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.ExecutableOutputDirectoryButton = new System.Windows.Forms.Button();
+            this.ExecutableOutputDirectoryTextBox = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
             this.VersionInfoPage = new System.Windows.Forms.TabPage();
             this.VersionInfoGroupBox = new System.Windows.Forms.GroupBox();
             this.AutoIncrementCheckBox = new System.Windows.Forms.CheckBox();
@@ -104,6 +119,9 @@
             this.ResourcesTabPage.SuspendLayout();
             this.ParametersPage.SuspendLayout();
             this.groupBox6.SuspendLayout();
+            this.OutputPage.SuspendLayout();
+            this.groupBox5.SuspendLayout();
+            this.groupBox4.SuspendLayout();
             this.VersionInfoPage.SuspendLayout();
             this.VersionInfoGroupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.BuildUpDown)).BeginInit();
@@ -120,6 +138,7 @@
             this.OptionsTab.Controls.Add(this.GeneralPage);
             this.OptionsTab.Controls.Add(this.DirectoriesPage);
             this.OptionsTab.Controls.Add(this.ParametersPage);
+            this.OptionsTab.Controls.Add(this.OutputPage);
             this.OptionsTab.Controls.Add(this.VersionInfoPage);
             this.OptionsTab.HotTrack = true;
             this.OptionsTab.Location = new System.Drawing.Point(12, 12);
@@ -542,6 +561,155 @@
             this.label9.TabIndex = 0;
             this.label9.Text = "C Compiler:";
             // 
+            // OutputPage
+            // 
+            this.OutputPage.Controls.Add(this.groupBox5);
+            this.OutputPage.Controls.Add(this.groupBox4);
+            this.OutputPage.Location = new System.Drawing.Point(4, 22);
+            this.OutputPage.Name = "OutputPage";
+            this.OutputPage.Padding = new System.Windows.Forms.Padding(3);
+            this.OutputPage.Size = new System.Drawing.Size(478, 317);
+            this.OutputPage.TabIndex = 8;
+            this.OutputPage.Text = "Output";
+            this.OutputPage.UseVisualStyleBackColor = true;
+            // 
+            // groupBox5
+            // 
+            this.groupBox5.Controls.Add(this.CompilerLogDirectoryButton);
+            this.groupBox5.Controls.Add(this.CompilerLogDirectoryTextBox);
+            this.groupBox5.Controls.Add(this.CompilerLogOutputCheckBox);
+            this.groupBox5.Controls.Add(this.label8);
+            this.groupBox5.Location = new System.Drawing.Point(6, 189);
+            this.groupBox5.Name = "groupBox5";
+            this.groupBox5.Size = new System.Drawing.Size(466, 122);
+            this.groupBox5.TabIndex = 7;
+            this.groupBox5.TabStop = false;
+            this.groupBox5.Text = "Log";
+            // 
+            // CompilerLogDirectoryButton
+            // 
+            this.CompilerLogDirectoryButton.Image = global::DevCpp.Properties.Resources.explorer;
+            this.CompilerLogDirectoryButton.Location = new System.Drawing.Point(423, 62);
+            this.CompilerLogDirectoryButton.Name = "CompilerLogDirectoryButton";
+            this.CompilerLogDirectoryButton.Size = new System.Drawing.Size(37, 23);
+            this.CompilerLogDirectoryButton.TabIndex = 9;
+            this.CompilerLogDirectoryButton.UseVisualStyleBackColor = true;
+            this.CompilerLogDirectoryButton.Click += new System.EventHandler(this.CompilerLogFilenameButtonClickEvent);
+            // 
+            // CompilerLogDirectoryTextBox
+            // 
+            this.CompilerLogDirectoryTextBox.Location = new System.Drawing.Point(9, 63);
+            this.CompilerLogDirectoryTextBox.Name = "CompilerLogDirectoryTextBox";
+            this.CompilerLogDirectoryTextBox.Size = new System.Drawing.Size(408, 22);
+            this.CompilerLogDirectoryTextBox.TabIndex = 8;
+            // 
+            // CompilerLogOutputCheckBox
+            // 
+            this.CompilerLogOutputCheckBox.AutoSize = true;
+            this.CompilerLogOutputCheckBox.Location = new System.Drawing.Point(9, 23);
+            this.CompilerLogOutputCheckBox.Name = "CompilerLogOutputCheckBox";
+            this.CompilerLogOutputCheckBox.Size = new System.Drawing.Size(140, 17);
+            this.CompilerLogOutputCheckBox.TabIndex = 7;
+            this.CompilerLogOutputCheckBox.Text = "Autosave compiler log";
+            this.CompilerLogOutputCheckBox.UseVisualStyleBackColor = true;
+            this.CompilerLogOutputCheckBox.CheckedChanged += new System.EventHandler(this.CompilerLogOutputCheckedChangedEvent);
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(6, 47);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(173, 13);
+            this.label8.TabIndex = 6;
+            this.label8.Text = "Compiler log autosave directory:";
+            // 
+            // groupBox4
+            // 
+            this.groupBox4.Controls.Add(this.OverwriteOutputFilenameCheckBox);
+            this.groupBox4.Controls.Add(this.OverwriteOutputFilenameTextBox);
+            this.groupBox4.Controls.Add(this.ObjectFilesOutputDirectoryButton);
+            this.groupBox4.Controls.Add(this.ObjectFilesOutputDirectoryTextBox);
+            this.groupBox4.Controls.Add(this.label7);
+            this.groupBox4.Controls.Add(this.ExecutableOutputDirectoryButton);
+            this.groupBox4.Controls.Add(this.ExecutableOutputDirectoryTextBox);
+            this.groupBox4.Controls.Add(this.label4);
+            this.groupBox4.Location = new System.Drawing.Point(6, 6);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Size = new System.Drawing.Size(466, 176);
+            this.groupBox4.TabIndex = 0;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "Outputs";
+            // 
+            // OverwriteOutputFilenameCheckBox
+            // 
+            this.OverwriteOutputFilenameCheckBox.AutoSize = true;
+            this.OverwriteOutputFilenameCheckBox.Location = new System.Drawing.Point(9, 121);
+            this.OverwriteOutputFilenameCheckBox.Name = "OverwriteOutputFilenameCheckBox";
+            this.OverwriteOutputFilenameCheckBox.Size = new System.Drawing.Size(165, 17);
+            this.OverwriteOutputFilenameCheckBox.TabIndex = 8;
+            this.OverwriteOutputFilenameCheckBox.Text = "Overwrite output filename:";
+            this.OverwriteOutputFilenameCheckBox.UseVisualStyleBackColor = true;
+            this.OverwriteOutputFilenameCheckBox.CheckedChanged += new System.EventHandler(this.OverwriteOutputFilenameCheckBoxCheckedChangedEvent);
+            // 
+            // OverwriteOutputFilenameTextBox
+            // 
+            this.OverwriteOutputFilenameTextBox.Location = new System.Drawing.Point(9, 141);
+            this.OverwriteOutputFilenameTextBox.Name = "OverwriteOutputFilenameTextBox";
+            this.OverwriteOutputFilenameTextBox.Size = new System.Drawing.Size(408, 22);
+            this.OverwriteOutputFilenameTextBox.TabIndex = 7;
+            // 
+            // ObjectFilesOutputDirectoryButton
+            // 
+            this.ObjectFilesOutputDirectoryButton.Image = global::DevCpp.Properties.Resources.explorer;
+            this.ObjectFilesOutputDirectoryButton.Location = new System.Drawing.Point(423, 88);
+            this.ObjectFilesOutputDirectoryButton.Name = "ObjectFilesOutputDirectoryButton";
+            this.ObjectFilesOutputDirectoryButton.Size = new System.Drawing.Size(37, 23);
+            this.ObjectFilesOutputDirectoryButton.TabIndex = 5;
+            this.ObjectFilesOutputDirectoryButton.UseVisualStyleBackColor = true;
+            this.ObjectFilesOutputDirectoryButton.Click += new System.EventHandler(this.ObjectFilesOutputDirectoryButtonClickEvent);
+            // 
+            // ObjectFilesOutputDirectoryTextBox
+            // 
+            this.ObjectFilesOutputDirectoryTextBox.Location = new System.Drawing.Point(9, 88);
+            this.ObjectFilesOutputDirectoryTextBox.Name = "ObjectFilesOutputDirectoryTextBox";
+            this.ObjectFilesOutputDirectoryTextBox.Size = new System.Drawing.Size(408, 22);
+            this.ObjectFilesOutputDirectoryTextBox.TabIndex = 4;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(6, 72);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(155, 13);
+            this.label7.TabIndex = 3;
+            this.label7.Text = "Object files output directory:";
+            // 
+            // ExecutableOutputDirectoryButton
+            // 
+            this.ExecutableOutputDirectoryButton.Image = global::DevCpp.Properties.Resources.explorer;
+            this.ExecutableOutputDirectoryButton.Location = new System.Drawing.Point(423, 38);
+            this.ExecutableOutputDirectoryButton.Name = "ExecutableOutputDirectoryButton";
+            this.ExecutableOutputDirectoryButton.Size = new System.Drawing.Size(37, 23);
+            this.ExecutableOutputDirectoryButton.TabIndex = 2;
+            this.ExecutableOutputDirectoryButton.UseVisualStyleBackColor = true;
+            this.ExecutableOutputDirectoryButton.Click += new System.EventHandler(this.ExecutableOutputDirectoryButtonClickEvent);
+            // 
+            // ExecutableOutputDirectoryTextBox
+            // 
+            this.ExecutableOutputDirectoryTextBox.Location = new System.Drawing.Point(9, 38);
+            this.ExecutableOutputDirectoryTextBox.Name = "ExecutableOutputDirectoryTextBox";
+            this.ExecutableOutputDirectoryTextBox.Size = new System.Drawing.Size(408, 22);
+            this.ExecutableOutputDirectoryTextBox.TabIndex = 1;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(6, 22);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(152, 13);
+            this.label4.TabIndex = 0;
+            this.label4.Text = "Executable output directory:";
+            // 
             // VersionInfoPage
             // 
             this.VersionInfoPage.Controls.Add(this.VersionInfoGroupBox);
@@ -813,6 +981,11 @@
             this.ParametersPage.ResumeLayout(false);
             this.groupBox6.ResumeLayout(false);
             this.groupBox6.PerformLayout();
+            this.OutputPage.ResumeLayout(false);
+            this.groupBox5.ResumeLayout(false);
+            this.groupBox5.PerformLayout();
+            this.groupBox4.ResumeLayout(false);
+            this.groupBox4.PerformLayout();
             this.VersionInfoPage.ResumeLayout(false);
             this.VersionInfoPage.PerformLayout();
             this.VersionInfoGroupBox.ResumeLayout(false);
@@ -888,5 +1061,20 @@
         private Controls.DirectoriesPanelControl IncludesDirectoriesPanelControl;
         private System.Windows.Forms.TabPage ResourcesTabPage;
         private Controls.DirectoriesPanelControl ResourcesDirectoriesPanelControl;
+        private System.Windows.Forms.TabPage OutputPage;
+        private System.Windows.Forms.GroupBox groupBox4;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.GroupBox groupBox5;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.CheckBox OverwriteOutputFilenameCheckBox;
+        private System.Windows.Forms.TextBox OverwriteOutputFilenameTextBox;
+        private System.Windows.Forms.Button ObjectFilesOutputDirectoryButton;
+        private System.Windows.Forms.TextBox ObjectFilesOutputDirectoryTextBox;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Button ExecutableOutputDirectoryButton;
+        private System.Windows.Forms.TextBox ExecutableOutputDirectoryTextBox;
+        private System.Windows.Forms.Button CompilerLogDirectoryButton;
+        private System.Windows.Forms.TextBox CompilerLogDirectoryTextBox;
+        private System.Windows.Forms.CheckBox CompilerLogOutputCheckBox;
     }
 }

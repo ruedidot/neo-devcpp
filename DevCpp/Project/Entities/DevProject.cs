@@ -1,19 +1,27 @@
 ﻿using DevCpp.Build.Entities;
 using DevCpp.Project.User;
+using DevCpp.Utils;
 using System;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.Serialization;
 
 namespace DevCpp.Project.Entities {
+
     [DataContract(Namespace = "")]
     [KnownType(typeof(CompilerSetEnum))]
     [Serializable()]
     public class DevProject : INotifyPropertyChanged {
+
         private string mVersion = "1.0";
         private string mProjectName = "";
         private string mBaseDir;
         private string mProjectFilename;
         private string mOutput;
+        private string mOutputDirectory;
+        private OverwriteOutput mOverwriteOutput;
+        private string mObjectFilesOutputDirectory;
+        private LogOutput mLogOutput;
 
         private ProgramParameters mParameters;
         private ProjectTypeEnum mProjectType;
@@ -87,6 +95,94 @@ namespace DevCpp.Project.Entities {
             }
             set {
                 mOutput = value;
+            }
+        }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string OutputDirectory {
+            get {
+                return mOutputDirectory;
+            }
+            set {
+                mOutputDirectory = value;
+                RaisePropertyChanged("OutputDirectory");
+            }
+        }
+
+        // Helper methods
+        public string GetOutputFilename() {
+
+            if (mOverwriteOutput.Overwrite && !string.IsNullOrWhiteSpace(mOverwriteOutput.Output)) { // Overwrite output file
+                if (!string.IsNullOrWhiteSpace(mOutputDirectory)) {
+                    return Path.Combine(mOutputDirectory, mOverwriteOutput.Output);
+                }
+                return Path.Combine(mBaseDir, mOverwriteOutput.Output);
+            }
+            if (string.IsNullOrWhiteSpace(mOutput)) {
+                switch (mProjectType) {
+                    case ProjectTypeEnum.GUI:
+                    case ProjectTypeEnum.Console:
+                        mOutput = Path.ChangeExtension(mProjectFilename, ".exe");
+                        break;
+                    case ProjectTypeEnum.DLL:
+                        mOutput = Path.ChangeExtension(mProjectFilename, ".dll");
+                        break;
+                    case ProjectTypeEnum.Lib:
+                        mOutput = Path.ChangeExtension(mProjectFilename, ".lib");
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(mOutputDirectory)) {
+                return Path.Combine(mOutputDirectory, mOutput); 
+            }
+            return Path.Combine(mBaseDir, mOutput);
+        }
+
+        public string GetObjectFilesOutputDirectory() {
+            if (string.IsNullOrWhiteSpace(mObjectFilesOutputDirectory)) {
+                return mBaseDir;
+            }
+            else {
+                if (Util.IsPathFullyQualified(mObjectFilesOutputDirectory)) {
+                    return mObjectFilesOutputDirectory;
+                }
+                else {
+                    return Path.Combine(mBaseDir, mObjectFilesOutputDirectory);
+                }
+            }
+        }
+
+        [DataMember(EmitDefaultValue = false)]
+        public OverwriteOutput OverwriteOutput {
+            get {
+                return mOverwriteOutput;
+            }
+            set {
+                mOverwriteOutput = value;
+            }
+        }
+
+        [DataMember(EmitDefaultValue = false)]
+        public string ObjectFilesOutputDirectory {
+            get {
+                return mObjectFilesOutputDirectory;
+            }
+            set {
+                mObjectFilesOutputDirectory = value;
+                RaisePropertyChanged("ObjectFilesOutputDirectory");
+            }
+        }
+
+        [DataMember()]
+        public LogOutput LogOutput {
+            get {
+                return mLogOutput;
+            }
+            set {
+                mLogOutput = value;
             }
         }
 
@@ -263,6 +359,16 @@ namespace DevCpp.Project.Entities {
             if (mCompilerSet != CompilerSetEnum.TDMGCC32_5_1_0) {
                 mCompilerSet = CompilerSetEnum.TDMGCC32_5_1_0;
             }
+            if (mOverwriteOutput == null) {
+                mOverwriteOutput = new OverwriteOutput();
+                mOverwriteOutput.Overwrite = false;
+                mOverwriteOutput.Output = "";
+            }
+            if (mLogOutput == null) {
+                mLogOutput = new LogOutput();
+                mLogOutput.Enabled = false;
+                mLogOutput.LogDirectory = "";
+            }
         }
 
         [OnDeserialized()]
@@ -276,6 +382,16 @@ namespace DevCpp.Project.Entities {
             if (UserOptions == null) {
                 mUserOptions = new UserOptions();
 			}
+            if (mLogOutput == null) {
+                mLogOutput = new LogOutput();
+                mLogOutput.Enabled = false;
+                mLogOutput.LogDirectory = "";
+            }
+            if (mOverwriteOutput == null) {
+                mOverwriteOutput = new OverwriteOutput();
+                mOverwriteOutput.Overwrite = false;
+                mOverwriteOutput.Output = "";
+            }
         }
     }
 }

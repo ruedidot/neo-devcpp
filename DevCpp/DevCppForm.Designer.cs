@@ -2778,7 +2778,6 @@ namespace DevCpp
             this.KryptonWorkspaceCell.AllowPageDrag = true;
             this.KryptonWorkspaceCell.AllowTabFocus = false;
             this.KryptonWorkspaceCell.Bar.BarMapExtraText = Krypton.Navigator.MapKryptonPageText.None;
-            this.KryptonWorkspaceCell.Bar.BarMapImage = ((Krypton.Navigator.MapKryptonPageImage)(resources.GetObject("KryptonWorkspaceCell.Bar.BarMapImage")));
             this.KryptonWorkspaceCell.Bar.BarMapText = Krypton.Navigator.MapKryptonPageText.TextTitle;
             this.KryptonWorkspaceCell.Bar.CheckButtonStyle = Krypton.Toolkit.ButtonStyle.LowProfile;
             this.KryptonWorkspaceCell.Bar.ItemSizing = Krypton.Navigator.BarItemSizing.SameHeight;

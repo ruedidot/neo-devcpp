@@ -19,7 +19,7 @@ namespace DevCpp.Project.Entities {
         private Folder mFolder;
         private bool mIsCpp;
         private bool mIsResource;
-        private string _relative;
+        private string mRelativePath;
         private bool mDoCompile = true;
         private bool mDoLink = true;
         private bool mReadOnly = false;
@@ -169,10 +169,10 @@ namespace DevCpp.Project.Entities {
         [DataMember(EmitDefaultValue = false)]
         public string RelativePath {
             get {
-                return _relative == null ? string.Empty : _relative;
+                return mRelativePath == null ? string.Empty : mRelativePath;
             }
             set {
-                _relative = value;
+                mRelativePath = value;
             }
         }
 
@@ -228,7 +228,7 @@ namespace DevCpp.Project.Entities {
         public bool IsNew {
             get {
                 if (InProject) {
-                    return _relative == null ? true : false;
+                    return mRelativePath == null ? true : false;
                 }
                 else {
                     return BaseFolder == null ? true : false;
