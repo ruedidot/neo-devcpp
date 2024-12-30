@@ -13,5 +13,8 @@
 
         internal const int MaxReopenFiles = 10;
         internal const string PrivateResourceFilename = "private_resource.rc";
+        internal const string BackupFolderName = "__backup";
+
+        internal const string LogOutputFilename = "BuildOutput.log";
     }
 }

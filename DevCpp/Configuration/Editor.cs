@@ -33,15 +33,18 @@ namespace DevCpp.Configuration {
 		private bool mUseDefaultCode;
 		private string mDefaultCode;
 		private string mTheme = "Classic";
+		private Collection<EditorTheme> mThemes = new Collection<EditorTheme>();
 
 		private bool mUseCodeCompletion = true;
 		private string mCodeCompletionWords = string.Empty;
 
 		private CodeFormatting mCodeFormatting;
 
-		private Collection<EditorTheme> mThemes = new Collection<EditorTheme>();
+		private Collection<CodeSnippet> mCodeSnippets = new Collection<CodeSnippet>();
 
-		[field: NonSerialized()]
+		private AutoSave mAutoSave;
+
+    [field: NonSerialized()]
 		public event PropertyChangedEventHandler PropertyChanged;
 
 		public Editor() {
@@ -292,7 +295,7 @@ namespace DevCpp.Configuration {
 		}
 
 		[DataMember(Name = "Themes")]
-		public Collection<EditorTheme> ThemeCollection {
+		public Collection<EditorTheme> Themes {
 			get {
 				return mThemes;
 			}
@@ -301,13 +304,33 @@ namespace DevCpp.Configuration {
 			}
 		}
 
-		[DataMember()]
+        [DataMember(Name = "CodeSnippets", EmitDefaultValue = true)]
+        public Collection<CodeSnippet> CodeSnippets {
+            get {
+                return mCodeSnippets;
+            }
+            set {
+                mCodeSnippets = value;
+            }
+        }
+
+        [DataMember()]
 		public CodeFormatting CodeFormatting {
 			get {
 				return mCodeFormatting;
 			}
 			set {
 				mCodeFormatting = value;
+			}
+		}
+
+		[DataMember()]
+		public AutoSave AutoSave {
+			get {
+				return mAutoSave;
+			}
+			set {
+				mAutoSave = value;
 			}
 		}
 
@@ -333,6 +356,16 @@ namespace DevCpp.Configuration {
 			if (mCodeFormatting == null) {
 				mCodeFormatting = new CodeFormatting();
 				mCodeFormatting.BracketStyle = BracketStyleEnum.A1;
+			}
+			if (mCodeSnippets == null) {
+          mCodeSnippets = new Collection<CodeSnippet>();
+      }
+			if (mAutoSave == null) {
+				mAutoSave = new AutoSave();
+				mAutoSave.Enabled = false;
+				mAutoSave.Interval = 10;
+				mAutoSave.Mode = AutoSaveModeEnum.CurrentOpenFile;
+				mAutoSave.Format = AutoSaveFormatEnum.Original;
 			}
 		}
 

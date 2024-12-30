@@ -1,13 +1,26 @@
-﻿namespace DevCpp.Models.Entities {
+﻿using System.Runtime.Serialization;
+using System;
+
+namespace DevCpp.Models.Entities {
+
+    [DataContract(Namespace = "")]
+    [Serializable()]
     public class CodeSnippet {
-        private string mMenu;
-        private string mDescription;
-        private int mSection;
-        private string mCode;
 
         public CodeSnippet() {
         }
 
+        public bool ReadOnly {
+            get {
+                return mReadOnly;
+            }
+            set {
+                mReadOnly = value;
+            }
+        }
+        private bool mReadOnly;
+
+        [DataMember()]
         public string MenuEntry {
             get {
                 return mMenu;
@@ -16,7 +29,9 @@
                 mMenu = value;
             }
         }
+        private string mMenu;
 
+        [DataMember()]
         public string Description {
             get {
                 return mDescription;
@@ -25,7 +40,9 @@
                 mDescription = value;
             }
         }
+        private string mDescription;
 
+        [DataMember()]
         public int Section {
             get {
                 return mSection;
@@ -34,7 +51,9 @@
                 mSection = value;
             }
         }
+        private int mSection;
 
+        [DataMember()]
         public string Code {
             get {
                 return mCode;
@@ -43,5 +62,6 @@
                 mCode = value;
             }
         }
+        private string mCode;
     }
 }

@@ -19,6 +19,7 @@ namespace DevCpp.Parser {
         private int mLines;
         private int mCurrentLine;
         private List<Token> mTokens;
+        private string mLastToken;
 
         public CppTokenizer() {
             mTokens = new List<Token>();
@@ -46,14 +47,14 @@ namespace DevCpp.Parser {
         }
 
         private void SkipToNextToken() {
+            /*
             while (char.IsWhiteSpace(mSourceCode[mCurrent])) {
                 Advance();
             }
-            /*
+            */
             while (mSourceCode[mCurrent] == ' ' || mSourceCode[mCurrent] == '\t' || mSourceCode[mCurrent] == '\r' || mSourceCode[mCurrent] == '\n') {
                 Advance();
             }
-            */
         }
 
         private void CountLines() {
@@ -138,13 +139,13 @@ namespace DevCpp.Parser {
         }
 
         private void SkipToEOL() {
-            char Last = '\0';
+            
             while (!(mSourceCode[mCurrent] == '\r' || mSourceCode[mCurrent] == '\n') && (mSourceCode[mCurrent] != '\0')) {
-                if ((mSourceCode[mCurrent] == '/') && (mSourceCode[mCurrent + 1] == '*' && Last != '/')) {
+                if ((mSourceCode[mCurrent] == '/') && (mSourceCode[mCurrent + 1] == '*')) {
                     SkipCStyleComment();
                 }
                 else {
-                    Last = mSourceCode[mCurrent];
+                    
                     mCurrent++;
                 }
             }
@@ -447,7 +448,8 @@ namespace DevCpp.Parser {
         }
 
         public string GetNextToken(bool bSkipParenthesis = false, bool bSkipArray = false, bool bSkipBlock = false) {
-            bool Done = false;
+            bool done = false;
+            string result = "";
             do {
                 SkipToNextToken();
                 if (mSourceCode[mCurrent] == '\0') {
@@ -455,7 +457,18 @@ namespace DevCpp.Parser {
                 }
                 if (IsPreprocessor()) {
                     CountLines();
-                    return GetPreprocessor();
+                    result = GetPreprocessor(); // don't count preprocessor lines
+                    if (result.StartsWith("#include")) {
+                        if (result.LastIndexOf(":") >= 0) {
+                            mCurrentLine = Int32.Parse(result.Substring(result.LastIndexOf(":") + 1).TrimStart()); // -1?
+                        }
+                    }
+                    done = !string.IsNullOrEmpty(result);
+                }
+                else if (IsForInit()) {
+                    CountLines();
+                    result = GetForInit();
+                    done = !string.IsNullOrEmpty(result);
                 }
                 else if (IsArguments()) {
                     CountLines();
@@ -471,7 +484,7 @@ namespace DevCpp.Parser {
                 }
                 else {
                     if (mSourceCode[mCurrent] == '\0') {
-                        Done = true;
+                        done = true;
                     }
                     else if (mSourceCode[mCurrent] == '/') {
                         if (mSourceCode[mCurrent + 1] == '*') {
@@ -488,7 +501,7 @@ namespace DevCpp.Parser {
                         CountLines();
                         string token = mSourceCode[mCurrent].ToString();
                         Advance();
-                        Done = true;
+                        done = true;
                         return token;
                     }
                     else {
@@ -496,8 +509,76 @@ namespace DevCpp.Parser {
                     }
                 }
             }
-            while (Done == false);
+            while (done == false);
             return "";
+        }
+
+        private string GetForInit() {
+            int startOffset = mCurrent;
+
+            // Step into the init statement
+            mCurrent++;
+
+            string s;
+            // Process until ; or end of file
+            do {
+                s = GetNextToken(true, true, false);
+                Simplify(ref s);
+                if (s != null) {
+                    AddToken(s, mCurrentLine);
+                }
+            }
+            while (!string.IsNullOrWhiteSpace(s) && !s.Equals(";"));
+
+            // Skip to end of for loop
+            mCurrent = startOffset;
+            SkipPair('(', ')');
+            return "";
+        }
+
+        private void Simplify(ref string output) {
+            // Remove C-style comments
+            while (true) {
+                int delimPosFrom = output.IndexOf("/*");
+                if (delimPosFrom != -1) {
+                    int delimPosTo = output.IndexOf("*/", delimPosFrom);
+                    if (delimPosTo != -1)
+                        output = output.Remove(delimPosFrom, delimPosTo - delimPosFrom + 2);
+                    else
+                        break; // invalid syntax. ignore
+                }
+                else
+                    break;
+            }
+
+            // Remove C++ style comments
+            while (true) {
+                int delimPosFrom = output.IndexOf("//");
+                if (delimPosFrom != -1) {
+                    int delimPosTo = output.IndexOf("\n", delimPosFrom);
+                    if (delimPosTo != -1)
+                        output = output.Remove(delimPosFrom, delimPosTo - delimPosFrom + 2);
+                    else
+                        break; // invalid syntax. ignore
+                }
+                else
+                    break;
+            }
+
+            // Remove newlines in concatenated expressions
+            output = output.Replace("\r", "").Replace("\n", "").Replace("\\\r", "").Replace("\\\n", "");
+            output = output.Trim(); // removes spaces between # and the first word
+        }
+
+        private void AddToken(string token, int line) {
+            Token tokenObj = new Token();
+            tokenObj.Text = token;
+            tokenObj.Line = line;
+            mTokens.Add(tokenObj);
+        }
+
+        private bool IsForInit() {
+            return mSourceCode[mCurrent] == '(' && mLastToken.Equals("for");
         }
 
         private string PostProcessToken(string token) {

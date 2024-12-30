@@ -18,10 +18,8 @@ using System.Windows.Forms;
 using UtfUnknown;
 using static DevCpp.Editor.Breakpoint;
 
-namespace DevCpp.Editor
-{
-    public class TextEditor
-    {
+namespace DevCpp.Editor {
+    public class TextEditor {
         public static int MARKER_ERRORLINE_IMAGE = 12;
         public static int MARKER_ERRORLINE_BACKGROUND = 13;
 
@@ -49,20 +47,16 @@ namespace DevCpp.Editor
         public static int MARGIN_CODE_FOLDING = 3;
         public static int MARGIN_LINENUMBERS = 2;
 
-        public class Position
-        {
-            public int Line
-            {
+        public class Position {
+            public int Line {
                 get; set;
             }
-            public int Column
-            {
+            public int Column {
                 get; set;
             }
         }
 
-        public enum TextEditorMarkerEnum
-        {
+        public enum TextEditorMarkerEnum {
             None,
             Error,
             Breakpoint,
@@ -111,12 +105,10 @@ namespace DevCpp.Editor
         // incremental search reference
         private IncrementalSearchForm mIncrementalSearchForm;
 
-        public TextEditor() : this(null, null)
-        {
+        public TextEditor() : this(null, null) {
         }
 
-        public TextEditor(Control parent, ContextMenuStrip contextMenu)
-        {
+        public TextEditor(Control parent, ContextMenuStrip contextMenu) {
             // create the Scintilla editor instance
             mScintilla = new Scintilla();
             mScintilla.BorderStyle = BorderStyle.None;
@@ -131,8 +123,7 @@ namespace DevCpp.Editor
             mImageList.Images.Add("internal.png", Properties.Resources._internal);
             mImageList.Images.Add("userdefined.png", Properties.Resources.userdefined);
 
-            if (parent != null && contextMenu != null)
-            {
+            if (parent != null && contextMenu != null) {
                 mScintilla.ContextMenuStrip = contextMenu;
                 mScintilla.Parent = parent;
                 mParent = parent;
@@ -238,8 +229,7 @@ namespace DevCpp.Editor
 
             // initialize bookmarks
             mBookmarks = new Bookmark[9]; // TODO: change 9 for a constant
-            for (int i = 0; i < 9; i++)
-            {
+            for (int i = 0; i < 9; i++) {
                 mBookmarks[i] = null;
             }
 
@@ -272,135 +262,109 @@ namespace DevCpp.Editor
 
             // preparing for inline watch... not read yet
             mScintilla.MouseDwellTime = 5000;
-            mScintilla.DwellStart += delegate (object sender, DwellEventArgs e)
-            {
+            mScintilla.DwellStart += delegate (object sender, DwellEventArgs e) {
                 mScintilla.GetWordFromPosition(e.Position);
             };
         }
 
-        private void TextEditorDeleteEvent(object sender, ModificationEventArgs e)
-        {
-            if (e.LinesAdded == 0 || mUnit.Breakpoints.Count == 0)
-            {
+        private void TextEditorDeleteEvent(object sender, ModificationEventArgs e) {
+            if (e.LinesAdded == 0 || mUnit.Breakpoints.Count == 0) {
                 return;
             }
 
-            foreach (var entry in mBreakpointMarkers.ToArray())
-            {
-                int line = mScintilla.MarkerLineFromHandle(entry.Key);
-                int currentLine = entry.Value;
-                Breakpoint breakpoint = mUnit.Breakpoints.Get(currentLine);
-                
-                // update the breakpoint line information if needed so this will reflect in all places/views
-                if (line >= 0 && breakpoint != null)
-                {
-                    // update the breakpoint line number
-                    breakpoint.Line = line + 1; // MarkerLineFromHandle return a zero-based line index;
-                    
-                    // and update the internal mapping
-                    mBreakpointMarkers[entry.Key] = line + 1;
-                }
-                else
-                {
-                    // otherwise, we need to remove the breakpoint as it is now invalid
-                    mUnit.Breakpoints.Remove(currentLine);
-                }
-            }
-        }
-
-        private void TextEditorInsertEvent(object sender, ModificationEventArgs e)
-        {
-            if (e.LinesAdded == 0 || mUnit.Breakpoints.Count == 0)
-            {
-                return;
-            }
-
-            foreach (var entry in mBreakpointMarkers.ToArray())
-            {
+            foreach (var entry in mBreakpointMarkers.ToArray()) {
                 int line = mScintilla.MarkerLineFromHandle(entry.Key);
                 int currentLine = entry.Value;
                 Breakpoint breakpoint = mUnit.Breakpoints.Get(currentLine);
 
                 // update the breakpoint line information if needed so this will reflect in all places/views
-                if (line >= 0 && breakpoint != null)
-                {
+                if (line >= 0 && breakpoint != null) {
                     // update the breakpoint line number
                     breakpoint.Line = line + 1; // MarkerLineFromHandle return a zero-based line index;
 
                     // and update the internal mapping
                     mBreakpointMarkers[entry.Key] = line + 1;
                 }
-                else
-                {
+                else {
                     // otherwise, we need to remove the breakpoint as it is now invalid
                     mUnit.Breakpoints.Remove(currentLine);
                 }
             }
         }
 
-        private void TextEditorGotFocusEvent(object sender, EventArgs e)
-        {
+        private void TextEditorInsertEvent(object sender, ModificationEventArgs e) {
+            if (e.LinesAdded == 0 || mUnit.Breakpoints.Count == 0) {
+                return;
+            }
+
+            foreach (var entry in mBreakpointMarkers.ToArray()) {
+                int line = mScintilla.MarkerLineFromHandle(entry.Key);
+                int currentLine = entry.Value;
+                Breakpoint breakpoint = mUnit.Breakpoints.Get(currentLine);
+
+                // update the breakpoint line information if needed so this will reflect in all places/views
+                if (line >= 0 && breakpoint != null) {
+                    // update the breakpoint line number
+                    breakpoint.Line = line + 1; // MarkerLineFromHandle return a zero-based line index;
+
+                    // and update the internal mapping
+                    mBreakpointMarkers[entry.Key] = line + 1;
+                }
+                else {
+                    // otherwise, we need to remove the breakpoint as it is now invalid
+                    mUnit.Breakpoints.Remove(currentLine);
+                }
+            }
+        }
+
+        private void TextEditorGotFocusEvent(object sender, EventArgs e) {
             EditorTextChanged?.Invoke(new EditorTextNotificationEventArgs(EditorTextNotificationEventArgs.EnumEditorEvent.Focused, mUnit, 0));
         }
 
-        public void ClearSelection()
-        {
+        public void ClearSelection() {
             mScintilla.SetEmptySelection(mScintilla.CurrentPosition);
         }
 
-        private void TextEditorKeyDownEvent(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Tab)
-            {
-                if (mSmartTabs)
-                {
+        private void TextEditorKeyDownEvent(object sender, KeyEventArgs e) {
+            if (e.KeyCode == Keys.Tab) {
+                if (mSmartTabs) {
                     string line = mScintilla.Lines[mScintilla.CurrentLine].Text;
 
                     // process smart tab only if position is 0 on the current line
-                    if (mScintilla.GetColumn(mScintilla.CurrentPosition) != 0)
-                    {
+                    if (mScintilla.GetColumn(mScintilla.CurrentPosition) != 0) {
                         return;
                     }
-                    if (string.IsNullOrWhiteSpace(line.Trim()))
-                    {
+                    if (string.IsNullOrWhiteSpace(line.Trim())) {
                         int l = mScintilla.CurrentLine - 1;
-                        while (l > 0)
-                        {
-                            if (string.IsNullOrWhiteSpace(mScintilla.Lines[l].Text))
-                            {
+                        while (l > 0) {
+                            if (string.IsNullOrWhiteSpace(mScintilla.Lines[l].Text)) {
                                 l--;
                                 continue;
                             }
                             char[] text = mScintilla.Lines[l].Text.ToCharArray();
                             // if first element is a char then no smart tab needed
-                            if (Char.IsLetterOrDigit(text[0]))
-                            {
+                            if (Char.IsLetterOrDigit(text[0])) {
                                 return;
                             }
 
                             int i = 0;
-                            do
-                            {
+                            do {
                                 i++;
                             } while (i < text.Length && !Char.IsLetterOrDigit(text[i]));
 
-                            if (i == text.Length)
-                            {
+                            if (i == text.Length) {
                                 l--;
                                 continue;
                             }
 
                             // replace '\t', if any, by current indentation size
                             int indent = 0;
-                            for (int j = 0; j < i; j++)
-                            {
-                                if (text[j].Equals('\t'))
-                                {
+                            for (int j = 0; j < i; j++) {
+                                if (text[j].Equals('\t')) {
                                     indent += mScintilla.IndentWidth;
 
                                 }
-                                else
-                                {
+                                else {
                                     indent++;
                                 }
                             }
@@ -414,8 +378,7 @@ namespace DevCpp.Editor
                     }
                 }
             }
-            else if (e.KeyCode == Keys.Escape)
-            {
+            else if (e.KeyCode == Keys.Escape) {
                 // clear selection and...
                 mScintilla.SetEmptySelection(mScintilla.CurrentPosition);
 
@@ -425,21 +388,17 @@ namespace DevCpp.Editor
             }
         }
 
-        private void TextEditorUpdateUIEvent(object sender, UpdateUIEventArgs e)
-        {
-            if (!mBraceMatching)
-            {
+        private void TextEditorUpdateUIEvent(object sender, UpdateUIEventArgs e) {
+            if (!mBraceMatching) {
                 return;
             }
 
             // check if we need to delete error line marker
             int currentLine = mScintilla.LineFromPosition(mScintilla.CurrentPosition);
-            if (currentLine != mMarkedErrorLine)
-            {
+            if (currentLine != mMarkedErrorLine) {
                 uint mask = (uint)1 << MARKER_ERRORLINE_IMAGE;
                 var line = mScintilla.Lines[mMarkedErrorLine];
-                if ((line.MarkerGet() & mask) > 0)
-                {
+                if ((line.MarkerGet() & mask) > 0) {
                     line.MarkerDelete(MARKER_ERRORLINE_IMAGE);
                     line.MarkerDelete(MARKER_ERRORLINE_BACKGROUND);
                     mScintilla.CaretLineVisible = mCaretLineVisible;
@@ -449,42 +408,35 @@ namespace DevCpp.Editor
 
             // Has the caret changed position?
             var caretPos = mScintilla.CurrentPosition;
-            if (mLastPosition != caretPos)
-            {
+            if (mLastPosition != caretPos) {
                 mLastPosition = caretPos;
                 var bracePos1 = -1;
                 var bracePos2 = -1;
 
                 // Is there a brace to the left or right?
-                if (caretPos > 0 && IsBrace(mScintilla.GetCharAt(caretPos - 1)))
-                {
+                if (caretPos > 0 && IsBrace(mScintilla.GetCharAt(caretPos - 1))) {
                     bracePos1 = (caretPos - 1);
                 }
-                else if (IsBrace(mScintilla.GetCharAt(caretPos)))
-                {
+                else if (IsBrace(mScintilla.GetCharAt(caretPos))) {
                     bracePos1 = caretPos;
                 }
 
-                if (bracePos1 >= 0)
-                {
+                if (bracePos1 >= 0) {
                     // Find the matching brace
                     bracePos2 = mScintilla.BraceMatch(bracePos1);
-                    if (bracePos2 == Scintilla.InvalidPosition)
-                    {
+                    if (bracePos2 == Scintilla.InvalidPosition) {
                         // no brace highlight for bad matching; maybe in the future
                         /* 
 						mScintilla.BraceBadLight(bracePos1);
 						mScintilla.HighlightGuide = 0;
 						*/
                     }
-                    else
-                    {
+                    else {
                         mScintilla.BraceHighlight(bracePos1, bracePos2);
                         mScintilla.HighlightGuide = mScintilla.GetColumn(bracePos1);
                     }
                 }
-                else
-                {
+                else {
                     // Turn off brace matching
                     mScintilla.BraceHighlight(Scintilla.InvalidPosition, Scintilla.InvalidPosition);
                     mScintilla.HighlightGuide = 0;
@@ -492,10 +444,8 @@ namespace DevCpp.Editor
             }
         }
 
-        private static bool IsBrace(int c)
-        {
-            switch (c)
-            {
+        private static bool IsBrace(int c) {
+            switch (c) {
                 case '(':
                 case ')':
                 case '[':
@@ -510,13 +460,10 @@ namespace DevCpp.Editor
             return false;
         }
 
-        private void TextEditorMouseDoubleClickEvent(object sender, MouseEventArgs e)
-        {
-            if (mDoubleClickLine)
-            {
+        private void TextEditorMouseDoubleClickEvent(object sender, MouseEventArgs e) {
+            if (mDoubleClickLine) {
                 int position = mScintilla.CurrentPosition;
-                if (position > 0)
-                {
+                if (position > 0) {
                     int line = mScintilla.LineFromPosition(position);
                     int start = mScintilla.Lines[line].Position;
                     int end = mScintilla.Lines[line].EndPosition;
@@ -526,14 +473,11 @@ namespace DevCpp.Editor
             }
         }
 
-        private void TextEditorInsertCheckEvent(object sender, InsertCheckEventArgs e)
-        {
-            if (!mAutoIndent)
-            {
+        private void TextEditorInsertCheckEvent(object sender, InsertCheckEventArgs e) {
+            if (!mAutoIndent) {
                 return;
             }
-            if ((e.Text.EndsWith("\r") || e.Text.EndsWith("\n")))
-            {
+            if ((e.Text.EndsWith("\r") || e.Text.EndsWith("\n"))) {
                 int startPos = mScintilla.Lines[mScintilla.LineFromPosition(mScintilla.CurrentPosition)].Position;
                 int endPos = e.Position;
                 string curLineText = mScintilla.GetTextRange(startPos, (endPos - startPos)); //Text until the caret so that the whitespace is always equal in every line.
@@ -546,26 +490,21 @@ namespace DevCpp.Editor
 				*/
                 Match indent = Regex.Match(curLineText, "^[\\s]*");
                 e.Text = e.Text + indent.Value;
-                if (Regex.IsMatch(curLineText, "{\\s*$"))
-                {
+                if (Regex.IsMatch(curLineText, "{\\s*$")) {
                     e.Text = e.Text + new string(' ', mScintilla.IndentWidth);
                 }
             }
         }
 
-        private void TextEditorCharAddedEvent(object sender, CharAddedEventArgs e)
-        {
-            if (!mAutoIndent)
-            {
+        private void TextEditorCharAddedEvent(object sender, CharAddedEventArgs e) {
+            if (!mAutoIndent) {
                 return;
             }
             //The '}' char.
-            if (e.Char == 125)
-            {
+            if (e.Char == 125) {
                 int curLine = mScintilla.LineFromPosition(mScintilla.CurrentPosition);
 
-                if (mScintilla.Lines[curLine].Text.Trim() == "}")
-                {
+                if (mScintilla.Lines[curLine].Text.Trim() == "}") {
                     //Check whether the bracket is the only thing on the line.. For cases like "if() { }".
                     //SetIndent(_scintilla, curLine, GetIndent(_scintilla, curLine) - 4);
                     mScintilla.Lines[curLine].Indentation = mScintilla.Lines[curLine].Indentation - mScintilla.TabWidth;
@@ -573,23 +512,18 @@ namespace DevCpp.Editor
             }
         }
 
-        void TextEditorMouseClickEvent(object sender, MouseEventArgs e)
-        {
-            if (EditorCaretPositionChanged != null)
-            {
+        void TextEditorMouseClickEvent(object sender, MouseEventArgs e) {
+            if (EditorCaretPositionChanged != null) {
                 EditorCaretPositionChanged(null);
             }
         }
 
-        void TextEditorKeyUpEvent(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Insert)
-            {
+        void TextEditorKeyUpEvent(object sender, KeyEventArgs e) {
+            if (e.KeyCode == Keys.Insert) {
                 // overtype key is already handled by the editor itself, we just need to notify the main form
                 bool overtype = mScintilla.Overtype;
                 ApplyCaretFormat(overtype == true ? CaretFormatEnum.Block : CaretFormatEnum.Line);
-                if (EditorTextChanged != null)
-                {
+                if (EditorTextChanged != null) {
                     EditorTextChanged(new EditorTextNotificationEventArgs(overtype == true ?
                             EditorTextNotificationEventArgs.EnumEditorEvent.Overtype :
                             EditorTextNotificationEventArgs.EnumEditorEvent.Insert,
@@ -597,31 +531,25 @@ namespace DevCpp.Editor
                     return;
                 }
             }
-            if (EditorCaretPositionChanged != null)
-            {
+            if (EditorCaretPositionChanged != null) {
                 EditorCaretPositionChanged(e);
             }
         }
 
-        void TextEditorMarginClickEvent(object sender, MarginClickEventArgs e)
-        {
-            if (e.Margin == MARGIN_OTHER_SYMBOLS)
-            {
+        void TextEditorMarginClickEvent(object sender, MarginClickEventArgs e) {
+            if (e.Margin == MARGIN_OTHER_SYMBOLS) {
                 int line = mScintilla.LineFromPosition(e.Position);
                 EditorMarginClicked?.Invoke(new EditorMarginClickEventArgs(mUnit, line + 1));
             }
         }
 
-        void InternalEditorTextChanged(object sender, EventArgs e)
-        {
-            if (EditorTextChanged != null && mScintilla.Modified)
-            {
+        void InternalEditorTextChanged(object sender, EventArgs e) {
+            if (EditorTextChanged != null && mScintilla.Modified) {
                 EditorTextChanged(new EditorTextNotificationEventArgs(EditorTextNotificationEventArgs.EnumEditorEvent.Modified, mUnit, 0));
                 mModified = true;
             }
 
-            if (mAutoWidth && mScintilla.Margins[MARGIN_LINENUMBERS].Width != 0)
-            {
+            if (mAutoWidth && mScintilla.Margins[MARGIN_LINENUMBERS].Width != 0) {
                 int len = mScintilla.Lines.Count.ToString().Length;
                 const int padding = 2;
                 int pixels = mScintilla.TextWidth(Style.LineNumber, new string('9', len + 1)) + padding;
@@ -629,14 +557,11 @@ namespace DevCpp.Editor
             }
         }
 
-        public Unit Unit
-        {
-            get
-            {
+        public Unit Unit {
+            get {
                 return mUnit;
             }
-            set
-            {
+            set {
                 mUnit = value;
                 mUnit.Markers.CollectionChanged += UnitMarkerCollectionChangedHandler;
 
@@ -649,14 +574,12 @@ namespace DevCpp.Editor
                 mAutoComplete.Enabled = mUnit.IsReadOnly ? false : true;
                 mAutoComplete.AutoPopup = mUnit.IsReadOnly ? false : true;
 
-                if (!mUnit.IsReadOnly)
-                {
+                if (!mUnit.IsReadOnly) {
                     mAutoComplete.TargetControlWrapper = new ScintillaWrapper(mScintilla);
                     mAutoComplete.AllowsTabKey = true;
                 }
 
-                if (!mUnit.InProject)
-                {
+                if (!mUnit.InProject) {
                     mScintilla.CurrentPosition = 0;
                     mScintilla.EmptyUndoBuffer();
                     mScintilla.SetSavePoint();
@@ -664,15 +587,11 @@ namespace DevCpp.Editor
             }
         }
 
-        private void UnitMarkerCollectionChangedHandler(object sender, NotifyCollectionChangedEventArgs e)
-        {
-            switch (e.Action)
-            {
+        private void UnitMarkerCollectionChangedHandler(object sender, NotifyCollectionChangedEventArgs e) {
+            switch (e.Action) {
                 case NotifyCollectionChangedAction.Add:
-                    foreach (UnitMarker marker in e.NewItems)
-                    {
-                        switch (marker.MarkerType)
-                        {
+                    foreach (UnitMarker marker in e.NewItems) {
+                        switch (marker.MarkerType) {
                             case MarkerTypeEnum.InvalidBreakpoint:
                                 ToggleBreakpoint(marker.Position.Line, false, true);
                                 break;
@@ -696,10 +615,8 @@ namespace DevCpp.Editor
                     break;
 
                 case NotifyCollectionChangedAction.Remove:
-                    foreach (UnitMarker marker in e.OldItems)
-                    {
-                        switch (marker.MarkerType)
-                        {
+                    foreach (UnitMarker marker in e.OldItems) {
+                        switch (marker.MarkerType) {
                             case MarkerTypeEnum.InvalidBreakpoint:
                                 ToggleBreakpoint(marker.Position.Line, false, true);
                                 break;
@@ -724,61 +641,47 @@ namespace DevCpp.Editor
             }
         }
 
-        public Point Location
-        {
-            get
-            {
+        public Point Location {
+            get {
                 return mScintilla.Location;
             }
         }
 
-        public Size Size
-        {
-            get
-            {
+        public Size Size {
+            get {
                 return mScintilla.Size;
             }
         }
 
-        internal void Reload(DevCpp.Utils.EncodingInfo encodingInfo)
-        {
+        internal void Reload(DevCpp.Utils.EncodingInfo encodingInfo) {
             Load(FileAccess.ReadWrite, FileShare.ReadWrite, encodingInfo);
         }
 
-        public void Load(bool readOnly)
-        {
-            if (readOnly)
-            {
+        public void Load(bool readOnly) {
+            if (readOnly) {
                 Load(FileAccess.Read, FileShare.Read);
             }
-            else
-            {
+            else {
                 Load();
             }
 
             // apply markers, if any
-            foreach (UnitMarker marker in Unit.Markers)
-            {
-                if (marker.MarkerType == MarkerTypeEnum.ExecutionFrame)
-                {
+            foreach (UnitMarker marker in Unit.Markers) {
+                if (marker.MarkerType == MarkerTypeEnum.ExecutionFrame) {
                     ToggleBackstackMarkerCurrentLine(marker.Position.Line);
                 }
-                else if (marker.MarkerType == MarkerTypeEnum.Backtrace)
-                {
+                else if (marker.MarkerType == MarkerTypeEnum.Backtrace) {
                     // TODO
                 }
             }
         }
 
-        public void ReadOnly(bool readOnly)
-        {
+        public void ReadOnly(bool readOnly) {
             mScintilla.ReadOnly = readOnly;
         }
 
-        private void Load(FileAccess fileAccess = FileAccess.ReadWrite, FileShare fileShare = FileShare.ReadWrite, DevCpp.Utils.EncodingInfo encodingInfo = null)
-        {
-            if (string.IsNullOrWhiteSpace(mUnit.Filename))
-            {
+        private void Load(FileAccess fileAccess = FileAccess.ReadWrite, FileShare fileShare = FileShare.ReadWrite, DevCpp.Utils.EncodingInfo encodingInfo = null) {
+            if (string.IsNullOrWhiteSpace(mUnit.Filename)) {
                 return;
             }
 
@@ -790,43 +693,34 @@ namespace DevCpp.Editor
 
             string filename = mUnit.FullPath;
 
-            using (var fileStream = File.Open(filename, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite))
-            {
+            using (var fileStream = File.Open(filename, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite)) {
 
-                if (encodingInfo == null)
-                { // auto detect
+                if (encodingInfo == null) { // auto detect
                     DetectionResult encoding = CharsetDetector.DetectFromStream(fileStream);
-                    if (encoding.Detected == null || encoding.Details.Count == 0)
-                    {
+                    if (encoding.Detected == null || encoding.Details.Count == 0) {
                         mEncoding = EncodingsHelper.GetEncoding(Encoding.UTF8.HeaderName);
                     }
-                    else
-                    {
+                    else {
                         // if it's us-ascii then probably (not sure) we can assume utf-8
-                        if (encoding.Details[0].HasBOM == false && encoding.Details[0].Encoding.HeaderName.Equals("us-ascii"))
-                        {
+                        if (encoding.Details[0].HasBOM == false && encoding.Details[0].Encoding.HeaderName.Equals("us-ascii")) {
                             mEncoding = EncodingsHelper.GetEncoding(Encoding.UTF8.HeaderName);
                         }
-                        else
-                        {
+                        else {
                             mEncoding = EncodingsHelper.GetEncoding(encoding.Details[0].Encoding.HeaderName);
 
                             // fallback to utf-8
-                            if (mEncoding == null)
-                            {
+                            if (mEncoding == null) {
                                 mEncoding = EncodingsHelper.GetEncoding(Encoding.UTF8.HeaderName);
                             }
                         }
                     }
                 }
-                else
-                {
+                else {
                     mEncoding = encodingInfo;
                 }
 
                 fileStream.Position = 0;
-                using (var streamReader = new StreamReader(fileStream, Encoding.GetEncoding(mEncoding.HeaderName)))
-                {
+                using (var streamReader = new StreamReader(fileStream, Encoding.GetEncoding(mEncoding.HeaderName))) {
                     string text = streamReader.ReadToEnd();
                     SetText(text);
                     mScintilla.CurrentPosition = 0;
@@ -839,8 +733,7 @@ namespace DevCpp.Editor
                 }
             }
 
-            foreach (Bookmark bookmark in mUnit.Bookmarks)
-            {
+            foreach (Bookmark bookmark in mUnit.Bookmarks) {
                 int number = bookmark.Number;
                 int line = bookmark.Line;
 
@@ -855,14 +748,12 @@ namespace DevCpp.Editor
             mUnit.Bookmarks.CollectionChanged += BookmarksCollectionChangedEventHandler;
 
             List<Breakpoint> invalidBreakpoints = new List<Breakpoint>();
-            foreach (Breakpoint breakpoint in mUnit.Breakpoints)
-            {
+            foreach (Breakpoint breakpoint in mUnit.Breakpoints) {
                 // check if it is a valid breakpoint (filename max line number vs breakpoint line)
                 int maxLines = mScintilla.Lines.Count;
                 int line = breakpoint.Line;
 
-                if (line > maxLines)
-                {
+                if (line > maxLines) {
                     // discard breakpoint
                     invalidBreakpoints.Add(breakpoint);
                     continue;
@@ -872,24 +763,20 @@ namespace DevCpp.Editor
 
                 // is it duplicated?
                 uint mask = (uint)1 << MARKER_BREAKPOINT_IMAGE;
-                if ((textLine.MarkerGet() & mask) > 0)
-                {
+                if ((textLine.MarkerGet() & mask) > 0) {
                     invalidBreakpoints.Add(breakpoint);
                     continue;
                 }
 
-                if (breakpoint.State == BreakpointStateEnum.Invalid)
-                {
+                if (breakpoint.State == BreakpointStateEnum.Invalid) {
                     textLine.MarkerAdd(MARKER_BREAKPOINT_INVALID_IMAGE);
                     textLine.MarkerAdd(MARKER_BREAKPOINT_BACKGROUND);
                 }
-                else if (breakpoint.State == BreakpointStateEnum.Created)
-                {
+                else if (breakpoint.State == BreakpointStateEnum.Created) {
                     textLine.MarkerAdd(MARKER_BREAKPOINT_SET_IMAGE);
                     textLine.MarkerAdd(MARKER_BREAKPOINT_BACKGROUND);
                 }
-                else if (breakpoint.State == BreakpointStateEnum.NotInitialized)
-                {
+                else if (breakpoint.State == BreakpointStateEnum.NotInitialized) {
                     // let's get the internal Scintilla handle so we can track breakpoint's line changes
                     // we only add not initialized breakpoint as after a debug session starts, units become read-only
                     MarkerHandle handle = textLine.MarkerAdd(MARKER_BREAKPOINT_IMAGE);
@@ -900,14 +787,12 @@ namespace DevCpp.Editor
             }
 
             // before setting up event, remove invalid breakpoints
-            foreach (Breakpoint breakpoint in invalidBreakpoints)
-            {
+            foreach (Breakpoint breakpoint in invalidBreakpoints) {
                 mUnit.Breakpoints.Remove(breakpoint);
             }
         }
 
-        public void Dispose()
-        {
+        public void Dispose() {
             mScintilla.TextChanged -= InternalEditorTextChanged;
             mScintilla.Insert -= TextEditorInsertEvent;
             mScintilla.Delete -= TextEditorDeleteEvent;
@@ -919,28 +804,21 @@ namespace DevCpp.Editor
             mScintilla.Dispose();
         }
 
-        private void BookmarksCollectionChangedEventHandler(object sender, NotifyCollectionChangedEventArgs e)
-        {
-            if (e.Action == NotifyCollectionChangedAction.Add)
-            {
-                foreach (Bookmark bookmark in e.NewItems)
-                {
+        private void BookmarksCollectionChangedEventHandler(object sender, NotifyCollectionChangedEventArgs e) {
+            if (e.Action == NotifyCollectionChangedAction.Add) {
+                foreach (Bookmark bookmark in e.NewItems) {
                     ToggleBookmark(bookmark);
                 }
             }
-            else if (e.Action == NotifyCollectionChangedAction.Remove)
-            {
-                foreach (Bookmark bookmark in e.OldItems)
-                {
+            else if (e.Action == NotifyCollectionChangedAction.Remove) {
+                foreach (Bookmark bookmark in e.OldItems) {
                     ToggleBookmark(bookmark);
                 }
             }
         }
 
-        public void Save(bool force = false)
-        {
-            if (mModified == false && force == false)
-            {
+        public void Save(bool force = false) {
+            if (mModified == false && force == false) {
                 return;
             }
             string text = GetText();
@@ -955,78 +833,72 @@ namespace DevCpp.Editor
             mStreamWriter.Close();
             mFileStream.Close();
 
-            if (EditorTextChanged != null)
-            {
+            if (EditorTextChanged != null) {
                 EditorTextChanged(new EditorTextNotificationEventArgs(
                     EditorTextNotificationEventArgs.EnumEditorEvent.Saved, mUnit, 0));
             }
         }
 
-        public Utils.EncodingInfo GetEncoding()
-        {
+        public void Export(string filename) {
+            string text = GetText();
+
+            // Let's create the file and save content
+            using (StreamWriter writer = new StreamWriter(filename, false, Encoding.GetEncoding(mEncoding.HeaderName))) {
+                writer.Write(text);
+            }
+        }
+
+        public Utils.EncodingInfo GetEncoding() {
             return mEncoding;
         }
 
-        public void SetFocus()
-        {
+        public void SetFocus() {
             mParent.Select();
             mParent.Focus();
             mScintilla.Focus();
             mScintilla.Select();
         }
 
-        public Control Owner
-        {
-            get
-            {
+        public Control Owner {
+            get {
                 return mParent;
             }
-            set
-            {
+            set {
                 mParent = value;
                 mParent.Controls.Add(mScintilla);
             }
         }
 
-        public Scintilla RawHandle
-        {
-            get
-            {
+        public Scintilla RawHandle {
+            get {
                 return mScintilla;
             }
         }
 
-        public bool IsModified()
-        {
+        public bool IsModified() {
             return mScintilla.Modified;
         }
 
-        public void SetText(string text, bool keepPosition = false)
-        {
-            if (keepPosition)
-            {
+        public void SetText(string text, bool keepPosition = false) {
+            if (keepPosition) {
                 int firstLineVisible = mScintilla.FirstVisibleLine;
                 mScintilla.Text = text;
                 mScintilla.FirstVisibleLine = firstLineVisible;
             }
-            else
-            {
+            else {
                 mScintilla.Text = text;
             }
         }
 
-        public string GetText()
-        {
+        public string GetText() {
             return mScintilla.Text;
         }
 
-        public bool IsEmptyLine(int line)
-        {
+        public bool IsEmptyLine(int line) {
             return mScintilla.Lines[line - 1].Length == 0 || mScintilla.Lines[line - 1].Text.Trim().Length == 0;
         }
 
-        public Position GetCursorPosition()
-        {
+        public Position GetCursorPosition() {
             int position = mScintilla.CurrentPosition;
             Position p = new Position();
             p.Column = mScintilla.GetColumn(position) + 1;
@@ -1035,20 +907,23 @@ namespace DevCpp.Editor
             return p;
         }
 
-        public void InsertText(string text)
+        public void InsertText(string text, int position = -1)
         {
             if (!string.IsNullOrEmpty(text))
             {
                 mScintilla.InsertText(mScintilla.CurrentPosition, text);
-                mScintilla.GotoPosition(mScintilla.CurrentPosition + text.Length);
+                if (position != -1) {
+                    mScintilla.GotoPosition(mScintilla.CurrentPosition + position);
+                }
+                else {
+                    mScintilla.GotoPosition(mScintilla.CurrentPosition + text.Length);
+                }
             }
         }
 
-        public void DeleteLine()
-        {
+        public void DeleteLine() {
             int position = mScintilla.CurrentPosition;
-            if (position > 0)
-            {
+            if (position > 0) {
                 int line = mScintilla.LineFromPosition(position);
                 int start = mScintilla.Lines[line].Position;
                 int length = mScintilla.Lines[line].Text.Length;
@@ -1056,24 +931,20 @@ namespace DevCpp.Editor
             }
         }
 
-        public void Delete()
-        {
+        public void Delete() {
             // send a DEL keystroke to the component
             SendKeys.Send("{Delete}");
         }
 
-        public void DuplicateLine()
-        {
+        public void DuplicateLine() {
             int position = mScintilla.CurrentPosition;
-            if (position > 0)
-            {
+            if (position > 0) {
                 int line = mScintilla.LineFromPosition(position);
                 mScintilla.InsertText(mScintilla.Lines[line].Position, mScintilla.Lines[line].Text);
             }
         }
 
-        public void Comment()
-        {
+        public void Comment() {
             // TODO: check for C or Cpp file type.
             int start = mScintilla.SelectionStart;
             int end = mScintilla.SelectionEnd;
@@ -1081,62 +952,49 @@ namespace DevCpp.Editor
             int ls = mScintilla.LineFromPosition(start);
             int le = mScintilla.LineFromPosition(end);
 
-            if (ls == le)
-            {
+            if (ls == le) {
                 int position = mScintilla.Lines[ls].Position;
                 string line = mScintilla.Lines[ls].Text;
                 char[] array = line.ToCharArray();
                 int i = 0;
-                for (i = 0; i < line.Length; i++)
-                {
-                    if (Char.IsWhiteSpace(array[i]) || Char.IsControl(array[i]))
-                    {
+                for (i = 0; i < line.Length; i++) {
+                    if (Char.IsWhiteSpace(array[i]) || Char.IsControl(array[i])) {
                         continue;
                     }
                     break;
                 }
                 mScintilla.InsertText(position + i, "//");
             }
-            else
-            {
-                if (mScintilla.Lines[le].Position == end)
-                {
+            else {
+                if (mScintilla.Lines[le].Position == end) {
                     le--;
                 }
 
                 int min = -1;
-                for (int j = ls; j <= le; j++)
-                {
+                for (int j = ls; j <= le; j++) {
                     string line = mScintilla.Lines[j].Text;
-                    if (string.IsNullOrEmpty(line.TrimStart(new char[] { '\t' }).Trim()))
-                    {
+                    if (string.IsNullOrEmpty(line.TrimStart(new char[] { '\t' }).Trim())) {
                         continue;
                     }
                     char[] array = line.ToCharArray();
                     int i = 0;
-                    for (i = 0; i < line.Length; i++)
-                    {
-                        if (Char.IsWhiteSpace(array[i]) || Char.IsControl(array[i]))
-                        {
+                    for (i = 0; i < line.Length; i++) {
+                        if (Char.IsWhiteSpace(array[i]) || Char.IsControl(array[i])) {
                             continue;
                         }
                         break;
                     }
 
-                    if (min == -1)
-                    {
+                    if (min == -1) {
                         min = i;
                     }
-                    if (i < min)
-                    {
+                    if (i < min) {
                         min = i;
                     }
                 }
-                for (int k = ls; k <= le; k++)
-                {
+                for (int k = ls; k <= le; k++) {
                     string line = mScintilla.Lines[k].Text;
-                    if (string.IsNullOrEmpty(line.TrimStart(new char[] { '\t' }).Trim()))
-                    {
+                    if (string.IsNullOrEmpty(line.TrimStart(new char[] { '\t' }).Trim())) {
                         continue;
                     }
 
@@ -1146,24 +1004,20 @@ namespace DevCpp.Editor
             }
         }
 
-        public void Uncomment()
-        {
+        public void Uncomment() {
             int start = mScintilla.SelectionStart;
             int end = mScintilla.SelectionEnd;
 
             int ls = mScintilla.LineFromPosition(start);
             int le = mScintilla.LineFromPosition(end);
 
-            if (mScintilla.Lines[le].Position == end && start != end)
-            {
+            if (mScintilla.Lines[le].Position == end && start != end) {
                 le--;
             }
 
-            for (int j = ls; j <= le; j++)
-            {
+            for (int j = ls; j <= le; j++) {
                 int index = mScintilla.Lines[j].Text.IndexOf(@"//");
-                if (index != -1)
-                {
+                if (index != -1) {
                     int len = mScintilla.Lines[j].Length;
                     int position = mScintilla.Lines[j].Position;
                     mScintilla.DeleteRange(position + index, 2);//. = mScintilla.Lines[j].Text.Remove(index, 2);
@@ -1171,10 +1025,8 @@ namespace DevCpp.Editor
             }
         }
 
-        public void ToggleInlineComment()
-        {
-            if (!HasSelection())
-            {
+        public void ToggleInlineComment() {
+            if (!HasSelection()) {
                 return;
             }
             int start = mScintilla.SelectionStart;
@@ -1182,151 +1034,123 @@ namespace DevCpp.Editor
 
             string selectedText = mScintilla.SelectedText;
 
-            if (selectedText.StartsWith("/*") && selectedText.EndsWith("*/"))
-            {
+            if (selectedText.StartsWith("/*") && selectedText.EndsWith("*/")) {
                 mScintilla.DeleteRange(end - 2, 2);
                 mScintilla.DeleteRange(start, 2);
                 mScintilla.SetEmptySelection(end - 4);
             }
-            else
-            {
+            else {
                 mScintilla.InsertText(end, "*/");
                 mScintilla.InsertText(start, "/*");
                 mScintilla.SetEmptySelection(end + 4);
             }
         }
 
-        public void FoldAll()
-        {
+        public void FoldAll() {
             mScintilla.FoldAll(FoldAction.Contract);
         }
 
-        public void UnfoldAll()
-        {
+        public void UnfoldAll() {
             mScintilla.FoldAll(FoldAction.Expand);
         }
 
-        public bool CanPaste()
-        {
+        public bool CanPaste() {
             return mScintilla.CanPaste;
         }
 
-        public void Paste()
-        {
-            if (mScintilla.CanPaste)
-            {
+        public void Paste() {
+            if (mScintilla.CanPaste) {
                 mScintilla.Paste();
             }
         }
 
-        public bool CanCopy()
-        {
+        public bool CanCopy() {
             return !string.IsNullOrEmpty(mScintilla.SelectedText);
         }
 
-        public void Copy()
-        {
+        public void Copy() {
             // TODO: need to verify if we have a selected text somewhere
             mScintilla.Copy();
         }
 
-        public void Cut()
-        {
+        public void Cut() {
             // TODO: need to verify if we have a selected text somewhere
             mScintilla.Cut();
         }
 
-        public void SelectAll()
-        {
+        public void SelectAll() {
             mScintilla.SelectAll();
         }
 
-        public bool CanUndo()
-        {
+        public bool CanUndo() {
             return mScintilla.CanUndo;
         }
 
-        public void Undo()
-        {
-            if (mScintilla.CanUndo)
-            {
+        public void Undo() {
+            if (mScintilla.CanUndo) {
                 mScintilla.Undo();
 
                 // check if we are back to original state
-                if (!mScintilla.Modified)
-                {
+                if (!mScintilla.Modified) {
                     EditorTextChanged(new EditorTextNotificationEventArgs(EditorTextNotificationEventArgs.EnumEditorEvent.Restored, mUnit, 0));
                     mModified = false;
                 }
             }
         }
 
-        public bool CanRedo()
-        {
+        public bool CanRedo() {
             return mScintilla.CanRedo;
         }
 
-        public void Redo()
-        {
-            if (mScintilla.CanRedo)
-            {
+        public void Redo() {
+            if (mScintilla.CanRedo) {
                 mScintilla.Redo();
 
                 // check if we are back to original state
-                if (!mScintilla.Modified)
-                {
+                if (!mScintilla.Modified) {
                     EditorTextChanged(new EditorTextNotificationEventArgs(EditorTextNotificationEventArgs.EnumEditorEvent.Restored, mUnit, 0));
                     mModified = false;
                 }
             }
         }
 
-        public bool HasSelection()
-        {
+        public bool HasSelection() {
             return !string.IsNullOrEmpty(mScintilla.SelectedText);
         }
 
-        public string GetWordFromCursor()
-        {
+        public string GetWordFromCursor() {
             int position = mScintilla.CurrentPosition;
             return mScintilla.GetWordFromPosition(position);
         }
 
-        public LineCollection Lines
-        {
-            get
-            {
+        public LineCollection Lines {
+            get {
                 return mScintilla.Lines;
             }
         }
 
-        public void GoToLine(int line)
-        {
+        public void GoToLine(int line) {
             mScintilla.Lines[line - 1].Goto();
             mScintilla.Lines[line - 1].EnsureVisible();
             mScintilla.Focus();
         }
 
-        public void GoToPosition(int position)
-        {
+        public void GoToPosition(int position) {
             mScintilla.GotoPosition(position);
             mScintilla.Focus();
         }
 
-        public void ShowIncrementalSearch()
-        {
+        public void ShowIncrementalSearch() {
             mIncrementalSearchForm = new IncrementalSearchForm();
             mIncrementalSearchForm.TextEditor = this;
             mIncrementalSearchForm.Show(RawHandle);
         }
 
-        public bool FindNext(string text, bool caseSensitive, bool wholeWord, bool forward, bool selectedText, bool fromCursor)
-        {
+        public bool FindNext(string text, bool caseSensitive, bool wholeWord, bool forward, bool selectedText, bool fromCursor) {
             return FindText(text, caseSensitive, wholeWord, forward, selectedText, fromCursor);
         }
 
-        public bool IncrementalSearch(string text, bool forward, bool fromCursor)
-        {
+        public bool IncrementalSearch(string text, bool forward, bool fromCursor) {
             // first, find all occurrences and mark them with the theme indicator style
             FindAll(text, false, false, false, true /* use indicators to highlight words */);
 
@@ -1334,21 +1158,17 @@ namespace DevCpp.Editor
             return FindText(text, false, false, forward, false, fromCursor, true);
         }
 
-        public List<FindInFilesMatch> FindAll(string text, bool caseSensitive, bool wholeWord, bool selectedText, bool useIndicators = false)
-        {
+        public List<FindInFilesMatch> FindAll(string text, bool caseSensitive, bool wholeWord, bool selectedText, bool useIndicators = false) {
             SearchFlags flags = SearchFlags.None;
-            if (caseSensitive)
-            {
+            if (caseSensitive) {
                 flags |= SearchFlags.MatchCase;
             }
-            if (wholeWord)
-            {
+            if (wholeWord) {
                 flags |= SearchFlags.WholeWord;
             }
 
             List<FindInFilesMatch> results = new List<FindInFilesMatch>();
-            if (string.IsNullOrWhiteSpace(text))
-            {
+            if (string.IsNullOrWhiteSpace(text)) {
                 return results;
             }
 
@@ -1368,23 +1188,19 @@ namespace DevCpp.Editor
             mScintilla.Indicators[NUM].Alpha = 200;
 
             int targetEndWhenSelection = -1;
-            if (selectedText)
-            {
+            if (selectedText) {
                 mScintilla.TargetFromSelection();
                 targetEndWhenSelection = mScintilla.TargetEnd;
             }
-            else
-            {
+            else {
                 mScintilla.TargetStart = 0;
                 mScintilla.TargetEnd = mScintilla.TextLength;
             }
             mScintilla.SearchFlags = flags;
-            while (mScintilla.SearchInTarget(text) != -1)
-            {
+            while (mScintilla.SearchInTarget(text) != -1) {
                 int line = mScintilla.LineFromPosition(mScintilla.TargetStart);
                 string s = mScintilla.Lines[line].Text.TrimStart(new char[] { '\t', ' ' }); // this is just for a better display in the find results view
-                results.Add(new FindInFilesMatch()
-                {
+                results.Add(new FindInFilesMatch() {
                     Line = line + 1,
                     Column = mScintilla.GetColumn(mScintilla.TargetStart) + 1, // we need to add +1 to the column as first column starts at zero (0)
                     Position = mScintilla.TargetStart,
@@ -1392,72 +1208,59 @@ namespace DevCpp.Editor
                     Text = s.TrimEnd('\r', '\n')
                 });
 
-                if (useIndicators)
-                {
+                if (useIndicators) {
                     // Mark the search results with the current indicator
                     mScintilla.IndicatorFillRange(mScintilla.TargetStart, mScintilla.TargetEnd - mScintilla.TargetStart);
                 }
 
                 mScintilla.TargetStart = mScintilla.TargetEnd;
-                if (selectedText)
-                {
+                if (selectedText) {
                     mScintilla.TargetEnd = targetEndWhenSelection;
                 }
-                else
-                {
+                else {
                     mScintilla.TargetEnd = mScintilla.TextLength;
                 }
             }
             return results;
         }
 
-        public bool FindText(string text, bool caseSensitive, bool wholeWord, bool forward, bool selectedText, bool fromCursor, bool incremental = false)
-        {
+        public bool FindText(string text, bool caseSensitive, bool wholeWord, bool forward, bool selectedText, bool fromCursor, bool incremental = false) {
             SearchFlags flags = SearchFlags.None;
             int result = 0;
-            if (caseSensitive)
-            {
+            if (caseSensitive) {
                 flags |= SearchFlags.MatchCase;
             }
-            if (wholeWord)
-            {
+            if (wholeWord) {
                 flags |= SearchFlags.WholeWord;
             }
-            if (selectedText)
-            {
+            if (selectedText) {
                 mScintilla.TargetFromSelection();
                 result = mScintilla.SearchInTarget(text);
             }
-            else
-            {
+            else {
                 mScintilla.SearchFlags = flags;
-                if (fromCursor)
-                {
+                if (fromCursor) {
                     int start = mScintilla.CurrentPosition;
-                    if (forward)
-                    {
+                    if (forward) {
                         mScintilla.TargetStart = start;
                         mScintilla.TargetEnd = mScintilla.TextLength;
                         ;
                         result = mScintilla.SearchInTarget(text);
                     }
-                    else
-                    {
+                    else {
                         mScintilla.TargetStart = start - 1; // just to avoid find itself
                         mScintilla.TargetEnd = 0;
                         result = mScintilla.SearchInTarget(text);
                     }
                 }
-                else
-                {
+                else {
                     mScintilla.TargetStart = 0;
                     mScintilla.TargetEnd = mScintilla.TextLength;
                     result = mScintilla.SearchInTarget(text);
                 }
             }
 
-            if (result != -1)
-            {
+            if (result != -1) {
                 mScintilla.ClearSelections();
                 mScintilla.GotoPosition(mScintilla.TargetEnd);
 
@@ -1471,62 +1274,50 @@ namespace DevCpp.Editor
             return false;
         }
 
-        public bool Replace(string from, string to, bool caseSensitive, bool wholeWord, bool forward = true, bool selectedText = false, bool fromCursor = false)
-        {
+        public bool Replace(string from, string to, bool caseSensitive, bool wholeWord, bool forward = true, bool selectedText = false, bool fromCursor = false) {
             SearchFlags flags = SearchFlags.None;
             int result = 0;
-            if (caseSensitive)
-            {
+            if (caseSensitive) {
                 flags |= SearchFlags.MatchCase;
             }
-            if (wholeWord)
-            {
+            if (wholeWord) {
                 flags |= SearchFlags.WholeWord;
             }
 
             int targetEndWhenSelection = -1;
-            if (selectedText)
-            {
+            if (selectedText) {
                 mScintilla.TargetFromSelection();
                 targetEndWhenSelection = mScintilla.TargetEnd;
                 result = mScintilla.SearchInTarget(from);
             }
-            else
-            {
+            else {
                 mScintilla.SearchFlags = flags;
-                if (fromCursor)
-                {
+                if (fromCursor) {
                     int start = mScintilla.CurrentPosition;
-                    if (forward)
-                    {
+                    if (forward) {
                         mScintilla.TargetStart = start;
                         mScintilla.TargetEnd = mScintilla.TextLength;
                         result = mScintilla.SearchInTarget(from);
                     }
-                    else
-                    {
+                    else {
                         mScintilla.TargetStart = start;
                         mScintilla.TargetEnd = 0;
                         result = mScintilla.SearchInTarget(from);
                     }
                 }
-                else
-                {
+                else {
                     mScintilla.TargetWholeDocument();
                     result = mScintilla.SearchInTarget(from);
                 }
             }
-            if (result != -1)
-            {
+            if (result != -1) {
                 //mScintilla.ClearSelections();
                 mScintilla.ReplaceTarget(to);
 
-                if (selectedText)
-                {
+                if (selectedText) {
                     //mScintilla.Targ
                 }
-                else
-                {
+                else {
                     mScintilla.SelectionStart = mScintilla.TargetStart;
                     mScintilla.SelectionEnd = mScintilla.TargetEnd;
 
@@ -1538,15 +1329,12 @@ namespace DevCpp.Editor
             return false;
         }
 
-        public int ReplaceAll(string from, string to, bool caseSensitive, bool wholeWord, bool selectedText)
-        {
+        public int ReplaceAll(string from, string to, bool caseSensitive, bool wholeWord, bool selectedText) {
             int i = 0;
             bool replaced = false;
-            while (true)
-            {
+            while (true) {
                 replaced = Replace(from, to, caseSensitive, wholeWord, true, selectedText, false);
-                if (replaced == false)
-                {
+                if (replaced == false) {
                     break;
                 }
                 i++;
@@ -1554,36 +1342,30 @@ namespace DevCpp.Editor
             return i;
         }
 
-        public void ClearErrorMarkers()
-        {
-            if (mMarkedErrorLine != -1)
-            {
+        public void ClearErrorMarkers() {
+            if (mMarkedErrorLine != -1) {
                 Line line = mScintilla.Lines[mMarkedErrorLine];
 
                 // check if marked line has already an error marker
                 uint mask = (uint)1 << MARKER_ERRORLINE_IMAGE;
-                if ((line.MarkerGet() & mask) > 0)
-                {
+                if ((line.MarkerGet() & mask) > 0) {
                     line.MarkerDelete(MARKER_ERRORLINE_IMAGE);
                     line.MarkerDelete(MARKER_ERRORLINE_BACKGROUND);
                 }
             }
         }
 
-        public void ToggleErrorLine(int lineNumber)
-        {
+        public void ToggleErrorLine(int lineNumber) {
             Line line = mScintilla.Lines[mMarkedErrorLine];
 
             // avoid duplicate set error line marker
-            if (mMarkedErrorLine != -1 && lineNumber - 1 != mMarkedErrorLine)
-            {
+            if (mMarkedErrorLine != -1 && lineNumber - 1 != mMarkedErrorLine) {
                 line.MarkerDelete(MARKER_ERRORLINE_IMAGE);
                 line.MarkerDelete(MARKER_ERRORLINE_BACKGROUND);
             }
             // check if current line has already an error marker; if so, just return
             uint mask = (uint)1 << MARKER_ERRORLINE_IMAGE;
-            if ((line.MarkerGet() & mask) > 0)
-            {
+            if ((line.MarkerGet() & mask) > 0) {
                 return;
             }
 
@@ -1596,20 +1378,17 @@ namespace DevCpp.Editor
             mMarkedErrorLine = lineNumber - 1;
         }
 
-        public void ToggleBackstackMarkerCurrentLine(int lineNumber)
-        {
+        public void ToggleBackstackMarkerCurrentLine(int lineNumber) {
             Line line = mScintilla.Lines[lineNumber - 1];
 
             // check if current line has already a backstack current line marker; if so, remove it and return
             uint mask = (uint)1 << MARKER_BACKTRACE_CURRENT_LINE_IMAGE;
-            if ((line.MarkerGet() & mask) > 0)
-            {
+            if ((line.MarkerGet() & mask) > 0) {
                 line.MarkerDelete(MARKER_BACKTRACE_CURRENT_LINE_IMAGE);
                 line.MarkerDelete(MARKER_BACKTRACE_CURRENT_LINE_BACKGROUND);
 
                 // check if we have a previous breakpoint marker set
-                if (mUnit.Breakpoints.Contains(lineNumber))
-                {
+                if (mUnit.Breakpoints.Contains(lineNumber)) {
                     // if so, then restore
                     line.MarkerAdd(MARKER_BREAKPOINT_SET_IMAGE);
                     line.MarkerAdd(MARKER_BREAKPOINT_SET_BACKGROUND);
@@ -1635,20 +1414,17 @@ namespace DevCpp.Editor
             GoToLine(lineNumber);
         }
 
-        private void ToggleBackstackMarker(int lineNumber)
-        {
+        private void ToggleBackstackMarker(int lineNumber) {
             Line line = mScintilla.Lines[lineNumber - 1];
 
             // check if current line has already a backstack marker; if so, remove it and return
             uint mask = (uint)1 << MARKER_BACKTRACE_IMAGE;
-            if ((line.MarkerGet() & mask) > 0)
-            {
+            if ((line.MarkerGet() & mask) > 0) {
                 line.MarkerDelete(MARKER_BACKTRACE_IMAGE);
                 line.MarkerDelete(MARKER_BACKTRACE_BACKGROUND);
 
                 // check if we have a previous breakpoint marker set
-                if (mUnit.Breakpoints.Contains(lineNumber))
-                {
+                if (mUnit.Breakpoints.Contains(lineNumber)) {
                     // if so, then restore
                     line.MarkerAdd(MARKER_BREAKPOINT_SET_IMAGE);
                     line.MarkerAdd(MARKER_BREAKPOINT_SET_BACKGROUND);
@@ -1668,8 +1444,7 @@ namespace DevCpp.Editor
             GoToLine(lineNumber);
         }
 
-        private void ToggleBreakpoint(int lineNumber, bool active = false, bool invalid = false)
-        {
+        private void ToggleBreakpoint(int lineNumber, bool active = false, bool invalid = false) {
             // check for empty line
             Line line = mScintilla.Lines[lineNumber - 1];
 
@@ -1677,29 +1452,25 @@ namespace DevCpp.Editor
 
             // check if current line has already a breakpoint marker; if so, remove it and return
             mask = (uint)1 << MARKER_BREAKPOINT_SET_IMAGE;
-            if ((line.MarkerGet() & mask) > 0)
-            {
+            if ((line.MarkerGet() & mask) > 0) {
                 line.MarkerDelete(MARKER_BREAKPOINT_SET_IMAGE);
                 line.MarkerDelete(MARKER_BREAKPOINT_SET_BACKGROUND);
                 return;
             }
 
             mask = (uint)1 << MARKER_BREAKPOINT_INVALID_IMAGE;
-            if ((line.MarkerGet() & mask) > 0)
-            {
+            if ((line.MarkerGet() & mask) > 0) {
                 line.MarkerDelete(MARKER_BREAKPOINT_INVALID_IMAGE);
                 line.MarkerDelete(MARKER_BREAKPOINT_BACKGROUND);
                 return;
             }
 
             mask = (uint)1 << MARKER_BREAKPOINT_IMAGE;
-            if ((line.MarkerGet() & mask) > 0)
-            {
+            if ((line.MarkerGet() & mask) > 0) {
                 line.MarkerDelete(MARKER_BREAKPOINT_IMAGE);
 
                 var markerHandle = mBreakpointMarkers.FirstOrDefault(h => h.Value == lineNumber);
-                if (markerHandle.Key != null)
-                {
+                if (markerHandle.Key != null) {
                     mBreakpointMarkers.Remove((MarkerHandle)markerHandle.Key);
                 }
 
@@ -1707,19 +1478,16 @@ namespace DevCpp.Editor
                 return;
             }
 
-            if (active)
-            {
+            if (active) {
                 // otherwise, set line marker
                 line.MarkerAdd(MARKER_BREAKPOINT_SET_IMAGE);
                 line.MarkerAdd(MARKER_BREAKPOINT_SET_BACKGROUND);
             }
-            else if (invalid)
-            {
+            else if (invalid) {
                 line.MarkerAdd(MARKER_BREAKPOINT_INVALID_IMAGE);
                 line.MarkerAdd(MARKER_BREAKPOINT_BACKGROUND);
             }
-            else
-            {
+            else {
                 // otherwise, set line marker
                 MarkerHandle handle = line.MarkerAdd(MARKER_BREAKPOINT_IMAGE);
                 mBreakpointMarkers.Add(handle, lineNumber);
@@ -1728,33 +1496,26 @@ namespace DevCpp.Editor
             }
         }
 
-        public List<Bookmark> GetBookmarks()
-        {
+        public List<Bookmark> GetBookmarks() {
             List<Bookmark> b = new List<Bookmark>();
-            for (int i = 0; i < mBookmarks.Length; i++)
-            {
-                if (mBookmarks[i] != null)
-                {
+            for (int i = 0; i < mBookmarks.Length; i++) {
+                if (mBookmarks[i] != null) {
                     b.Add(new Bookmark(i, mBookmarks[i].Number));
                 }
-                else
-                {
+                else {
                     b.Add(new Bookmark(i, -1));
                 }
             }
             return b;
         }
 
-        public void ToggleBookmark(Bookmark bookmark)
-        {
-            if (bookmark != null && (bookmark.Number < 0 || bookmark.Number >= 9))
-            {
+        public void ToggleBookmark(Bookmark bookmark) {
+            if (bookmark != null && (bookmark.Number < 0 || bookmark.Number >= 9)) {
                 return;
             }
             int number = bookmark.Number;
 
-            if (mBookmarks[number] == null)
-            {
+            if (mBookmarks[number] == null) {
                 mScintilla.Markers[number].Symbol = MarkerSymbol.RgbaImage;
                 mScintilla.Markers[number].DefineRgbaImage(new Bitmap(mBitmaps[number])); // TODO: do we need to create a new Bitmap??
 
@@ -1763,13 +1524,10 @@ namespace DevCpp.Editor
 
                 mBookmarks[number] = bookmark;
             }
-            else
-            {
-                if (bookmark != null)
-                {
+            else {
+                if (bookmark != null) {
                     int line = bookmark.Line;
-                    if (line != -1)
-                    {
+                    if (line != -1) {
                         mScintilla.Lines[line - 1].MarkerDelete(number);
                         mBookmarks[number] = null;
                     }
@@ -1777,123 +1535,100 @@ namespace DevCpp.Editor
             }
         }
 
-        public void GotoBookmark(int number)
-        {
-            if (number < 0 || number >= 9)
-            {
+        public void GotoBookmark(int number) {
+            if (number < 0 || number >= 9) {
                 return;
             }
-            if (mBookmarks[number] == null)
-            {
+            if (mBookmarks[number] == null) {
                 return;
             }
             int line = mBookmarks[number].Line;
             GoToLine(line);
         }
 
-        public void SetHighlightCurrentLine(bool show)
-        {
+        public void SetHighlightCurrentLine(bool show) {
             mScintilla.CaretLineVisible = show;
         }
 
-        public void SetHighlightCurrentLineColor(Color color)
-        {
+        public void SetHighlightCurrentLineColor(Color color) {
             mScintilla.CaretLineBackColor = color;
         }
 
-        public void ShowMatchBraces(bool show)
-        {
+        public void ShowMatchBraces(bool show) {
             mBraceMatching = show;
         }
 
-        public void SetTabSize(int size)
-        {
+        public void SetTabSize(int size) {
             mScintilla.TabWidth = size;
         }
 
-        public void SetIndentSize(int size)
-        {
+        public void SetIndentSize(int size) {
             mScintilla.IndentWidth = size;
         }
 
-        public void UseTabCharacter(bool useTabs)
-        {
+        public void UseTabCharacter(bool useTabs) {
             mScintilla.UseTabs = useTabs;
         }
 
-        public void SetSmartTab(bool smartTab)
-        {
+        public void SetSmartTab(bool smartTab) {
             mSmartTabs = smartTab;
         }
 
-        public void BackspaceUnindents(bool bsUnindents)
-        {
+        public void BackspaceUnindents(bool bsUnindents) {
             var backspaceUnindents = (bsUnindents ? new IntPtr(1) : IntPtr.Zero);
             mScintilla.DirectMessage(2262 /*SCI_SETBACKSPACEUNINDENTS*/, backspaceUnindents, IntPtr.Zero);
         }
 
-        public void ShowHiddenLineCharacters(bool showHiddenLineCharacters)
-        {
+        public void ShowHiddenLineCharacters(bool showHiddenLineCharacters) {
             mScintilla.ViewWhitespace = showHiddenLineCharacters ? WhitespaceMode.VisibleAlways : WhitespaceMode.Invisible;
         }
 
-        public void AutoIndent(bool autoIndent)
-        {
+        public void AutoIndent(bool autoIndent) {
             mAutoIndent = autoIndent;
         }
 
-        public void SetGutter(bool visible, bool codeFolding, bool lineNumbers)
-        {
+        public void SetGutter(bool visible, bool codeFolding, bool lineNumbers) {
             // bookmarks margin is always visible, at least for now
             // and error markers margin is always visible too
             mScintilla.Margins[MARGIN_LINENUMBERS].Width = lineNumbers ? 32 /* fixed width */ : 0;
             mScintilla.Margins[MARGIN_CODE_FOLDING].Width = codeFolding ? 12 /* fixed width */ : 0;
         }
 
-        public void SetGutterFont(Font font)
-        {
+        public void SetGutterFont(Font font) {
             mScintilla.Styles[Style.LineNumber].Font = font.Name;
             mScintilla.Styles[Style.LineNumber].SizeF = font.Size;
         }
 
-        public void SetLineNumbers(bool show)
-        {
+        public void SetLineNumbers(bool show) {
             mAutoWidth = true;
-            if (show && mAutoWidth)
-            {
+            if (show && mAutoWidth) {
                 int len = mScintilla.Lines.Count.ToString().Length;
                 const int padding = 2;
                 int pixels = mScintilla.TextWidth(Style.LineNumber, new string('9', len + 1)) + padding;
                 mScintilla.Margins[MARGIN_LINENUMBERS].Width = 32;//pixels;
                 return;
             }
-            else
-            {
+            else {
                 mScintilla.Margins[MARGIN_LINENUMBERS].Width = 0;
             }
         }
 
-        public void ShowRightMargin(bool show, int column, Color color)
-        {
+        public void ShowRightMargin(bool show, int column, Color color) {
             mScintilla.EdgeMode = show == true ? ScintillaNET.EdgeMode.Line :
                                                                             ScintillaNET.EdgeMode.None;
             mScintilla.EdgeColor = color;
             mScintilla.EdgeColumn = column;
         }
 
-        public void SetCursorPastEof(bool cursorPastEof)
-        {
+        public void SetCursorPastEof(bool cursorPastEof) {
             mScintilla.EndAtLastLine = !cursorPastEof;
         }
 
-        public void SetCodeCompletion(bool enable, List<string> items)
-        {
-            if (mUnit.IsReadOnly)
-            {
+        public void SetCodeCompletion(bool enable, List<string> items) {
+            if (mUnit.IsReadOnly) {
                 return;
             }
-            if (enable == false)
-            { // disable auto-complete
+            if (enable == false) { // disable auto-complete
                 mAutoComplete.AutoPopup = false;
                 mAutoComplete.SetAutocompleteItems(new string[] { });
                 return;
@@ -1904,15 +1639,12 @@ namespace DevCpp.Editor
 
             List<AutocompleteItem> autoCompleteItems = new List<AutocompleteItem>();
 
-            foreach (var item in DefaultCodeCompletionCollection.GetDefaultCodeCompletionCollection())
-            {
+            foreach (var item in DefaultCodeCompletionCollection.GetDefaultCodeCompletionCollection()) {
                 autoCompleteItems.Add(new AutocompleteItem(item) { ImageIndex = 0 });
             }
 
-            if (items != null)
-            {
-                foreach (var item in items)
-                {
+            if (items != null) {
+                foreach (var item in items) {
                     autoCompleteItems.Add(new AutocompleteItem(item) { ImageIndex = 1 });
                 }
             }
@@ -1920,8 +1652,7 @@ namespace DevCpp.Editor
             mAutoComplete.SetAutocompleteItems(autoCompleteItems.OrderBy(w => w.Text).ToList<AutocompleteItem>());
         }
 
-        public void SetTextFont(Font font)
-        {
+        public void SetTextFont(Font font) {
             mScintilla.Lexer = Lexer.Cpp;
             mScintilla.Styles[32].Font = font.Name;
             mScintilla.Styles[34].Font = font.Name;
@@ -1948,23 +1679,19 @@ namespace DevCpp.Editor
             mScintilla.Font = font;
         }
 
-        public void SetOvertype(bool overtype)
-        {
+        public void SetOvertype(bool overtype) {
             mScintilla.Overtype = overtype;
             ApplyCaretFormat(overtype == true ? CaretFormatEnum.Block : CaretFormatEnum.Line);
         }
 
-        public void SetCaretFormat(CaretFormatEnum insert, CaretFormatEnum overtype)
-        {
+        public void SetCaretFormat(CaretFormatEnum insert, CaretFormatEnum overtype) {
             mInsertCaret = insert;
             mOvertypeCaret = overtype;
             ApplyCaretFormat(insert);
         }
 
-        private void ApplyCaretFormat(CaretFormatEnum caret)
-        {
-            switch (caret)
-            {
+        private void ApplyCaretFormat(CaretFormatEnum caret) {
+            switch (caret) {
                 case CaretFormatEnum.Block:
                     mScintilla.CaretStyle = CaretStyle.Block;
                     break;
@@ -1980,14 +1707,11 @@ namespace DevCpp.Editor
             }
         }
 
-        public void SetTheme(EditorTheme theme)
-        {
-            if (theme == null)
-            {
+        public void SetTheme(EditorTheme theme) {
+            if (theme == null) {
                 EditorThemeHelper.ResetTheme(mScintilla);
             }
-            else
-            {
+            else {
                 EditorThemeHelper.ApplyTheme(mScintilla, theme);
 
                 SyntaxType space = (SyntaxType)theme.SyntaxTypeCollection.First(s => s.Type == SyntaxTypeEnum.Space);
@@ -1998,16 +1722,13 @@ namespace DevCpp.Editor
             }
         }
 
-        public void SetPreprocessorDefinitions(string[] definitions)
-        {
-            if (definitions == null)
-            {
+        public void SetPreprocessorDefinitions(string[] definitions) {
+            if (definitions == null) {
                 return;
             }
 
             StringBuilder sb = new StringBuilder();
-            foreach (string define in definitions)
-            {
+            foreach (string define in definitions) {
                 sb.Append(define).Append(" ");
             }
             mScintilla.SetKeywords(4, sb.ToString());

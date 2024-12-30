@@ -20,6 +20,7 @@ namespace DevCpp.UI.Dialogs {
         private BindingSource mBindingThemes = new BindingSource();
         private BindingSource mBindingSyntaxTypes = new BindingSource();
         private BindingList<EditorTheme> mThemesCollection;
+        private Collection<CodeSnippet> mSnippetsCollection;
         private DevCpp.Configuration.Editor mConfig;
         private EditorTheme mTheme;
         private Font mFont;
@@ -75,7 +76,7 @@ namespace DevCpp.UI.Dialogs {
             mThemesCollection = new BindingList<EditorTheme>();
 
             // load user defined themes, if any
-            foreach (EditorTheme theme in mConfig.ThemeCollection) {
+            foreach (EditorTheme theme in mConfig.Themes) {
                 // checks for duplicated themes (by Name)
                 if (mThemesCollection.Any(t => t.Name == theme.Name)) {
                     continue;
@@ -130,6 +131,27 @@ namespace DevCpp.UI.Dialogs {
             UnderlineCheckBox.DataBindings.Add("Checked", mBindingSyntaxTypes, "IsUnderline");
             ForegroundColorPicker.DataBindings.Add("Color", mBindingSyntaxTypes, "Foreground");
             BackgroundColorPicker.DataBindings.Add("Color", mBindingSyntaxTypes, "Background");
+
+            CodeSnippet[] array = new CodeSnippet[mConfig.CodeSnippets.Count];
+            mConfig.CodeSnippets.CopyTo(array, 0);
+            mSnippetsCollection = new Collection<CodeSnippet>(array.ToList());
+
+            // Add readonly code snippets
+            int i = 0;
+            foreach (CodeSnippet snippet in DefaultCodeSnippets.GetReadOnlyCodeSnippets()) {
+                mSnippetsCollection.Insert(i++, snippet);
+            }
+
+            foreach (CodeSnippet snippet in mSnippetsCollection) {
+                ListViewItem row = new ListViewItem(snippet.MenuEntry);
+                row.SubItems.Add(snippet.Section.ToString());
+                row.SubItems.Add(snippet.Description);
+                row.Tag = snippet;
+                SnippetsListView.Items.Add(row);
+            }
+            if (SnippetsListView.Items.Count > 0) {
+                SnippetsListView.Items[0].Selected = true;
+            }
 
             AutoIndentCheckBox.DataBindings.Add("Checked", mConfig, "AutoIndent");
             BackspaceUnindentsCheckBox.DataBindings.Add("Checked", mConfig, "BackspaceUnindents");
@@ -191,6 +213,31 @@ namespace DevCpp.UI.Dialogs {
 #if DEBUG
             CodeFormattingSampleScintilla.ViewWhitespace = WhitespaceMode.VisibleAlways;
 #endif
+            AutoSaveEnabledCheckBox.DataBindings.Add("Checked", mConfig.AutoSave, "Enabled");
+            IntervalNumericUpDown.DataBindings.Add("Value", mConfig.AutoSave, "Interval");
+
+            // let's do the manual "binding" for the radio buttons
+            switch (mConfig.AutoSave.Mode) {
+                case AutoSaveModeEnum.CurrentOpenFile:
+                    SaveCurrentFileRadioButton.Checked = true;
+                    break;
+                case AutoSaveModeEnum.AllOpenFiles:
+                    SaveOpenFilesRadioButton.Checked = true;
+                    break;
+            }
+
+            switch (mConfig.AutoSave.Format) {
+                case AutoSaveFormatEnum.Original:
+                    KeepOriginalFilenameRadioButton.Checked = true;
+                    break;
+                case AutoSaveFormatEnum.UnixTimestamp:
+                    AppendUnixTimestampRadioButton.Checked = true;
+                    break;
+                case AutoSaveFormatEnum.FormattedTimestamp:
+                    AppendFormattedTimestampRadioButton.Checked = true;
+                    break;
+            }
+            AutoSaveEnabledCheckBoxCheckedChangedEvent(this, EventArgs.Empty);
         }
 
         public DevCpp.Configuration.Editor EditorConfig {
@@ -201,13 +248,37 @@ namespace DevCpp.UI.Dialogs {
 
         private void OKButtonClickEvent(object sender, EventArgs e) {
             // themes setup
-            mConfig.ThemeCollection.Clear();
+            mConfig.Themes.Clear();
 
             foreach (EditorTheme theme in mThemesCollection) {
                 if (theme.IsCustomized) {
-                    mConfig.ThemeCollection.Add(theme);
+                    mConfig.Themes.Add(theme);
                 }
             }
+            mConfig.CodeSnippets.Clear();
+            foreach (CodeSnippet snippet in mSnippetsCollection) {
+                if (!snippet.ReadOnly) {
+                    mConfig.CodeSnippets.Add(snippet);
+                }
+            }
+
+            if (SaveCurrentFileRadioButton.Checked == true) {
+                mConfig.AutoSave.Mode = AutoSaveModeEnum.CurrentOpenFile;
+            }
+            else if (SaveOpenFilesRadioButton.Checked == true) {
+                mConfig.AutoSave.Mode = AutoSaveModeEnum.AllOpenFiles;
+            }
+
+            if (KeepOriginalFilenameRadioButton.Checked == true) {
+                mConfig.AutoSave.Format = AutoSaveFormatEnum.Original;
+            }
+            else if (AppendUnixTimestampRadioButton.Checked == true) {
+                mConfig.AutoSave.Format = AutoSaveFormatEnum.UnixTimestamp;
+            }
+            else if (AppendFormattedTimestampRadioButton.Checked == true) {
+                mConfig.AutoSave.Format = AutoSaveFormatEnum.FormattedTimestamp;
+            }
+
             DialogResult = DialogResult.OK;
         }
 
@@ -215,11 +286,30 @@ namespace DevCpp.UI.Dialogs {
             DialogResult = System.Windows.Forms.DialogResult.Cancel;
         }
 
+        private void InsertButtonClickEvent(object sender, EventArgs e) {
+            CodeSnippetDialog dialog = new CodeSnippetDialog();
+            dialog.EditorFont = mFont;
+            dialog.Theme = mTheme;
+
+            if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK) {
+                CodeSnippet snippet = dialog.CodeSnippet;
+                ListViewItem row = new ListViewItem(snippet.MenuEntry);
+                row.SubItems.Add(snippet.Section.ToString());
+                row.SubItems.Add(snippet.Description);
+                row.Tag = snippet;
+                SnippetsListView.Items.Add(row);
+                mSnippetsCollection.Add(snippet);
+
+                SnippetsListView.Items[row.Index].Selected = true;
+                SnippetsListView.Focus();
+            }
+        }
+
         private void DefaultCodeCheckedChangedEvent(object sender, EventArgs e) {
             DefaultCodeScintilla.Enabled = DefaultCodeCheckBox.Checked;
             if (DefaultCodeCheckBox.Checked == true) {
                 DefaultCodeScintilla.Enabled = true;
-                EditorThemeHelper.ResetTheme(DefaultCodeScintilla);
+                EditorThemeHelper.ApplyTheme(DefaultCodeScintilla, mTheme);
             }
             else {
                 DefaultCodeScintilla.Styles[Style.Default].BackColor = SystemColors.Control;
@@ -227,6 +317,79 @@ namespace DevCpp.UI.Dialogs {
 
                 DefaultCodeScintilla.StyleClearAll();
                 DefaultCodeScintilla.Enabled = false;
+            }
+        }
+
+        private void EditButtonClickEvent(object sender, EventArgs e) {
+            if (SnippetsListView.SelectedItems.Count > 0) {
+                ListView.SelectedIndexCollection selection =
+                    SnippetsListView.SelectedIndices;
+                if (selection.Count > 0) {
+                    ListViewItem edited = SnippetsListView.Items[selection[0]];
+                    CodeSnippet snippet = new CodeSnippet();
+                    snippet.MenuEntry = edited.Text;
+                    snippet.Section = Int32.Parse(edited.SubItems[1].Text);
+                    snippet.Description = edited.SubItems[2].Text;
+                    snippet.Code = CodeSnippetScintilla.Text;
+
+                    CodeSnippetDialog dialog = new CodeSnippetDialog();
+                    dialog.EditorFont = mFont;
+                    dialog.Theme = mTheme;
+                    dialog.CodeSnippet = snippet;
+
+                    if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK) {
+                        CodeSnippet s = dialog.CodeSnippet;
+                        ListViewItem item = new ListViewItem(s.MenuEntry);
+                        item.SubItems.Add(s.Section.ToString());
+                        item.SubItems.Add(s.Description);
+                        item.Tag = s;
+
+                        mSnippetsCollection.RemoveAt(selection[0]);
+                        SnippetsListView.Items.RemoveAt(selection[0]);
+                        ListViewItem i = SnippetsListView.Items.Add(item);
+                        mSnippetsCollection.Add(s);
+                        SnippetsListView.Items[i.Index].Selected = true;
+                        SnippetsListView.Focus();
+                    }
+                }
+            }
+        }
+
+        private void RemoveButtonClickEvent(object sender, EventArgs e) {
+            ListView.SelectedIndexCollection selection =
+                SnippetsListView.SelectedIndices;
+            if (selection.Count > 0) {
+                CodeSnippet codeSnippet = (CodeSnippet)SnippetsListView.Items[selection[0]].Tag;
+                if (codeSnippet.ReadOnly) {
+                    return;
+                }
+                mSnippetsCollection.RemoveAt(selection[0]);
+                SnippetsListView.Items.RemoveAt(selection[0]);
+                SnippetsListView.Focus();
+            }
+        }
+
+        private void SnippetsListViewSelectedIndexChangedEvent(object sender, EventArgs e) {
+            if (SnippetsListView.SelectedIndices.Count > 0) {
+                ListViewItem row = SnippetsListView.SelectedItems[0];
+                if (((CodeSnippet)row.Tag).ReadOnly) {
+                    EditButton.Enabled = false;
+                    DeleteButton.Enabled = false;
+                }
+                else {
+                    EditButton.Enabled = true;
+                    DeleteButton.Enabled = true;
+                }
+                CodeSnippetScintilla.ReadOnly = false;
+                CodeSnippetScintilla.Text = ((CodeSnippet)row.Tag).Code;
+                CodeSnippetScintilla.ReadOnly = true;
+            }
+            else {
+                EditButton.Enabled = false;
+                DeleteButton.Enabled = false;
+                CodeSnippetScintilla.ReadOnly = false;
+                CodeSnippetScintilla.Text = String.Empty;
+                CodeSnippetScintilla.ReadOnly = true;
             }
         }
 
@@ -357,6 +520,9 @@ namespace DevCpp.UI.Dialogs {
                 return;
             }
             EditorThemeHelper.ApplyTheme(CodeSampleScintilla, theme);
+            EditorThemeHelper.ApplyTheme(DefaultCodeScintilla, theme);
+            EditorThemeHelper.ApplyTheme(CodeSnippetScintilla, theme);
+            EditorThemeHelper.ApplyTheme(CodeFormattingSampleScintilla, theme);
         }
 
         private void ApplyFont() {
@@ -379,6 +545,7 @@ namespace DevCpp.UI.Dialogs {
 
             EditorThemeHelper.ApplyFont(CodeSampleScintilla, mFont);
             EditorThemeHelper.ApplyFont(DefaultCodeScintilla, mFont);
+            EditorThemeHelper.ApplyFont(CodeSnippetScintilla, mFont);
             EditorThemeHelper.ApplyFont(CodeFormattingSampleScintilla, mFont);
         }
 
@@ -489,8 +656,6 @@ namespace DevCpp.UI.Dialogs {
             HighlightCurrentLineCheckBoxCheckedChangedEvent(this, null);
             UseSyntaxHighlightingCheckBoxCheckedChangedEvent(this, null);
             IndentClassesCheckBoxCheckedChangedEvent(this, null);
-            //IndentClassesCheckBox.DataBindings["Checked"].WriteValue(); // force update
-
         }
 
         private void CodeCompletionCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
@@ -576,48 +741,51 @@ namespace DevCpp.UI.Dialogs {
             }
         }
 
-        private bool a = false;
-
 		private void UseTabsCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
-/*            Console.WriteLine("use tabs start = " + a);
-            if (a) {
-                a = false;
-                return;
-            }*/
-
             if (UseTabsCheckBox.Checked) {
                 if (SmartTabCheckBox.Checked) {
-                    a = true;
-                    Console.WriteLine("use tabs before check");
                     mConfig.SmartTab = false;
-                    //SmartTabCheckBox.Checked = false;
-                    Console.WriteLine("use tabs after check");
                 }
             }
-            Console.WriteLine("use tabs end");
         }
 
 		private void SmartTabCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
-/*            Console.WriteLine("smart tab start = " + a);
-            if (a) {
-                a = false;
-                return;
-            }*/
-
             if (SmartTabCheckBox.Checked) {
                 if (UseTabsCheckBox.Checked) {
-                    a = true;
-                    Console.WriteLine("smart tab before check");
                     mConfig.UseTabs = false;
-                    //UseTabsCheckBox.Checked = false;
-                    Console.WriteLine("smart tab after check");
                 }
             }
-            Console.WriteLine("smart tab end");
         }
 
         private void MaxLineLengthCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
             MaxLineLengthNumericUpDown.Enabled = MaxLineLengthCheckBox.Checked;
 		}
-	}
+
+        private void AutoSaveEnabledCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
+            AutoSaveOptionsGroupBox.Enabled = AutoSaveEnabledCheckBox.Checked;
+        }
+
+        private void UpdateSampleFilename() {
+            string filename = "main";
+            if (KeepOriginalFilenameRadioButton.Checked) {
+                filename += ".cpp";
+            }
+            else if (AppendUnixTimestampRadioButton.Checked) {
+                filename += "." + UnixTimeNow().ToString() + ".cpp";
+            }
+            else {
+                filename += "." + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".cpp";
+            }
+            SampleFilenameTextBox.Text = filename;
+        }
+
+        private long UnixTimeNow() {
+            var timeSpan = (DateTime.Now - new DateTime(1970, 1, 1, 0, 0, 0));
+            return (long)timeSpan.TotalSeconds;
+        }
+
+        private void SaveFormatRadioButtonCheckedChangedEvent(object sender, EventArgs e) {
+            UpdateSampleFilename();
+        }
+    }
 }

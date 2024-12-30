@@ -23,6 +23,11 @@ namespace DevCpp.UI.Views {
             OutputTextBox.ScrollToCaret();
         }
 
+        public override void Clear() {
+            base.Clear();
+            OutputTextBox.Clear();
+        }
+
         private void ClearAllMenuClickEvent(object sender, EventArgs e) {
             OutputTextBox.Clear();
         }

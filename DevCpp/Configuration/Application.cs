@@ -34,6 +34,7 @@ namespace DevCpp.Configuration {
         private bool mShowDebugWarning = true;
 
         private Collection<FileAssociation> mFileAssociations = new Collection<FileAssociation>();
+        private Collection<ExternalProgram> mExternalPrograms = new Collection<ExternalProgram>();
         private MRUCollection mHistoryProjects = new MRUCollection();
         private MRUCollection mHistoryFiles = new MRUCollection();
 
@@ -273,6 +274,16 @@ namespace DevCpp.Configuration {
             }
         }
 
+        [DataMember(Name = "ExternalPrograms")]
+        public Collection<ExternalProgram> ExternalPrograms {
+            get {
+                return mExternalPrograms;
+            }
+            set {
+                mExternalPrograms = value;
+            }
+        }
+
         [OnDeserializing]
         private void OnDeserializing(StreamingContext context) {
             if (mHistoryProjects == null) {
@@ -280,6 +291,9 @@ namespace DevCpp.Configuration {
             }
             if (mHistoryFiles == null) {
                 mHistoryFiles = new MRUCollection();
+            }
+            if (mExternalPrograms == null) {
+                mExternalPrograms = new Collection<ExternalProgram>();
             }
             mFileAssociations = new Collection<FileAssociation>();
             mToolbars = new Collection<Toolbar>();

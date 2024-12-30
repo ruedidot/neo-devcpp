@@ -130,6 +130,25 @@
   <data name="OpenToolStripContextMenuItem.Text" xml:space="preserve">
     <value>Open</value>
   </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="NoExternalProgramToolStripMenuItem.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="NoExternalProgramToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>189, 22</value>
+  </data>
+  <data name="NoExternalProgramToolStripMenuItem.Text" xml:space="preserve">
+    <value>No External Programs</value>
+  </data>
+  <data name="toolStripMenuItem35.Size" type="System.Drawing.Size, System.Drawing">
+    <value>186, 6</value>
+  </data>
+  <data name="ChooseToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>189, 22</value>
+  </data>
+  <data name="ChooseToolStripMenuItem.Text" xml:space="preserve">
+    <value>Choose...</value>
+  </data>
   <data name="OpenWithToolStripContextMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>193, 22</value>
   </data>
@@ -203,7 +222,6 @@
   <data name="HelpProvider.HelpNamespace" xml:space="preserve">
     <value>Help\Neo Dev-C++.chm</value>
   </data>
-  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="CommonContextMenu.ShowHelp" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -224,7 +242,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAADO
-        CQAAAk1TRnQBSQFMAgEBBAEAAawBJQGsASUBEAEAARABAAT/AREBAAj/AUIBTQE2BwABNgMAASgDAAFA
+        CQAAAk1TRnQBSQFMAgEBBAEAAdwBJQHcASUBEAEAARABAAT/AREBAAj/AUIBTQE2BwABNgMAASgDAAFA
         AwABIAMAAQEBAAEQBgABEP8A/wD/AP8A/wD/AP8A/wAaAAH3AV4B9wFeAfcBXgH3AV4B9wFeAfcBXgH3
         AV4B9wFeAfcBXgH3AV4B9wFeAfcBXgH3AV4B9wFeAfcBXgH3AV6AAAHGARgBPwEzAT8BTwE/AU8BPwFP
         AT8BTwYAAcYBGAHzAX8B8wF/AfMBfwHsAX8B7AF/EAABjAF9AUoBaQFKAWkBSgFpAUoBaQFKAWkBSgFp
@@ -567,6 +585,12 @@
   </data>
   <data name="toolStripMenuItem17.Size" type="System.Drawing.Size, System.Drawing">
     <value>195, 6</value>
+  </data>
+  <data name="InsertPlaceholderMenu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>196, 22</value>
+  </data>
+  <data name="InsertPlaceholderMenu.Text" xml:space="preserve">
+    <value>InsertPlaceholderMenu</value>
   </data>
   <data name="InsertCodeSnippetMenu.Size" type="System.Drawing.Size, System.Drawing">
     <value>198, 22</value>
@@ -1907,6 +1931,12 @@
   <data name="NewDropDownButton.ToolTipText" xml:space="preserve">
     <value>New project, source or resource file</value>
   </data>
+  <data name="InsertPlaceholderDropDownMenu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>253, 22</value>
+  </data>
+  <data name="InsertPlaceholderDropDownMenu.Text" xml:space="preserve">
+    <value>InsertPlaceholderDropDownMenu</value>
+  </data>
   <data name="InsertCodeSnippetDropDownButton.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Magenta</value>
   </data>
@@ -2470,6 +2500,12 @@
   </data>
   <data name="toolStripMenuItem36.Size" type="System.Drawing.Size, System.Drawing">
     <value>179, 6</value>
+  </data>
+  <data name="InsertPlaceholderContextMenu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 22</value>
+  </data>
+  <data name="InsertPlaceholderContextMenu.Text" xml:space="preserve">
+    <value>InsertPlaceholderContextMenu</value>
   </data>
   <data name="InsertCodeSnippetContextMenu.Size" type="System.Drawing.Size, System.Drawing">
     <value>182, 22</value>
@@ -3162,6 +3198,24 @@
   <data name="&gt;&gt;OpenWithToolStripContextMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;NoExternalProgramToolStripMenuItem.Name" xml:space="preserve">
+    <value>NoExternalProgramToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;NoExternalProgramToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;toolStripMenuItem35.Name" xml:space="preserve">
+    <value>toolStripMenuItem35</value>
+  </data>
+  <data name="&gt;&gt;toolStripMenuItem35.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ChooseToolStripMenuItem.Name" xml:space="preserve">
+    <value>ChooseToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;ChooseToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;NewFileToolStripContextMenuItem.Name" xml:space="preserve">
     <value>NewFileToolStripContextMenuItem</value>
   </data>
@@ -3478,6 +3532,12 @@
     <value>InsertCodeSnippetMenu</value>
   </data>
   <data name="&gt;&gt;InsertCodeSnippetMenu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;InsertPlaceholderMenu.Name" xml:space="preserve">
+    <value>InsertPlaceholderMenu</value>
+  </data>
+  <data name="&gt;&gt;InsertPlaceholderMenu.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ToggleBookmarksMenu.Name" xml:space="preserve">
@@ -4494,6 +4554,12 @@
   <data name="&gt;&gt;InsertCodeSnippetDropDownButton.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripDropDownButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;InsertPlaceholderDropDownMenu.Name" xml:space="preserve">
+    <value>InsertPlaceholderDropDownMenu</value>
+  </data>
+  <data name="&gt;&gt;InsertPlaceholderDropDownMenu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;ToogleBookmarksDropDownButton.Name" xml:space="preserve">
     <value>ToogleBookmarksDropDownButton</value>
   </data>
@@ -4786,6 +4852,12 @@
     <value>InsertCodeSnippetContextMenu</value>
   </data>
   <data name="&gt;&gt;InsertCodeSnippetContextMenu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;InsertPlaceholderContextMenu.Name" xml:space="preserve">
+    <value>InsertPlaceholderContextMenu</value>
+  </data>
+  <data name="&gt;&gt;InsertPlaceholderContextMenu.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ToogleBookmarksContextMenu.Name" xml:space="preserve">
