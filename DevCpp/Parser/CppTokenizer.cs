@@ -516,10 +516,15 @@ namespace DevCpp.Parser {
             return token;
         }
 
-        public void Tokenize(string filename) {
+        public void Tokenize(string content) {
             string token = string.Empty;
             string lastToken = string.Empty;
             bool skipBlocks = false;
+
+            mSourceCode = new char[content.Length + 1];
+            Array.Copy(content.ToCharArray(), mSourceCode, content.Length);
+            //mSourceCode[content.Length] = '\0';
+
 
             Reset();
 

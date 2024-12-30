@@ -37,6 +37,7 @@ namespace DevCpp.Parser
             }
         }
 
+        /*
         public Collection<Statement> GetAllFunctionsFromUnit(Unit unit)
         {
             Collection<Statement> statements = new Collection<Statement>();
@@ -52,5 +53,6 @@ namespace DevCpp.Parser
             }
             return statements;
         }
+        */
     }
 }

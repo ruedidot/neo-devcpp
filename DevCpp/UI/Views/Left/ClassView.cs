@@ -167,6 +167,7 @@ namespace DevCpp.UI.Views.Left
 
         private void AddMembers(TreeNode node, int parentIndex, int parentId)
         {
+            /*
             bool inherited = false;
             int from = (!mShowInheritance && parentIndex >= 0) ? parentIndex : 0;
 
@@ -267,11 +268,12 @@ namespace DevCpp.UI.Views.Left
                     }
                 }
             }
+            */
         }
 
         private void SetNodeImages(TreeNode node, Statement statement)
         {
-            bool bInherited = mShowInheritance && node.Parent != null && (((Statement) node.Parent.Tag).Id != ((Statement) node.Tag).ParentId);
+            bool bInherited = false;// mShowInheritance && node.Parent != null && (((Statement) node.Parent.Tag).Id != ((Statement) node.Tag).ParentId);
             switch(statement.StatementType)
             {
                 case StatementTypeEnum.Class:

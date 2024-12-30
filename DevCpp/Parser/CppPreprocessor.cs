@@ -1,50 +1,186 @@
-﻿using System;
+﻿using BrightIdeasSoftware;
+using DevCpp.Utils;
+using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
+using static BrightIdeasSoftware.TreeListView;
+using static DevCpp.Parser.CppPreprocessor;
 
 namespace DevCpp.Parser {
     internal class CppPreprocessor {
 
+        public bool ProcessSystemFiles {
+            get {
+                return mProcessSystemFiles;
+            }
+            set {
+                mProcessSystemFiles = value;
+            }
+        }
+        private bool mProcessSystemFiles = true;
+
+        public bool ProcessLocalFiles {
+            get {
+                return mProcessLocalFiles;
+            }
+            set {
+                mProcessLocalFiles = value;
+            }
+        }
+        private bool mProcessLocalFiles = true;
+
         private class Define {
-            public string Name { get; set; }
+            public string Name {
+                get; set;
+            }
 
-            public string Arguments { get; set; }
-            public string Value { get; set; }
+            public string Arguments {
+                get; set;
+            }
+            public string Value {
+                get; set;
+            }
 
-            public bool IsHardcoded { get; set; }
+            public bool IsHardcoded {
+                get; set;
+            }
         }
 
-        private class Include {
-            public string Filename { get; set; }
+        private class File {
+            public string Filename {
+                get; set;
+            }
 
-            public int Index { get; set; }
+            public int Index {
+                get; set;
+            }
 
-            public string Buffer { get; set; }
+            public List<string> Buffer {
+                get; set;
+            }
+        }
+
+        private class FileIncludes {
+            public string BaseFile {
+                get {
+                    return mFilename;
+                }
+                set {
+                    mFilename = value;
+                }
+            }
+            private string mFilename;
+
+            public string IncludeFiles {
+                get {
+                    return mIncludeFiles;
+                }
+                set {
+                    mIncludeFiles = value;
+                }
+            }
+            private string mIncludeFiles;
         }
 
         private int mIndex;
-        private string mBuffer;
-        private List<Include> mIncludes = new List<Include>();
+        private List<string> mBuffer;
+        private string mFilename;
+
+        private List<File> mIncludes = new List<File>();
         private List<string> mScannedFiles = new List<string>();
         private List<string> mResult = new List<string>();
         private List<Define> mDefines = new List<Define>();
         private List<Define> mHardDefines = new List<Define>();
         private List<bool> mBranchResults = new List<bool>(); // true = if, false = else>
+        private FileIncludes mCurrentIncludes;
+        private List<FileIncludes> mIncludesList = new List<FileIncludes>();
+
+        public List<string> CompilerIncludePaths {
+            get {
+                return mIncludesPaths;
+            }
+            set {
+                mIncludesPaths = value;
+            }
+        }
+        private List<string> mIncludesPaths = new List<string>();
+
+        public List<string> ProjectIncludePaths {
+            get {
+                return mProjectIncludePaths;
+            }
+            set {
+                mProjectIncludePaths = value;
+            }
+        }
+        private List<string> mProjectIncludePaths = new List<string>();
 
         private int mPreProcIndex;
 
+        private File GetInclude(int index) {
+            return mIncludes[index];
+        }
+
         private void OpenInclude(string filename) {
             if (mIncludes.Count > 0) {
-
+                mIncludes[mIncludes.Count - 1].Index = mIndex;
             }
 
-            var includeFile = new Include() { Filename = filename, Index = 0, Buffer = "" };
+            // Add the new file to the includes of the current file
+            // Only add items to the include list of the given file if the file hasn't been scanned yet
+            // The above is fixed by checking for duplicates.
+            // The proper way would be to do backtracking of files we have FINISHED scanned.
+            // These are not the same files as the ones in fScannedFiles. We have STARTED scanning these.
+            if (mCurrentIncludes != null) {
+                if (!mCurrentIncludes.IncludeFiles.Contains(filename)) {
+                    mCurrentIncludes.IncludeFiles += filename.Quote() + ",";
+                }
+            }
 
-            mScannedFiles.Add(filename);
-            mIncludes.Add(includeFile);
+            var file = new File() { Filename = filename, Index = 0, Buffer = new List<string>() };
+
+            // Don't parse stuff we have already parsed
+            if (!mScannedFiles.Contains(filename)) {
+                // Keep track of files we include here
+                // Only create new items for files we have NOT scanned yet
+                mCurrentIncludes = GetFileIncludesEntry(filename);
+                if (mCurrentIncludes == null) { // do NOT create a new item for a file that's already in the list
+                    mCurrentIncludes = new FileIncludes() { BaseFile = filename, IncludeFiles = "" };
+                    mIncludesList.Add(mCurrentIncludes);
+                }
+                // Parse ONCE
+                mScannedFiles.Add(filename);
+
+                // Only load up the file if we are allowed to parse it
+                bool isSystemFile = CppParserHelper.IsSystemHeader(filename, mIncludesPaths);
+                if ((mProcessSystemFiles && isSystemFile) || (mProcessLocalFiles && !isSystemFile)) {
+                    if (System.IO.File.Exists(filename)) {
+                        StreamReader reader = System.IO.File.OpenText(filename);
+
+                        string line = string.Empty;
+                        while ((line = reader.ReadLine()) != null) {
+                            file.Buffer.Add(line);
+                        }
+                        reader.Close();
+                    }
+                }
+            }
+            mIncludes.Add(file);
+
+            mIndex = file.Index;
+            mBuffer = file.Buffer;
+            mFilename = file.Filename;
+
+            // Trim all lines
+            for (int i = 0; i < mBuffer.Count; i++) {
+                mBuffer[i] = mBuffer[i].Trim();
+            }
 
             string includeLine = "#include " + filename + ":1";
             if (mIncludes.Count > 1) {
@@ -58,21 +194,43 @@ namespace DevCpp.Parser {
         private void CloseInclude() {
             if (mIncludes.Count > 0) {
 
+                // Close current buffer
+                mIncludes.RemoveAt(mIncludes.Count - 1);
+
                 if (mIncludes.Count > 0) {
 
+                    // Continue where we left off
                     mIndex = GetInclude(mIncludes.Count - 1).Index;
+                    mFilename = GetInclude(mIncludes.Count - 1).Filename;
+                    mBuffer = GetInclude(mIncludes.Count - 1).Buffer;
+                    // Point to previous buffer and start past the include we walked into
+
+                    // Start augmenting previous include list again
+                    mCurrentIncludes = GetFileIncludesEntry(mFilename);
+
+                    // Update result file (we've left the previous file)
+                    mResult.Add("#include " + GetInclude(mIncludes.Count - 1).Filename + ":" + (GetInclude(mIncludes.Count - 1).Index + 1));
                 }
             }
         }
 
-        
+        private FileIncludes GetFileIncludesEntry(string filename) {
+
+            foreach (FileIncludes includes in mIncludesList) {
+                if (includes.BaseFile.Equals(filename)) {
+                    return includes;
+                }
+            }
+            return null;
+        }
+
         private string ExpandMacros(string line) {
             return line; //  Too slow at the moment, so disabling.
         }
 
         private void SkipToEndOfPreprocessor() {
             // Skip until last char of line is NOT \ anymore
-            while (mIndex < mBuffer.Length && mBuffer[mIndex].EndsWith("\\")) {
+            while (mIndex < mBuffer.Count && mBuffer[mIndex].EndsWith("\\")) {
                 mIndex++;
             }
         }
@@ -81,9 +239,9 @@ namespace DevCpp.Parser {
             // Increment until a line begins with a #
             while (mIndex < mBuffer.Count && !mBuffer[mIndex].TrimStart().StartsWith("#")) {
                 if (GetCurrentBranch()) // if not skipping, expand current macros
-                    result.Add(ExpandMacros(mBuffer[mIndex]));
+                    mResult.Add(ExpandMacros(mBuffer[mIndex]));
                 else // If skipping due to a failed branch, clear line
-                    result.Add("");
+                    mResult.Add("");
                 mIndex++;
             }
         }
@@ -100,8 +258,8 @@ namespace DevCpp.Parser {
             SkipToEndOfPreprocessor();
             preProcTo = mIndex;
 
-            // Calculate index to insert defines in in result file
-            mPreProcIndex = (mResult.Count - 1) + 1; // no need for offset in C#
+            // Calculate index to insert defines in result file
+            mPreProcIndex = (mResult.Count - 1) + 1; // offset by one for #include rootfile
 
             // Assemble whole line, including newlines
             for (int i = preProcFrom; i <= preProcTo; i++) {
@@ -125,17 +283,36 @@ namespace DevCpp.Parser {
                 HandleInclude(value);
         }
 
+        private void HandleInclude(string line) {
+            if (!GetCurrentBranch()) { // we're skipping due to a branch failure
+                return;
+            }
+
+            // Get full header file name
+            string filename = CppParserHelper.GetHeaderFilename(GetInclude(mIncludes.Count - 1).Filename, line, mIncludesPaths, mProjectIncludePaths);
+
+            // And open a new entry
+            OpenInclude(filename);
+        }
+
+        private void HandleDefine(string line) {
+            if (GetCurrentBranch()) {
+                AddDefineByLine(line, false);
+                mResult[mPreProcIndex] = "#" + line;
+            }
+        }
+
         private void HandleUndefine(string line) {
             // Remove undef
             string name = line.Substring("undef".Length).TrimStart();
 
             // Remove from soft list only
-            int index = defines.FindIndex(d => d.Name == name);
+            int index = mDefines.FindIndex(d => d.Name == name);
             if (index != -1) {
-                PDefine define = defines[index];
-                if (!define.HardCoded) // memory belongs to hardcoded list
+                Define define = mDefines[index];
+                if (!define.IsHardcoded) // memory belongs to hardcoded list
                     define = null;
-                defines.RemoveAt(index);
+                mDefines.RemoveAt(index);
             }
         }
 
@@ -161,7 +338,7 @@ namespace DevCpp.Parser {
                 if (!GetCurrentBranch()) // we are already inside an if that is NOT being taken
                     SetCurrentBranch(false); // so don't take this one either
                 else {
-                    string name = line.Substring("ifndef".Length).TrimStart();
+                    string name = line.Substring("ifndef".Length + 1).TrimStart();
                     SetCurrentBranch(GetDefine(name) == null);
                 }
             }
@@ -169,7 +346,7 @@ namespace DevCpp.Parser {
                 if (!GetCurrentBranch()) // we are already inside an if that is NOT being taken
                     SetCurrentBranch(false); // so don't take this one either
                 else {
-                    string ifLine = line.Substring("if".Length).TrimStart(); // remove if
+                    string ifLine = line.Substring("if".Length + 1).TrimStart(); // remove if
                     SetCurrentBranch(EvaluateIf(ifLine));
                 }
             }
@@ -208,8 +385,50 @@ namespace DevCpp.Parser {
             return mDefines.Find(d => d.Name == name);
         }
 
-        private Define GetDefineParts() {
-        
+        public void GetDefineParts(string input, out string name, out string args, out string value) {
+            string s = input.TrimStart();
+
+            name = string.Empty;
+            args = string.Empty;
+            value = string.Empty;
+
+            // Rules:
+            // When the character before the first opening brace is nonblank, a function is defined.
+            // After that point, switch from name to args
+            // The value starts after the first blank character outside of the outermost () pair
+            int i = 0; // i = 1;
+            int level = 0;
+            bool isFunction = false;
+            int argStart = 0;
+
+            while (i < s.Length) {
+                // When we find the first opening brace, check if this is a function define
+                if (s[i] == '(') {
+                    level++;
+                    if (level == 1 && !isFunction) { // found a function define!
+                        name = s.Substring(0, i - 1);
+                        argStart = i;
+                        isFunction = true;
+                    }
+                }
+                else if (s[i] == ')') {
+                    level--;
+                }
+                else if (s[i] == ' ' && level == 0) {
+                    break; // found the end of our idenfifier
+                }
+                i++;
+            }
+
+            if (isFunction) {
+                // Name has already been found
+                args = s.Substring(argStart, i - argStart);
+            }
+            else {
+                name = s.Substring(0, i).TrimEnd();
+                args = "";
+            }
+            value = s.Substring(i).TrimStart(); //value = s.Substring(i + 1).TrimStart();
         }
 
         private void AddDefineByParts(string name, string args, string value, bool hardCoded) {
@@ -227,18 +446,21 @@ namespace DevCpp.Parser {
         }
 
         private void AddDefineByLine(string line, bool hardCoded) {
-            int index = line.IndexOf("define");
-            AddDefineByParts(line, "", "", hardCoded);
-            string name = line.Substring(0, index);
-            string value = line.Substring(index + 1);
+            // Remove define
+            string s = line.Substring("define".Length).TrimStart();
+
+            // Get parts from generalized function
+            GetDefineParts(s, out string name, out string args, out string value);
+
+            // Add to the list
             AddDefineByParts(name, args, value, hardCoded);
         }
 
         private bool GetCurrentBranch() {
-            if (mBranchResults.Count == 0)
-                return true;
-            else
+            if (mBranchResults.Count > 0) {
                 return mBranchResults[mBranchResults.Count - 1];
+            }
+            return true;
         }
 
         private void SetCurrentBranch(bool result) {
@@ -247,6 +469,280 @@ namespace DevCpp.Parser {
 
         private void RemoveCurrentBranch() {
             mBranchResults.RemoveAt(mBranchResults.Count - 1);
+        }
+
+        private string ExpandDefines(string line) {
+            string name = "";
+            string args = "";
+            string insertValue = "";
+            Define define;
+            int dummy = -1;
+
+            int searchPos = 1;
+            int tail = 0;
+            int head = 0;
+
+            int nameStart = 0;
+            int nameEnd = 0;
+
+            while (searchPos < line.Length) {
+                // We have found an identifier. It is not a number suffix. Try to expand it
+                // if (Line[SearchPos] in MacroIdentChars) and((SearchPos = 1) or not(Line[SearchPos - 1] in DigitChars)) then begin
+                if ((char.IsLetter(line[searchPos]) && (searchPos == 1 || !char.IsDigit(line[searchPos - 1])))) {
+                    tail = searchPos;
+                    head = searchPos;
+
+                    // Get identifier name (numbers are allowed, but not at the start
+                    while (head < line.Length && (char.IsLetter(line[head]) || char.IsDigit(line[head]))) {
+                        head++;
+                    }
+                    name = line.Substring(tail, head - tail);
+                    nameStart = tail;
+                    nameEnd = head;
+
+                    // Skip over contents of these built-in functions
+                    if (name.Equals("define")) {
+                        head = searchPos + name.Length;
+                        while (head <= line.Length && (line[head] == ' ' || line[head] == '\t')) {
+                            head++; // skip spaces
+                        }
+
+                        // Skip over its arguments
+                        if (SkipBraces(line, ref head)) {
+                            searchPos = head;
+                        }
+                        else {
+                            line = ""; // broken line
+                            break;
+                        }
+                    }
+                    else if (name.Equals("and") || name.Equals("or")) { // We have found a logical operator. Skip over it
+                        searchPos = head; // Skip logical operators
+                    }
+                    else { // We have found a regular define. Replace it by its value
+
+                        // Does it exist in the database?
+                        define = GetDefine(name);
+                        if (define == null) {
+                            insertValue = "0";
+                        }
+                        else {
+                            while (head <= line.Length && (line[head] == ' ' || line[head] == '\t')) {
+                                head++; // skip spaces
+                            }
+                            // It is a function. Expand arguments
+                            if (head <= line.Length && line[head] == '(') {
+                                tail = head;
+                                if (SkipBraces(line, ref head)) {
+                                    args = line.Substring(tail, head - tail + 1);
+                                    insertValue = ExpandFunction(define, args);
+                                    nameEnd = head + 1;
+                                }
+                                else {
+                                    line = ""; // broken line
+                                }
+                            }
+                            else { // Replace regular define
+                                if (!string.IsNullOrWhiteSpace(define.Value)) {
+                                    insertValue = define.Value;
+                                }
+                                else {
+                                    insertValue = "0";
+                                }
+                            }
+                        }
+                        // Insert found value at place
+                        line = line.Remove(nameStart, nameEnd - nameStart);
+                        line = line.Insert(searchPos, insertValue);
+                    }
+                }
+                else {
+                    searchPos++;
+                }
+            }
+            return line;
+        }
+
+        private string ExpandFunction(Define functionDefine, string args) {
+            // Replace function by this string
+            string result = functionDefine.Value;
+
+            // Replace names by values...
+            List<string> argNames = new List<string>();
+            List<string> argValues = new List<string>();
+
+            argNames = functionDefine.Arguments.Split(new char[] { ',', '(', ')' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+            argValues = args.Split(new char[] { ',', '(', ')' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+
+            // If the argument count matches up, replace names by values
+            if (argNames.Count == argValues.Count) {
+                for (int i = 0; i < argNames.Count; i++) {
+                    result = result.Replace(argNames[i].Trim(), argValues[i].Trim());
+                }
+            }
+            return result;
+        }
+
+        private static readonly HashSet<string> operators = new HashSet<string>() {
+            "*", "/", "+", "-", "<", "<=", ">", ">=", "==", "!=", "&", "^", "|", "&&", "||", "and", "or"
+        };
+
+        private static readonly HashSet<char> operatorChars = new HashSet<char>() {
+            '+', '-', '/', '*', '[', ']', '=', '%', '!', '&', '|', '>', '<', '^', '!'
+        };
+
+        private static readonly HashSet<char> identChars = new HashSet<char>() {
+            '_', '*', '&', '~'
+        };
+
+        private string GetNextOperator(string line, out int offSet) {
+            int pastOperatorEnd = 0;
+            foreach (string op in operators) {
+                offSet = line.IndexOf(op);
+
+                // Is this operator present in the line?
+                if (offSet > 0) {
+                    // Aren't we misinterpreting && for & (for example)?
+                    pastOperatorEnd = offSet + op.Length;
+                    if (pastOperatorEnd <= line.Length && !operatorChars.Contains(line[pastOperatorEnd])) {
+                        return op;
+                    }
+                }
+            }
+            offSet = 0;
+            return "";
+        }
+
+        private string EvaluateExpression(string line) {
+            int head = 0;
+            int tail = 0;
+            string resultLine = "";
+
+            // Find the first closing brace (this should leave us at the innermost brace pair)
+            while (true) {
+                head = line.IndexOf(')');
+                if (head > 0) {
+                    tail = head;
+                    if (SkipBraces(line, ref tail, -1)) { // find the corresponding opening brace
+                        resultLine = EvaluateExpression(line.Substring(tail + 1, head - tail - 1)); // evaluate this (without braces)
+                        line = line.Remove(tail, head - tail + 1); // Remove the old part AND braces
+                        line = line.Insert(tail, resultLine); // and replace by result
+                    }
+                    else {
+                        return "";
+                    }
+                }
+                else {
+                    break;
+                }
+            }
+
+            string operatorToken;
+            int operatorPos = 0;
+            string leftOp = "";
+            string rightOp = "";
+            int equatStart = 0;
+            int equatEnd = 0;
+
+            Int64 leftOpValue = 0;
+            Int64 rightOpValue = 0;
+            Int64 resultValue = 0;
+
+            // Then evaluate braceless part
+            while (true) {
+                operatorToken = GetNextOperator(line, out operatorPos);
+                if (operatorPos > 0) {
+                    // Get left operand
+                    tail = operatorPos - 1;
+
+                    while (tail >= 0 && (line[tail] == ' ' || line[tail] == '\t')) {
+                        tail--; // skip spaces
+                    }
+                    head = tail;
+                    while (head >= 0 && (char.IsLetter(line[head]) || char.IsDigit(line[head]) || identChars.Contains(line[head]))) {
+                        head--; // step over identifier 
+                    }
+                    leftOp = line.Substring(head + 1, tail - head);
+                    equatStart = head + 1; // marks begin of equation
+
+                    // Get right operand
+                    tail = operatorPos + operatorToken.Length + 1;
+                    while (tail <= line.Length && (line[tail] == ' ' || line[tail] == '\t')) {
+                        tail++; // skip spaces  
+                    }
+                    head = tail;
+                    while (head < line.Length && (char.IsLetter(line[head]) || char.IsDigit(line[head]) || identChars.Contains(line[head]))) {
+                        head++; // step over identifier
+                    }
+                    rightOp = line.Substring(tail, head - tail);
+                    equatEnd = head; // marks begin of equation
+
+                    // Evaluate after removing length suffixes...
+                    if (!Int64.TryParse(RemoveSuffixes(leftOp), out leftOpValue)) {
+                        leftOpValue = 0;
+                    }
+                    if (!Int64.TryParse(RemoveSuffixes(rightOp), out rightOpValue)) {
+                        rightOpValue = 0;
+                    }
+
+                    if (operatorToken == "*") {
+                        resultValue = leftOpValue * rightOpValue;
+                    }
+                    else if (operatorToken == "/") {
+                        resultValue = leftOpValue / rightOpValue; // int division
+                    }
+                    else if (operatorToken == "+") {
+                        resultValue = leftOpValue + rightOpValue;
+                    }
+                    else if (operatorToken == "-") {
+                        resultValue = leftOpValue - rightOpValue;
+                    }
+                    else if (operatorToken == "<") {
+                        resultValue = leftOpValue < rightOpValue ? 1 : 0;
+                    }
+                    else if (operatorToken == "<=") {
+                        resultValue = leftOpValue <= rightOpValue ? 1 : 0;
+                    }
+                    else if (operatorToken == ">") {
+                        resultValue = leftOpValue > rightOpValue ? 1 : 0;
+                    }
+                    else if (operatorToken == ">=") {
+                        resultValue = leftOpValue >= rightOpValue ? 1 : 0;
+                    }
+                    else if (operatorToken == "==") {
+                        resultValue = leftOpValue == rightOpValue ? 1 : 0;
+                    }
+                    else if (operatorToken == "!=") {
+                        resultValue = leftOpValue != rightOpValue ? 1 : 0;
+                    }
+                    else if (operatorToken == "&") { // bitwise and
+                        resultValue = leftOpValue > 0 && rightOpValue > 0 ? 1 : 0;
+                    }
+                    else if (operatorToken == "|") { // bitwise or
+                        resultValue = leftOpValue > 0 || rightOpValue > 0 ? 1 : 0;
+                    }
+                    else if (operatorToken == "^") { // bitwise xor
+                        resultValue = leftOpValue > 0 != rightOpValue > 0 ? 1 : 0;
+                    }
+                    else if (operatorToken == "&&" || operatorToken == "and") { // logical and
+                        resultValue = leftOpValue > 0 && rightOpValue > 0 ? 1 : 0;
+                    }
+                    else if (operatorToken == "||" || operatorToken == "or") { // logical or
+                        resultValue = leftOpValue > 0 || rightOpValue > 0 ? 1 : 0;
+                    }
+                    else {
+                        resultValue = 0;
+                    }
+
+                    // And replace by result in string form
+                    line = line.Remove(equatStart, equatEnd - equatStart);
+                    line = line.Insert(equatStart, resultValue.ToString());
+                }
+                else {
+                    break;
+                }
+            }
+            return line;
         }
 
         private bool EvaluateIf(string line) {
@@ -317,16 +813,22 @@ namespace DevCpp.Parser {
             return input.Substring(0, i + 1);
         }
 
-        private bool SkipBraces(string line, ref int index) {
-            int count = 0;
-            while (index < line.Length) {
-                if (line[index] == '(')
-                    count++;
-                else if (line[index] == ')')
-                    count--;
-                if (count == 0)
-                    return true;
-                index++;
+        private bool SkipBraces(string line, ref int index, int step = 1) {
+            int level = 0;
+            while (index > 0 && index <= line.Length) {
+                if (line[index] == '(') {
+                    level++;
+                    if (level == 0) {
+                        return true;
+                    }
+                }
+                else if (line[index] == ')') {
+                    level--;
+                    if (level == 0) {
+                        return true;
+                    }
+                }
+                index += step;
             }
             return false;
         }
@@ -364,7 +866,7 @@ namespace DevCpp.Parser {
                     token = GetNextPreprocessor();
                     if (token.StartsWith("#")) {
                         Simplify(ref token);
-                        if (string.IsNullOrWhiteSpace(token)) {
+                        if (!string.IsNullOrWhiteSpace(token)) {
                             HandlePreprocessor(token);
                         }
                     }
@@ -372,6 +874,35 @@ namespace DevCpp.Parser {
                 while (!string.IsNullOrWhiteSpace(token));
                 CloseInclude();
             }
+        }
+
+        public void PreprocessFile(string filename) {
+            Reset();
+            OpenInclude(filename);
+            PreprocessBuffer();
+        }
+
+        public void Reset() {
+            mIncludes.Clear();
+            mResult.Clear();
+            mCurrentIncludes = null;
+            mBranchResults.Clear();
+            ResetDefines();
+        }
+
+        private void ResetDefines() {
+            // Assign hard list to soft list
+            foreach (Define define in mDefines.ToList()) {
+                if (!define.IsHardcoded) {
+                    mDefines.Remove(define);
+                }
+            }
+            // Assign does clear too
+            mDefines.AddRange(mHardDefines); // then assign
+        }
+
+        public string GetResult() {
+            return string.Join("\r\n", mResult.ToArray());
         }
     }
 }

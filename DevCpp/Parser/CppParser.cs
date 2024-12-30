@@ -24,7 +24,6 @@ namespace DevCpp.Parser {
             "continue", "default", "delete", "do", "else",
             "export", "extern", "for", "friend", "if",
             "new",
-
             "return", "static",
             "switch", "throw", "try",
             "using", "virtual", "while"
@@ -76,9 +75,14 @@ namespace DevCpp.Parser {
         private List<Statement> mStatements = new List<Statement>();
         private List<Include> mIncludes = new List<Include>();
 
+        private int mFilesToScanCount;
+        private int mFilesScannedCount;
+
         private string fProjectDir;
         private StatementClassScopeTypeEnum mClassScope;
         private StatementTypeEnum fLastStatementKind;
+
+        private CppPreprocessor mPreprocessor = new CppPreprocessor();
 
         struct OutStandingTypedefStruct {
             public string _WaitForTypeDef;
@@ -246,6 +250,7 @@ namespace DevCpp.Parser {
             return startAt;
         }
 
+        /*
         private int CheckIfCommandExists(string value, StatementTypeEnum kind, bool useParent = false, int parentId = -1) {
             string headerFile = "", sourceFile = "";
             int result = -1;
@@ -273,6 +278,7 @@ namespace DevCpp.Parser {
             }
             return result;
         }
+        */
 
         private Statement FindIncompleteClass(string className) {
             Statement result = mPendingDeclarations.FirstOrDefault(s => s.Command == className);
@@ -309,12 +315,13 @@ namespace DevCpp.Parser {
             // move '*', '&' to type rather than cmd (it's in the way for code-completion)
             while (command.Length > 0 && (command[0] == '*' || command[0] == '&')) {
                 type = type + command[0];
-                command = command.Substring(1, command.Length - 1);
+                command = command.Remove(0, 1); // remove first char.Substring(0, 1);
             }
 
+            // Remove namespace stuff from type (until we support namespaces)
             if (statementType == StatementTypeEnum.Function || statementType == StatementTypeEnum.Variable) {
-                if (command.IndexOf("::") > 0) {
-                    type = type.Substring(0, command.IndexOf("::") + 1);
+                if (type.IndexOf("::") > 0) {
+                    type = type.Substring(0, type.IndexOf("::"));
                 }
             }
 
@@ -359,13 +366,6 @@ namespace DevCpp.Parser {
             }
 
             return statement;
-        }
-
-        private int GetCurrentClass() {
-            if (mCurrentClass.Count > 0) {
-                return mCurrentClass[mCurrentClass.Count - 1];
-            }
-            return -1;
         }
 
         private List<Statement> GetCurrentClassLevel() {
@@ -498,87 +498,7 @@ namespace DevCpp.Parser {
             return mTokenizer.Tokens[mIndex].Text.Equals("union");
         }
 
-        private bool IsMethod() {
-            string S = "", S1 = "", S2 = "", S3 = "";
-            bool isValid;
-            bool isDeclaration;
-            int i;
-            bool typeOk = false;
-            bool othersOk = false;
-            int currentClass = GetCurrentClass();
-
-            isValid = true;
-            i = mIndex;
-
-            while (mIndex < mTokenizer.Tokens.Count && !(mTokenizer.Tokens[mIndex].Text[0].Equals(';') ||
-                mTokenizer.Tokens[mIndex].Text[0].Equals(':') || mTokenizer.Tokens[mIndex].Text[0].Equals('{') ||
-                mTokenizer.Tokens[mIndex].Text[0].Equals('}') || mTokenizer.Tokens[mIndex].Text[0].Equals('\0'))) {
-                if (!mTokenizer.Tokens[mIndex].Text[0].Equals('#')) {
-                    S = S + mTokenizer.Tokens[mIndex].Text + " ";
-                }
-
-                if (!typeOk && (mTokenizer.Tokens[mIndex + 1].Text[0] != '(') && ((mIndex < mTokenizer.Tokens.Count - 2) && mTokenizer.Tokens[mIndex + 2].Text[0] != '(')) // type
-                {
-                    S1 = S1 + mTokenizer.Tokens[mIndex].Text + " ";
-                }
-                else if (!typeOk && (mTokenizer.Tokens[mIndex + 1].Text[0] != '(') && ((mIndex < mTokenizer.Tokens.Count - 2) && mTokenizer.Tokens[mIndex + 2].Text[0] == '(')) // type
-                {
-                    S1 = S1 + mTokenizer.Tokens[mIndex].Text + " ";
-                }
-                else if (!othersOk && (mTokenizer.Tokens[mIndex + 1].Text[0] == '(') && ((mIndex < mTokenizer.Tokens.Count - 2) && mTokenizer.Tokens[mIndex + 2].Text[0] != '(')) // command
-                {
-                    S2 = mTokenizer.Tokens[mIndex].Text;
-                    S3 = mTokenizer.Tokens[mIndex + 1].Text;
-                    typeOk = true;
-                }
-                mIndex++;
-            }
-
-            isDeclaration = false;
-            if (mTokenizer.Tokens[mIndex].Text[0].Equals(';') || mTokenizer.Tokens[mIndex].Text[0].Equals('}')) {
-                isDeclaration = true;
-                if (!mIsHeader && currentClass == -1) {
-                    isValid = false;
-                }
-            }
-            else {
-                if (mTokenizer.Tokens[mIndex].Text[0] == ':') {
-                    while (mIndex < mTokenizer.Tokens.Count && !(mTokenizer.Tokens[mIndex].Text[0].Equals(';') || mTokenizer.Tokens[mIndex].Text[0].Equals('{') ||
-                        mTokenizer.Tokens[mIndex].Text[0].Equals('}') || mTokenizer.Tokens[mIndex].Text[0].Equals('\0'))) {
-                        mIndex++;
-                    }
-                    if (mTokenizer.Tokens[mIndex].Text[0] == ';' || mTokenizer.Tokens[mIndex].Text[0] == '}') {
-                        isDeclaration = true;
-                        if (!mIsHeader && currentClass == -1) {
-                            isValid = false;
-                        }
-                    }
-                }
-            }
-
-            if (!typeOk) {
-                S1 = "";
-            }
-            if (isValid) {
-                mLastId = AddStatement(-1, currentClass, mCurrentFile, S, S1.Trim(), S2.Trim(), S3.Trim(), mTokenizer.Tokens[mIndex - 1].Line, StatementKindEnum.Function, GetScope(), mClassScope, true, false, isDeclaration);
-            }
-
-            // don't parse the function's block now... It will be parsed when user presses ctrl+space inside it ;)
-            if (mTokenizer.Tokens[mIndex].Text[0].Equals('{')) {
-                mIndex = SkipBraces(mIndex) + 1; // add 1 so that '}' is not visible to parser
-            }
-
-            if (i == mIndex) // if not moved ahead, something is wrong but don't get stuck ;)
-            {
-                if (mIndex < mTokenizer.Tokens.Count) {
-                    if (!mTokenizer.Tokens[mIndex].Text[0].Equals('{') && !mTokenizer.Tokens[mIndex].Text[0].Equals('}') && !mTokenizer.Tokens[mIndex].Text[0].Equals('\0')) {
-                        mIndex++;
-                    }
-                }
-            }
-
-
-
+        private bool IsMethod(out string name, out string type, out string args) {
             int i = mIndex;
 
             name = string.Empty;
@@ -689,108 +609,58 @@ namespace DevCpp.Parser {
         }
 
         private void HandlePreprocessor() {
-            int index = 0;
-            string filename = "";
-            string fullFilename = "";
-            int openBracketPosition;
-            string command = "";
+            int delimiter = 0;
+            int line = 0;
+            string s;
+            string name = "";
             string args = "";
-            bool global = false;
+            string value = "";
 
-            string[] sl = mTokenizer.Tokens[mIndex].Text.Split(new char[] { ' ' });
-            if (sl.Length > 0) {
-                // INCLUDES
-                if (sl[0].Equals("#include")) {
-                    index = 1;
-                }
-                else if (sl.Length > 1 && sl[0].StartsWith("#") && sl[1].Equals("include")) {
-                    index = 2;
-                }
-                else {
-                    index = -1;
-                }
+            if (mTokenizer.Tokens[mIndex].Text.StartsWith("#include")) {
+                // format: #include fullfilename:line
+                // Strip keyword
+                s = mTokenizer.Tokens[mIndex].Text.Substring("#include".Length + 1);
+                delimiter = s.LastIndexOf(':');
+                if (delimiter > 3) {
+                    mCurrentFile = s.Substring(0, delimiter - 1);
 
-                if (index != -1) {
-                    filename = sl[index].Replace("<", "");
-                    filename = filename.Replace(">", "");
-                    filename = filename.Replace("\"", "");
+                    /*
+                    fIsSystemHeader := IsSystemHeaderFile(fCurrentFile);
+                    fIsProjectFile := fProjectFiles.IndexOf(fCurrentFile) <> -1;
+                    fIsHeader := IsHfile(fCurrentFile);
+                    */
 
-                    fullFilename = GetFullFilename(filename);
-                    mIncludes[mIncludes.Count - 1].Includes.Add(fullFilename);
-                    global = IsGlobalFile(fullFilename);
-
-                    //if ((fParseGlobalHeaders and IsGlobal) || (fParseLocalHeaders && !IsGlobal)) 
-                    //{
-                    //    AddFileToScan(FullFName);
-                    //}
-                }
-                else {
-                    if (sl[0].Equals("#define")) {
-                        index = 1;
+                    // Mention progress to user if we enter a NEW file
+                    if (Int32.TryParse(s.Substring(delimiter + 1), out line)) {
+                        line = -1;
                     }
-                    else {
-                        if (sl.Length > 1 && sl[0].StartsWith("#") && sl[1].Equals("define")) {
-                            index = 2;
-                        }
-                        else {
-                            index = -1;
-
-                        }
+                    if (line == 1) {
+                        mFilesScannedCount++;
+                        mFilesToScanCount++;
                     }
                 }
+            }
+            else if (mTokenizer.Tokens[mIndex].Text.StartsWith("#define")) {
+                // format: #define A B, remove define keyword
+                s = mTokenizer.Tokens[mIndex].Text.Substring("#define".Length + 1).TrimStart();
 
-                string fullText = "";
-                if (index != -1 && sl.Length > index + 1) {
-                    fullText = sl[index];
-                    openBracketPosition = fullText.IndexOf('(');
+                // Ask the preprocessor to cut parts up
+                mPreprocessor.GetDefineParts(s, out name, out args, out value);
 
-                    int i = 0;
-                    // Is it a #define with arguments, like 'foo(a, b)' ?
-                    if (openBracketPosition > 0) {
-                        i = index + 1;
-
-                        // Because of the call to ExtractStrings, a few lines
-                        // above, the define could be seperated into several
-                        // strings. This would result into:
-                        // 1) foo(a,
-                        // 2) b)
-                        // Because this is kinda wrong, we have to loop through
-                        // the List and merge our FullText again in order to get
-                        // this: foo(a, b)
-                        while (fullText.IndexOf(')') == 0) {
-                            fullText = fullText + sl[i];
-                            i++;
-                        }
-
-                        // Copy '(a, b)' out of 'foo(a, b)'
-                        args = fullText.Substring(openBracketPosition, fullText.Length - 1 - openBracketPosition + 1);
-
-                        // Copy 'foo' out of 'foo(a, b)'
-                        command = fullText.Substring(1, openBracketPosition - 1);
-                    }
-                    else {
-                        // In case the #define has no arguments, the Command is just
-                        // the same as the define name!
-                        command = fullText;
-
-                        // and we don't have an argument
-                        args = "";
-                    }
-
-                    AddStatement(-1,
-                       GetCurrentClass(),
-                       mCurrentFile,
-                       fullText,
-                       "",
-                       command,
-                       args,
-                       mTokenizer.Tokens[mIndex].Line,
-                       StatementTypeEnum.Preprocessor,
-                       GetScope(),
-                       mClassScope,
-                       false,
-                       true);
-                }
+                AddStatement(null,
+                    mCurrentFile,
+                    "",
+                    name,
+                    args,
+                    mTokenizer.Tokens[mIndex].Line,
+                    StatementTypeEnum.Preprocessor,
+                    StatementScopeTypeEnum.Global,
+                    StatementClassScopeTypeEnum.None,
+                    false,
+                    false,
+                    true,
+                    null
+                );
             }
             mIndex++;
         }
@@ -1250,9 +1120,11 @@ namespace DevCpp.Parser {
                 do {
                     mIndex++;
                 }
-                while (mIndex >= mTokenizer.Tokens.Count || (mTokenizer.Tokens[mIndex].Text[mTokenizer.Tokens[mIndex].Text.Length - 1] == '\0' ||
+                while (mIndex < mTokenizer.Tokens.Count && !mTokenizer.Tokens[mIndex].Text[mTokenizer.Tokens[mIndex].Text.Length - 1].Equals(")"));
+                /*
+                while (mIndex < mTokenizer.Tokens.Count && (mTokenizer.Tokens[mIndex].Text[mTokenizer.Tokens[mIndex].Text.Length - 1] == '\0' ||
                     mTokenizer.Tokens[mIndex].Text[mTokenizer.Tokens[mIndex].Text.Length - 1].Equals(")")));
-
+                */
                 mIndex++;
             }
             else if (mTokenizer.Tokens[mIndex].Text.Equals("case") ||
@@ -1300,23 +1172,45 @@ namespace DevCpp.Parser {
             string lastType = "";
             string args;
             string command;
+            string s;
 
+            bool isFunctionPtr = false;
+            var charInSet = new[]
+            {
+                '(', ',', ';', ':', '}', '#'
+            };
+            var charInSet2 = new[]
+            {
+                ',', ';', '{', '}'
+            };
+
+            // Keep going and stop on top of the variable name
             do {
-                if ((mIndex < mTokenizer.Tokens.Count - 1) && (mTokenizer.Tokens[mIndex + 1].Text[0] == ',' || mTokenizer.Tokens[mIndex + 1].Text[0] == ';' ||
-                    mTokenizer.Tokens[mIndex + 1].Text[0] == ':' || mTokenizer.Tokens[mIndex + 1].Text[0] == '}')) {
+                if (mIndex + 2 < mTokenizer.Tokens.Count && mTokenizer.Tokens[mIndex + 1].Text[0] == '(' && mTokenizer.Tokens[mIndex + 2].Text[0] == '(') {
+                    isFunctionPtr = mTokenizer.Tokens[mIndex + 1].Text.IndexOf("*") > 0;
+                    if (!isFunctionPtr) {
+                        break;
+                    }
+                }
+                else if (mIndex + 1 < mTokenizer.Tokens.Count && charInSet.Contains(mTokenizer.Tokens[mIndex + 1].Text[0])) {
                     break;
                 }
-                if (!mTokenizer.Tokens[mIndex].Text.Equals("struct") && !mTokenizer.Tokens[mIndex].Text.Equals("class")) {
-                    lastType = (lastType + " " + mTokenizer.Tokens[mIndex].Text).Trim();
+                // TODO: why is this needed?
+                if (!mTokenizer.Tokens[mIndex].Text.Equals("struct") && !mTokenizer.Tokens[mIndex].Text.Equals("class") && !mTokenizer.Tokens[mIndex].Text.Equals("union")) {
+                    lastType = lastType + " " + mTokenizer.Tokens[mIndex].Text;
                 }
                 mIndex++;
             }
-            while (mIndex != mTokenizer.Tokens.Count);
+            while (mIndex < mTokenizer.Tokens.Count || isFunctionPtr);
 
-            if (mIndex == mTokenizer.Tokens.Count) {
+            lastType = lastType.Trim();
+
+            // Don't bother entering the scanning loop when we have failed
+            if (mIndex >= mTokenizer.Tokens.Count) {
                 return;
             }
 
+            // Find the variable name
             do {
                 // skip bit identifiers,
                 // e.g.:
@@ -1324,28 +1218,46 @@ namespace DevCpp.Parser {
                 // unsigned short bAppReturnCode:8,reserved:6,fBusy:1,fAck:1
                 // as
                 // unsigned short bAppReturnCode,reserved,fBusy,fAck
-                if (mTokenizer.Tokens[mIndex].Text[0] == ':') {
+                if (mIndex < mTokenizer.Tokens.Count && mTokenizer.Tokens[mIndex].Text[0] == ':') {
                     do {
                         mIndex++;
                     }
-                    while (mIndex < mTokenizer.Tokens.Count && (mTokenizer.Tokens[mIndex + 1].Text[0] != ',' && mTokenizer.Tokens[mIndex + 1].Text[0] != ';' &&
-                        mTokenizer.Tokens[mIndex + 1].Text[0] != '{' && mTokenizer.Tokens[mIndex + 1].Text[0] != '}'));
-                }
-                if (mIndex == mTokenizer.Tokens.Count) {
-                    return;
+                    while (mIndex < mTokenizer.Tokens.Count && !charInSet2.Contains(mTokenizer.Tokens[mIndex].Text[0]));
                 }
 
-                if (mTokenizer.Tokens[mIndex].Text[0] != ',' && mTokenizer.Tokens[mIndex].Text[0] != ';') {
-                    if (mTokenizer.Tokens[mIndex].Text[mTokenizer.Tokens[mIndex].Text.Length - 1] == ']') //array; break args
-                    {
-                        command = mTokenizer.Tokens[mIndex].Text.Substring(0, mTokenizer.Tokens[mIndex].Text.IndexOf('['));
-                        args = mTokenizer.Tokens[mIndex].Text.Substring(mTokenizer.Tokens[mIndex].Text.IndexOf('['), mTokenizer.Tokens[mIndex].Text.Length - 1 - mTokenizer.Tokens[mIndex].Text.IndexOf('[') + 1);
+                // Skip inline constructors,
+                // e.g.:
+                // handle
+                // int a(3)
+                // as
+                // int a
+                if (!isFunctionPtr && mIndex < mTokenizer.Tokens.Count && mTokenizer.Tokens[mIndex].Text[0] == '(') {
+                    while (mIndex < mTokenizer.Tokens.Count && !charInSet2.Contains(mTokenizer.Tokens[mIndex].Text[0])) {
+                        mIndex++;
                     }
-                    else {
-                        command = mTokenizer.Tokens[mIndex].Text;
-                        args = "";
-                    }
-                    AddChildStatements(
+                }
+
+                // Did we stop on top of the variable name?
+                if (mIndex < mTokenizer.Tokens.Count) {
+                    if (mTokenizer.Tokens[mIndex].Text[0] != ',' && mTokenizer.Tokens[mIndex].Text[0] != ';') {
+                        if (isFunctionPtr && mIndex + 1 < mTokenizer.Tokens.Count) {
+                            s = mTokenizer.Tokens[mIndex].Text;
+                            command = s.Substring(3, s.Length - 3);
+                            args = mTokenizer.Tokens[mIndex + 1].Text;
+                            lastType = lastType + "(*)" + args;
+                            mIndex++;
+                        }
+                        else if (mTokenizer.Tokens[mIndex].Text[mTokenizer.Tokens[mIndex].Text.Length - 1] == ']') { //array; break args
+                            command = mTokenizer.Tokens[mIndex].Text.Substring(0, mTokenizer.Tokens[mIndex].Text.IndexOf('['));
+                            args = mTokenizer.Tokens[mIndex].Text.Substring(mTokenizer.Tokens[mIndex].Text.IndexOf('['), mTokenizer.Tokens[mIndex].Text.Length - 1 - mTokenizer.Tokens[mIndex].Text.IndexOf('[') + 1);
+                        }
+                        else {
+                            command = mTokenizer.Tokens[mIndex].Text;
+                            args = "";
+                        }
+
+                        // Add a statement for every struct we are in
+                        AddChildStatements(
                             GetCurrentClassLevel(),
                             mCurrentFile,
                             lastType,
@@ -1357,18 +1269,47 @@ namespace DevCpp.Parser {
                             mClassScope,
                             true,
                             false,
-                            true);
-                }
-                if (mTokenizer.Tokens[mIndex].Text[0] != ';' && mTokenizer.Tokens[mIndex].Text[0] != '{' && mTokenizer.Tokens[mIndex].Text[0] != '}') {
-                    mIndex++;
+                            true
+                        );
+                    }
+
+                    // Step over the variable name
+                    if (mTokenizer.Tokens[mIndex].Text[0] != ';' && mTokenizer.Tokens[mIndex].Text[0] != '{' && mTokenizer.Tokens[mIndex].Text[0] != '}') {
+                        mIndex++;
+                    }
+
+                    /*
+                    if (mTokenizer.Tokens[mIndex].Text[0] != ',' && mTokenizer.Tokens[mIndex].Text[0] != ';') {
+                        if (mTokenizer.Tokens[mIndex].Text[mTokenizer.Tokens[mIndex].Text.Length - 1] == ']') //array; break args
+                        {
+                            command = mTokenizer.Tokens[mIndex].Text.Substring(0, mTokenizer.Tokens[mIndex].Text.IndexOf('['));
+                            args = mTokenizer.Tokens[mIndex].Text.Substring(mTokenizer.Tokens[mIndex].Text.IndexOf('['), mTokenizer.Tokens[mIndex].Text.Length - 1 - mTokenizer.Tokens[mIndex].Text.IndexOf('[') + 1);
+                        }
+                        else {
+                            command = mTokenizer.Tokens[mIndex].Text;
+                            args = "";
+                        }
+                        AddChildStatements(
+                                GetCurrentClassLevel(),
+                                mCurrentFile,
+                                lastType,
+                                command,
+                                args,
+                                mTokenizer.Tokens[mIndex].Line,
+                                StatementTypeEnum.Variable,
+                                GetScope(),
+                                mClassScope,
+                                true,
+                                false,
+                                true);
+                    }
+                    */
                 }
             }
             while (mIndex < mTokenizer.Tokens.Count && (mTokenizer.Tokens[mIndex].Text[0] != ';' && mTokenizer.Tokens[mIndex].Text[0] != '{' && mTokenizer.Tokens[mIndex].Text[0] != '}'));
 
-            if (mIndex >= mTokenizer.Tokens.Count) {
-                return;
-            }
-            if (mTokenizer.Tokens[mIndex].Text[0] != '{' && mTokenizer.Tokens[mIndex].Text[0] != '}') {
+            // Skip ; and ,
+            if (mIndex < mTokenizer.Tokens.Count && (mTokenizer.Tokens[mIndex].Text[0] != '{' && mTokenizer.Tokens[mIndex].Text[0] != '}')) {
                 mIndex++;
             }
         }
@@ -1400,25 +1341,15 @@ namespace DevCpp.Parser {
             string name, type, args;
 
             if (mTokenizer.Tokens[mIndex].Text[0].Equals('{')) {
-                mLevel += 2;
+                SetClassLevel();
                 mIndex++;
-                if (mInClass > 0) {
-                    mInClass++;
-                }
             }
             else if (mTokenizer.Tokens[mIndex].Text[0].Equals('}')) {
-                mLevel -= 2;
+                RemoveClassLevel();
                 mIndex++;
-                if (mInClass > 0) {
-                    mInClass--;
-                }
-                RemoveCurrentClass();
             }
             else if (IsPreprocessor()) {
                 HandlePreprocessor();
-            }
-            else (IsMember()) {
-                HandleMember();
             }
             else if (IsKeyword()) {
                 HandleKeyword();
@@ -1447,8 +1378,8 @@ namespace DevCpp.Parser {
             else if (IsStruct()) {
                 HandleStructs(false);
             }
-            else if (IsMethod()) {
-                HandleMethod();
+            else if (IsMethod(out name, out type, out args)) {
+                HandleMethod(name, type, args);
             }
             else if (IsVariable()) {
                 HandleVar();
@@ -1487,24 +1418,35 @@ namespace DevCpp.Parser {
                 return;
             }
 
-            ClearOutstandingTypedefs();
+            //ClearOutstandingTypedefs();
+
+            mPreprocessor.CompilerIncludePaths = new List<string>() {
+                @"D:\TDM-GCC-32\include",
+                @"D:\TDM-GCC-32\lib\gcc\mingw32\5.1.0\include",
+                @"D:\TDM-GCC-32\lib\gcc\mingw32\5.1.0\include\c++"
+            };
+
+            mPreprocessor.ProjectIncludePaths = new List<string>() {
+                @"D:\Temp\SFML-2.5.1-windows-gcc-5.1.0-tdm-32-bit\SFML-2.5.1\include"
+            };
+
+            mPreprocessor.PreprocessFile(filename);
 
             mTokenizer.Reset();
-            mTokenizer.OpenFile(filename);
+            //mTokenizer.OpenFile(filename);
 
             try {
-                mTokenizer.Tokenize("");
+                mTokenizer.Tokenize(mPreprocessor.GetResult());
             }
             catch (Exception e) {
                 Console.WriteLine(e);
             }
 
             mCurrentFile = filename;
-            //fIsProjectFile:= fProjectFiles.IndexOf(fCurrentFile) <> -1;
             mIndex = 0;
             mLevel = 0;
             mLastId = -1;
-            mIncludes.Add(new Include() { Base = mCurrentFile, Includes = new List<string>() });
+            //mIncludes.Add(new Include() { Base = mCurrentFile, Includes = new List<string>() });
             mIsHeader = IsHeaderFile(filename);
             mCurrentClass.Clear();
             mCurrentClassLevel.Clear();
@@ -1519,7 +1461,7 @@ namespace DevCpp.Parser {
                 }
                 while (handled);
 
-                PostProcessInheritance();
+                //PostProcessInheritance();
             }
             catch (Exception e) {
                 Console.WriteLine("Exception: " + e.StackTrace);
@@ -1528,44 +1470,6 @@ namespace DevCpp.Parser {
             //Console.WriteLine(mStatements.Count);
             //Console.WriteLine(mIncludes.Count);
             //Console.WriteLine("Done.");
-        }
-
-        private void PostProcessInheritance() {
-            List<string> classes = new List<string>();
-            string ids = string.Empty;
-            int counter = 0;
-            Statement s = null;
-            for (int i = mBaseIndex; i < mStatements.Count; i++) {
-                s = mStatements[i];
-                if (s.StatementType == StatementTypeEnum.Class) {
-                    if (!string.IsNullOrEmpty(s.mInheritsFromClasses)) {
-                        classes.Add(s.mInheritsFromClasses);
-                        ids = string.Empty;
-                        counter = 0;
-
-                        for (int j = 0; j < mStatements.Count; j++) {
-                            for (int k = 0; k < classes.Count; k++) {
-                                if (mStatements[j].StatementType == StatementTypeEnum.Class) {
-                                    if (classes[k].Equals(mStatements[j].mScopelessCommand)) {
-                                        ids = ids + mStatements[j].Id + ",";
-                                        counter++;
-                                        if (counter == classes.Count) {
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        if (counter == classes.Count) {
-                            mStatements[i].mInheritsFromClasses = string.Empty;
-                            if (!string.IsNullOrEmpty(ids)) {
-                                ids = ids.Substring(0, ids.Length - 1);
-                            }
-                            mStatements[i].InheritsFrom = ids;
-                        }
-                    }
-                }
-            }
         }
 
         private bool IsSourceFile(string filename) {
