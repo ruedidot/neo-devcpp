@@ -230,6 +230,7 @@ namespace DevCpp {
             mMenuActionManager.Bind(ReplaceToolStripMenuItem, ReplaceMenuOnExecute, ReplaceMenuOnUpdate);
             mMenuActionManager.Bind(IncrementalSearchToolStripMenuItem, IncrementalSearchMenuOnExecute, IncrementalSearchMenuOnUpdate);
             mMenuActionManager.Bind(GoToLineToolStripMenuItem, GoToLineMenuOnExecute, GoToLineMenuOnUpdate);
+            mMenuActionManager.Bind(GoToFunctionToolStripMenuItem, GoToFunctionMenuOnExecute, GoToFunctionMenuOnUpdate);
 
             // view menu
             mMenuActionManager.Bind(ProjectExplorerToolStripMenuItem, ViewProjectExplorerMenuOnExecute, ViewProjectExplorerMenuOnUpdate);
@@ -2224,6 +2225,16 @@ namespace DevCpp {
 
         private void GoToLineMenuOnUpdate(object sender, EventArgs e) {
             GoToLineToolStripMenuItem.Enabled = GoToLineToolStripButton.Enabled = GetActiveEditor() != null;
+        }
+
+        private void GoToFunctionMenuOnExecute(object sender, EventArgs e) {
+            GoToFunctionDialog dialog = new GoToFunctionDialog();
+            dialog.Unit = GetActiveEditor().Unit;
+            dialog.ShowDialog();
+        }
+
+        private void GoToFunctionMenuOnUpdate(object sender, EventArgs e) {
+            GoToFunctionToolStripMenuItem.Enabled = GoToLineToolStripButton.Enabled = GetActiveEditor() != null;
         }
 
         private void CopyMenuOnExecute(object sender, EventArgs e) {

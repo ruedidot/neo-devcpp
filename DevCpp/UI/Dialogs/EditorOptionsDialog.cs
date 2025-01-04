@@ -204,8 +204,8 @@ namespace DevCpp.UI.Dialogs {
             EnableCodeCompletionCheckBox.DataBindings.Add("Checked", mConfig, "CodeCompletion");
             CodeCompletionCheckBoxCheckedChangedEvent(this, null);
 
-            CodeCompletionDefaultTextBox.Text = DefaultCodeCompletionCollection.GetDefaultCodeCompletionWords();
-            CodeCompletionUserTextBox.DataBindings.Add("Text", mConfig, "CodeCompletionWords", false, DataSourceUpdateMode.OnPropertyChanged);
+            //CodeCompletionDefaultTextBox.Text = DefaultCodeCompletionCollection.GetDefaultCodeCompletionWords();
+            //CodeCompletionUserTextBox.DataBindings.Add("Text", mConfig, "CodeCompletionWords", false, DataSourceUpdateMode.OnPropertyChanged);
 
             BracketStyleComboBox.SelectedItem = mConfig.CodeFormatting.BracketStyle;
             IndentStyleComboBox.SelectedItem = mConfig.CodeFormatting.IndentStyle;
@@ -659,8 +659,8 @@ namespace DevCpp.UI.Dialogs {
         }
 
         private void CodeCompletionCheckBoxCheckedChangedEvent(object sender, EventArgs e) {
-            CodeCompletionDefaultTextBox.Enabled = CodeCompletionUserTextBox.Enabled =
-                EnableCodeCompletionCheckBox.Checked;
+            //CodeCompletionDefaultTextBox.Enabled = CodeCompletionUserTextBox.Enabled =
+            //    EnableCodeCompletionCheckBox.Checked;
         }
 
         private void ThemesComboBoxFormatEvent(object sender, ListControlConvertEventArgs e) {

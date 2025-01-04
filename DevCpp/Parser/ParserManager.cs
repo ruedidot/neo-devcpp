@@ -31,6 +31,7 @@ namespace DevCpp.Parser {
 
         public delegate void ParseProgress(object sender, ParseProgressEventArgs e);
         public event ParseProgress ParseProgressHandler;
+        private CppParser mCppParser;
 
         private SynchronizationContext mSynchronizationContext;
 
@@ -48,6 +49,7 @@ namespace DevCpp.Parser {
 
             // register parsers
             //RegisterParsers();
+            mCppParser = new CppParser();
 
             mParseMapping = new ConcurrentDictionary<Unit, ParseMap>();
             (mSingleThread = new Thread(SingleRun)).Start();
@@ -143,18 +145,23 @@ namespace DevCpp.Parser {
             }
         }
 
+        public List<Statement> GetStatements() {
+            return mCppParser.Cache.Statements;
+        
+        }
+
         private void Parse(Unit unit) {
             string filename = unit.FullPath;
             string text = string.Empty;
 
+            /*
             using (var fileStream = File.Open(filename, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) {
                 using (var streamReader = new StreamReader(fileStream, true)) {
                     text = streamReader.ReadToEnd();
                 }
             }
-
-            CppParser parser = new CppParser();
-            parser.Parse(filename, true);
+            */
+            mCppParser.Parse(filename);
 
     //        string pattern = @"(/\*|//)\s{1}TODO:?\s{1}(.|[\r\n])*?(\*/|)$";
     //        MatchCollection matches = Regex.Matches(text, pattern, RegexOptions.IgnoreCase | RegexOptions.Multiline);

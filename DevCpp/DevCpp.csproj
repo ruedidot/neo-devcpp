@@ -400,6 +400,12 @@
     <Compile Include="UI\Dialogs\ExternalProgramDialog.Designer.cs">
       <DependentUpon>ExternalProgramDialog.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Dialogs\GoToFunctionDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Dialogs\GoToFunctionDialog.Designer.cs">
+      <DependentUpon>GoToFunctionDialog.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Views\DevCppViewBase.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -1086,6 +1092,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Dialogs\ExternalProgramDialog.resx">
       <DependentUpon>ExternalProgramDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Dialogs\GoToFunctionDialog.resx">
+      <DependentUpon>GoToFunctionDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Dialogs\WatchVisualizerDialog.resx">
       <DependentUpon>WatchVisualizerDialog.cs</DependentUpon>

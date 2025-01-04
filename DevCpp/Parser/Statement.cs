@@ -6,21 +6,8 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace DevCpp.Parser {
-    [DataContract(Namespace = "")]
-    [Serializable()]
+
     public class Statement {
-        
-
-
-        public string mMethodArgs;
-        public string mScopelessCommand;
-        public string mScopeCommand;
-
-        public bool _NoCompletion;
-        public bool mValid;
-        public bool mTemporary;
-        public bool mLoaded;
-        public bool mInProject;
 
         public int Id {
             get {
@@ -41,16 +28,6 @@ namespace DevCpp.Parser {
             }
         }
         private Statement mParent;
-
-        public string Definition {
-            get {
-                return mDefinition;
-            }
-            set {
-                mDefinition = value;
-            }
-        }
-        private string mDefinition;
 
         public string Filename {
             get {
@@ -161,13 +138,7 @@ namespace DevCpp.Parser {
             }
         }
         private int mLine;
-
-        public string Declaration {
-            get {
-                return mCommand + mArguments;
-            }
-        }
-        
+       
         public string Arguments {
             get {
                 return mArguments;
@@ -188,19 +159,35 @@ namespace DevCpp.Parser {
         }
         private StatementTypeEnum mStatementType;
 
-        public string ScopelessCommand {
+        public bool InProject {
             get {
-                return mScopelessCommand;
+                return mInProject;
             }
             set {
-                mScopelessCommand = value;
+                mInProject = value;
             }
         }
+        public bool mInProject;
 
-        public string MemberAndArgsAsString {
+        public bool IsTemporary {
             get {
-                return ScopelessCommand + mMethodArgs;
+                return mIsTemporary;
+            }
+            set {
+                mIsTemporary = value;
             }
         }
+        public bool mIsTemporary;
+
+        public bool IsSystemHeader {
+            get {
+                return mIsSystemHeader;
+            }
+            set {
+                mIsSystemHeader = value;
+            }
+        }
+        private bool mIsSystemHeader;
+
     }
 }

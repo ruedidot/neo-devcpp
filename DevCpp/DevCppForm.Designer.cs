@@ -368,6 +368,7 @@ namespace DevCpp
             this.KryptonDockingManager = new Krypton.Docking.KryptonDockingManager();
             this.kryptonPage4 = new Krypton.Navigator.KryptonPage();
             this.kryptonPage5 = new Krypton.Navigator.KryptonPage();
+            this.GoToFunctionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.CommonContextMenu.SuspendLayout();
             this.Menu.SuspendLayout();
             this.StatusStrip.SuspendLayout();
@@ -1072,7 +1073,8 @@ namespace DevCpp
             this.toolStripMenuItem26,
             this.IncrementalSearchToolStripMenuItem,
             this.toolStripMenuItem29,
-            this.GoToLineToolStripMenuItem});
+            this.GoToLineToolStripMenuItem,
+            this.GoToFunctionToolStripMenuItem});
             this.SearchToolStripMenuItem.Name = "SearchToolStripMenuItem";
             resources.ApplyResources(this.SearchToolStripMenuItem, "SearchToolStripMenuItem");
             // 
@@ -2777,24 +2779,10 @@ namespace DevCpp
             this.KryptonWorkspaceCell.AllowDrop = true;
             this.KryptonWorkspaceCell.AllowPageDrag = true;
             this.KryptonWorkspaceCell.AllowTabFocus = false;
-            this.KryptonWorkspaceCell.Bar.BarMapExtraText = Krypton.Navigator.MapKryptonPageText.None;
-            this.KryptonWorkspaceCell.Bar.BarMapText = Krypton.Navigator.MapKryptonPageText.TextTitle;
             this.KryptonWorkspaceCell.Bar.CheckButtonStyle = Krypton.Toolkit.ButtonStyle.LowProfile;
-            this.KryptonWorkspaceCell.Bar.ItemSizing = Krypton.Navigator.BarItemSizing.SameHeight;
             this.KryptonWorkspaceCell.Bar.TabBorderStyle = Krypton.Toolkit.TabBorderStyle.DockEqual;
-            this.KryptonWorkspaceCell.Button.ButtonDisplayLogic = Krypton.Navigator.ButtonDisplayLogic.Context;
-            this.KryptonWorkspaceCell.Button.CloseButtonAction = Krypton.Navigator.CloseButtonAction.RemovePageAndDispose;
-            this.KryptonWorkspaceCell.Button.CloseButtonDisplay = Krypton.Navigator.ButtonDisplay.Logic;
-            this.KryptonWorkspaceCell.Button.ContextButtonAction = Krypton.Navigator.ContextButtonAction.SelectPage;
             this.KryptonWorkspaceCell.Button.ContextButtonDisplay = Krypton.Navigator.ButtonDisplay.Hide;
-            this.KryptonWorkspaceCell.Button.ContextMenuMapImage = Krypton.Navigator.MapKryptonPageImage.Small;
-            this.KryptonWorkspaceCell.Button.ContextMenuMapText = Krypton.Navigator.MapKryptonPageText.TextTitle;
-            this.KryptonWorkspaceCell.Button.NextButtonAction = Krypton.Navigator.DirectionButtonAction.ModeAppropriateAction;
-            this.KryptonWorkspaceCell.Button.NextButtonDisplay = Krypton.Navigator.ButtonDisplay.Logic;
-            this.KryptonWorkspaceCell.Button.PreviousButtonAction = Krypton.Navigator.DirectionButtonAction.ModeAppropriateAction;
-            this.KryptonWorkspaceCell.Button.PreviousButtonDisplay = Krypton.Navigator.ButtonDisplay.Logic;
             this.KryptonWorkspaceCell.Name = "KryptonWorkspaceCell";
-            this.KryptonWorkspaceCell.NavigatorMode = Krypton.Navigator.NavigatorMode.BarTabGroup;
             this.KryptonWorkspaceCell.PageBackStyle = Krypton.Toolkit.PaletteBackStyle.HeaderForm;
             this.KryptonWorkspaceCell.Panel.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.HeaderForm;
             this.HelpProvider.SetShowHelp(this.KryptonWorkspaceCell, ((bool)(resources.GetObject("KryptonWorkspaceCell.ShowHelp"))));
@@ -2834,6 +2822,12 @@ namespace DevCpp
             resources.ApplyResources(this.kryptonPage5, "kryptonPage5");
             this.kryptonPage5.Name = "kryptonPage5";
             this.kryptonPage5.UniqueName = "f85f0b40d8464e8ea24017c288e34da7";
+            // 
+            // GoToFunctionToolStripMenuItem
+            // 
+            this.GoToFunctionToolStripMenuItem.Image = global::DevCpp.Properties.Resources.toolbar;
+            this.GoToFunctionToolStripMenuItem.Name = "GoToFunctionToolStripMenuItem";
+            resources.ApplyResources(this.GoToFunctionToolStripMenuItem, "GoToFunctionToolStripMenuItem");
             // 
             // DevCppForm
             // 
@@ -3238,6 +3232,7 @@ namespace DevCpp
         private ToolStripMenuItem InsertPlaceholderContextMenu;
         private ToolStripMenuItem InsertPlaceholderDropDownMenu;
         private ToolStripMenuItem InsertPlaceholderMenu;
+        private ToolStripMenuItem GoToFunctionToolStripMenuItem;
     }
 }
 

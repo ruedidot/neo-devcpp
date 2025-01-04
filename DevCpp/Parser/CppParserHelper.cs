@@ -1,4 +1,5 @@
 ﻿using DevCpp.Configuration;
+using DevCpp.Utils;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,6 +11,9 @@ using System.Threading.Tasks;
 
 namespace DevCpp.Parser {
     class CppParserHelper {
+
+        private static readonly HashSet<string> mHeaderExtensions = new HashSet<string>() { ".h", ".hpp", ".rh", ".hh", ".hxx", ".inl", "" };
+
         public static void Serialize(CppParserCache cache) {
             IFormatter formatter = new BinaryFormatter();
             Stream stream = new FileStream(Path.Combine(ConfigurationSingleton.Instance.Directory, "Cache.ccc"), FileMode.Create, FileAccess.Write);
@@ -23,6 +27,18 @@ namespace DevCpp.Parser {
             CppParserCache cache = (CppParserCache)formatter.Deserialize(stream);
             stream.Close();
             return cache;
+        }
+
+        public static bool IsHeaderFile(string filename) {
+            if (string.IsNullOrWhiteSpace(filename)) {
+                return false;
+            }
+
+            string ext = Path.GetExtension(filename).ToLower();
+            if (mHeaderExtensions.Contains(ext)) {
+                return true;
+            }
+            return false;
         }
 
         public static bool IsSystemHeader(string filename, List<string> includePaths) {

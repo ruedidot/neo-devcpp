@@ -353,7 +353,7 @@ namespace DevCpp.Parser {
             else if (line.StartsWith("else")) {
                 // if a branch that is not at our level is false, ignore (that means we're skipping)
                 for (int i = 0; i < mBranchResults.Count - 1; i++)
-                    if (mBranchResults[i]) // ignore it too
+                    if (!mBranchResults[i]) // ignore it too
                         return;
 
                 // otherwise, process it
@@ -667,7 +667,7 @@ namespace DevCpp.Parser {
 
                     // Get right operand
                     tail = operatorPos + operatorToken.Length + 1;
-                    while (tail <= line.Length && (line[tail] == ' ' || line[tail] == '\t')) {
+                    while (tail < line.Length && (line[tail] == ' ' || line[tail] == '\t')) {
                         tail++; // skip spaces  
                     }
                     head = tail;
